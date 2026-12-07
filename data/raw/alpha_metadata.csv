@@ -1,0 +1,6 @@
+Accession,Organism_Name,Pangolin,PangoVersions,Isolate_Strain,Length,Nuc_Completeness,Geo_Location,Host,Collection_Date,Release_Date
+MZ255480.1,Severe acute respiratory syndrome coronavirus 2,B.1.1.7,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,TN-CDC-ASC210014539,29875,complete,USA: Tennessee,Homo sapiens,2021-03-22,2021-05-21
+MZ255434.1,Severe acute respiratory syndrome coronavirus 2,B.1.1.7,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,MI-CDC-ASC210013721,29879,complete,USA: Michigan,Homo sapiens,2021-03-21,2021-05-21
+OZ291865.1,Severe acute respiratory syndrome coronavirus 2,B.1.1.7,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,N1173,29884,complete,Germany:Northrhine Westphalia; Duesseldorf metropolitan area,Homo sapiens,2021-04-25,2025-08-01
+MZ320769.1,Severe acute respiratory syndrome coronavirus 2,B.1.1.7,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,MD-CDC-ASC210066376,29884,complete,USA: Maryland,Homo sapiens,2021-05-23,2021-06-01
+OD965488.1,Severe acute respiratory syndrome coronavirus 2,B.1.1.7,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,,29884,complete,United Kingdom:England,Homo sapiens,2021-01-26,2021-05-02

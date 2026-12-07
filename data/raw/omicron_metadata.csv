@@ -1,0 +1,6 @@
+Accession,Organism_Name,Pangolin,PangoVersions,Isolate_Strain,Length,Nuc_Completeness,Geo_Location,Host,Collection_Date,Release_Date
+OY628814.1,Severe acute respiratory syndrome coronavirus 2,BA.1,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,,29769,complete,United Kingdom:England,Homo sapiens,2022-02-16,2023-08-09
+OP769021.1,Severe acute respiratory syndrome coronavirus 2,BA.1,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,CA-CDPH-7000007722,29790,complete,USA,Homo sapiens,2022-01-06,2022-11-03
+OM010664.1,Severe acute respiratory syndrome coronavirus 2,BA.1,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,MO-CDC-ASC210611723,29790,complete,USA: Missouri,Homo sapiens,2021-12-12,2021-12-25
+OM878790.1,Severe acute respiratory syndrome coronavirus 2,BA.1,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,CA-CDC-FG-281032,29795,complete,USA: California,Homo sapiens,2022-02-15,2022-03-02
+OM664281.1,Severe acute respiratory syndrome coronavirus 2,BA.1,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,FL-CDC-STM-6RR4KGJYE,29871,complete,USA: Florida,Homo sapiens,2022-01-16,2022-02-13

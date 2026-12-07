@@ -1,0 +1,6 @@
+Accession,Organism_Name,Pangolin,PangoVersions,Isolate_Strain,Length,Nuc_Completeness,Geo_Location,Host,Collection_Date,Release_Date
+OM062514.1,Severe acute respiratory syndrome coronavirus 2,B.1.351,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,NCOV23661,29764,complete,Malaysia,Homo sapiens,2021-03-22,2021-12-30
+MW964609.1,Severe acute respiratory syndrome coronavirus 2,B.1.351,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,PA-CDC-QDX23571976,29764,complete,USA: Pennsylvania,Homo sapiens,2021-04-02,2021-04-19
+PP522439.1,Severe acute respiratory syndrome coronavirus 2,B.1.351,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,NHLS-UCT-GS-9777,29804,complete,South Africa,Homo sapiens,2021-01-07,2024-03-22
+OQ757017.1,Severe acute respiratory syndrome coronavirus 2,B.1.351,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,NE-CDC-2-4282830,29828,complete,USA: Nebraska,Homo sapiens,2021-04-21,2023-04-06
+OD927808.1,Severe acute respiratory syndrome coronavirus 2,B.1.351,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,,29885,complete,United Kingdom:England,Homo sapiens,2021-01-01,2021-04-29
