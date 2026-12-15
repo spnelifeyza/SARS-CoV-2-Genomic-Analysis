@@ -10,7 +10,7 @@ from contextlib import redirect_stdout, redirect_stderr
 from datetime import datetime
 
 from src.config import (
-    LOGS_DIR,
+    ALIGNMENT_LOGS_DIR,
     ALIGNMENT_PIPELINE_LOG
 )
 
@@ -623,7 +623,7 @@ def main():
 
     args = parser.parse_args()
 
-    LOGS_DIR.mkdir(
+    ALIGNMENT_LOGS_DIR.mkdir(
         parents=True,
         exist_ok=True
     )

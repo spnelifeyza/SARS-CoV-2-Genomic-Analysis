@@ -13,12 +13,11 @@ import seaborn as sns
 from matplotlib.ticker import MaxNLocator
 
 from src.config import (
-    TABLES_DIR,
-    FIGURES_DIR,
+    ALIGNMENT_TABLES_DIR,
+    ALIGNMENT_FIGURES_DIR,
     VARIANTS,
     VARIANT_COLORS
 )
-
 
 DPI = 300
 
@@ -56,7 +55,7 @@ def load_visualization_data():
 
     for key, filename in required_files.items():
 
-        path = TABLES_DIR / filename
+        path = ALIGNMENT_TABLES_DIR / filename
 
         if not path.is_file():
             raise FileNotFoundError(
@@ -286,7 +285,7 @@ def plot_alignment_scores(variant_statistics):
 
     return save_figure(
         fig,
-        FIGURES_DIR / "alignment_scores.png"
+        ALIGNMENT_FIGURES_DIR / "alignment_scores.png"
     )
 
 
@@ -333,7 +332,7 @@ def plot_sequence_identity(variant_statistics):
 
     return save_figure(
         fig,
-        FIGURES_DIR / "sequence_identity.png"
+        ALIGNMENT_FIGURES_DIR / "sequence_identity.png"
     )
 
 
@@ -359,7 +358,7 @@ def plot_dot_plot_match_rates(variant_statistics):
 
     return save_figure(
         fig,
-        FIGURES_DIR / "dot_plot_match_rates.png"
+        ALIGNMENT_FIGURES_DIR / "dot_plot_match_rates.png"
     )
 
 
@@ -412,7 +411,7 @@ def plot_alignment_heatmap(sequence_statistics):
 
     return save_figure(
         fig,
-        FIGURES_DIR / "alignment_similarity_heatmap.png"
+        ALIGNMENT_FIGURES_DIR / "alignment_similarity_heatmap.png"
     )
 
 
@@ -458,7 +457,7 @@ def plot_mismatch_distribution(sequence_statistics):
 
     return save_figure(
         fig,
-        FIGURES_DIR / "mismatch_distribution.png"
+        ALIGNMENT_FIGURES_DIR / "mismatch_distribution.png"
     )
 
 
@@ -516,7 +515,7 @@ def plot_local_alignment_coverage(variant_statistics):
 
     return save_figure(
         fig,
-        FIGURES_DIR / "local_alignment_coverage.png"
+        ALIGNMENT_FIGURES_DIR / "local_alignment_coverage.png"
     )
 
 
@@ -571,7 +570,7 @@ def plot_execution_times(variant_statistics):
 
     return save_figure(
         fig,
-        FIGURES_DIR / "execution_time_comparison.png"
+        ALIGNMENT_FIGURES_DIR / "execution_time_comparison.png"
     )
 
 
@@ -649,7 +648,7 @@ def plot_individual_dot_plots(
     exported_figures = []
 
     output_directory = (
-        FIGURES_DIR / "dot_plots"
+        ALIGNMENT_FIGURES_DIR / "dot_plots"
     )
 
     for _, result in dot_plot_results.iterrows():
@@ -759,7 +758,7 @@ def plot_combined_dot_plots(
         )
 
         output_path = (
-            FIGURES_DIR
+            ALIGNMENT_FIGURES_DIR
             / "dot_plots"
             / f"{variant}_combined_dot_plots.png"
         )
@@ -918,7 +917,7 @@ def print_visualization_report(analysis):
         f"{analysis['total_size_bytes'] / 1024:.2f} KB"
     )
 
-    print(f"Output directory     : {FIGURES_DIR}")
+    print(f"Output directory     : {ALIGNMENT_FIGURES_DIR}")
 
     print("=" * 100)
 

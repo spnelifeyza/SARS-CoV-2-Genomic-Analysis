@@ -7,7 +7,7 @@ from Bio import SeqIO
 from Bio.Seq import Seq
 from Bio.SeqRecord import SeqRecord
 
-from src.config import TABLES_DIR, ALIGNED_DIR
+from src.config import ALIGNMENT_TABLES_DIR, ALIGNED_DIR
 
 from src.alignment.global_alignment import (
     run_global_alignment_analysis
@@ -339,7 +339,7 @@ def run_alignment_export(
             "Cannot export failed alignment analyses."
         )
 
-    TABLES_DIR.mkdir(
+    ALIGNMENT_TABLES_DIR.mkdir(
         parents=True,
         exist_ok=True
     )
@@ -359,7 +359,7 @@ def run_alignment_export(
     exported_files.append(
         export_dataframe(
             global_dataframe,
-            TABLES_DIR / "global_alignment_results.csv"
+            ALIGNMENT_TABLES_DIR / "global_alignment_results.csv"
         )
     )
 
@@ -371,7 +371,7 @@ def run_alignment_export(
     exported_files.append(
         export_dataframe(
             local_dataframe,
-            TABLES_DIR / "local_alignment_results.csv"
+            ALIGNMENT_TABLES_DIR / "local_alignment_results.csv"
         )
     )
 
@@ -383,7 +383,7 @@ def run_alignment_export(
     exported_files.append(
         export_dataframe(
             dot_plot_dataframe,
-            TABLES_DIR / "dot_plot_results.csv"
+            ALIGNMENT_TABLES_DIR / "dot_plot_results.csv"
         )
     )
 
@@ -395,7 +395,7 @@ def run_alignment_export(
     exported_files.append(
         export_dataframe(
             coordinates_dataframe,
-            TABLES_DIR / "dot_plot_coordinates.csv"
+            ALIGNMENT_TABLES_DIR / "dot_plot_coordinates.csv"
         )
     )
 
@@ -403,7 +403,7 @@ def run_alignment_export(
     exported_files.append(
         export_dataframe(
             statistics_analysis["sequence_statistics"],
-            TABLES_DIR / "alignment_statistics.csv"
+            ALIGNMENT_TABLES_DIR / "alignment_statistics.csv"
         )
     )
 
@@ -411,7 +411,7 @@ def run_alignment_export(
     exported_files.append(
         export_dataframe(
             statistics_analysis["variant_statistics"],
-            TABLES_DIR / "variant_alignment_statistics.csv"
+            ALIGNMENT_TABLES_DIR / "variant_alignment_statistics.csv"
         )
     )
 
@@ -423,7 +423,7 @@ def run_alignment_export(
     exported_files.append(
         export_dataframe(
             overall_dataframe,
-            TABLES_DIR / "overall_alignment_statistics.csv"
+            ALIGNMENT_TABLES_DIR / "overall_alignment_statistics.csv"
         )
     )
 
@@ -511,7 +511,7 @@ def print_alignment_export_report(analysis):
         f"{analysis['total_size_bytes'] / 1024:.2f} KB"
     )
 
-    print(f"Tables directory     : {TABLES_DIR}")
+    print(f"Tables directory     : {ALIGNMENT_TABLES_DIR}")
     print(f"Alignments directory : {ALIGNED_DIR}")
 
     print("=" * 105)

@@ -6,7 +6,7 @@ from datetime import datetime
 from io import StringIO
 
 from src.config import (
-    REPORTS_DIR,
+    ALIGNMENT_REPORTS_DIR,
     MATCH_SCORE,
     MISMATCH_SCORE,
     GAP_SCORE,
@@ -471,7 +471,7 @@ def run_alignment_reporting(
             "Cannot generate final reports from failed analyses."
         )
 
-    REPORTS_DIR.mkdir(
+    ALIGNMENT_REPORTS_DIR.mkdir(
         parents=True,
         exist_ok=True
     )
@@ -542,7 +542,7 @@ def run_alignment_reporting(
 
         result = save_report(
             report_text,
-            REPORTS_DIR / filename
+            ALIGNMENT_REPORTS_DIR / filename
         )
 
         exported_reports.append(result)
@@ -564,7 +564,7 @@ def run_alignment_reporting(
 
     summary_result = save_report(
         summary_text,
-        REPORTS_DIR / "alignment_summary.txt"
+        ALIGNMENT_REPORTS_DIR / "alignment_summary.txt"
     )
 
     exported_reports.append(summary_result)
@@ -641,7 +641,7 @@ def print_alignment_reporting_report(analysis):
         f"{analysis['total_size_bytes'] / 1024:.2f} KB"
     )
 
-    print(f"Output directory  : {REPORTS_DIR}")
+    print(f"Output directory  : {ALIGNMENT_REPORTS_DIR}")
 
     print("=" * 100)
 

@@ -1,6 +1,12 @@
 
 """Coordinate dynamic genomic preprocessing and processed data export."""
 
+import sys
+
+from contextlib import redirect_stdout, redirect_stderr
+
+from src.config import PREPROCESSING_PIPELINE_LOG
+
 from src.preprocessing.loader import (
     load_all_data,
     print_loading_report
@@ -68,6 +74,20 @@ from src.preprocessing.reporter import (
     print_preprocessing_summary
 )
 
+class Tee:
+    """Write pipeline output to both terminal and log file."""
+
+    def __init__(self, *streams):
+        self.streams = streams
+
+    def write(self, message):
+        for stream in self.streams:
+            stream.write(message)
+        return len(message)
+
+    def flush(self):
+        for stream in self.streams:
+            stream.flush()
 
 def get_dataset_counts(datasets):
     """Calculate expected record counts from loaded genomic data."""
@@ -225,7 +245,7 @@ def main():
     if not sequence_passed or not metadata_passed:
 
         stop_pipeline(
-            "Check validation reports in results/reports/."
+            "Check validation reports in results/reports/preprocessing/."
         )
 
     # ========================================================
@@ -629,4 +649,19 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+
+    PREPROCESSING_PIPELINE_LOG.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    with PREPROCESSING_PIPELINE_LOG.open(
+        "w",
+        encoding="utf-8"
+    ) as log_file:
+
+        with (
+            redirect_stdout(Tee(sys.stdout, log_file)),
+            redirect_stderr(Tee(sys.stderr, log_file))
+        ):
+            main()

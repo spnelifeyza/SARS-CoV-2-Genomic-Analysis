@@ -10,7 +10,7 @@ import numpy as np
 
 from src.config import (
     BASE_DIR,
-    FIGURES_DIR,
+    PREPROCESSING_FIGURES_DIR,
     VARIANT_ORDER,
     VARIANT_COLORS
 )
@@ -46,12 +46,12 @@ def get_active_variants(genome_statistics):
 def save_figure(fig, filename):
     """Save a figure and return its output path."""
 
-    FIGURES_DIR.mkdir(
+    PREPROCESSING_FIGURES_DIR.mkdir(
         parents=True,
         exist_ok=True
     )
 
-    output_path = FIGURES_DIR / filename
+    output_path = PREPROCESSING_FIGURES_DIR / filename
 
     fig.tight_layout()
 

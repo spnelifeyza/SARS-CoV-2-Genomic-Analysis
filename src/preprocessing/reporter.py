@@ -8,9 +8,9 @@ import pandas as pd
 
 from src.config import (
     BASE_DIR,
-    REPORTS_DIR,
-    TABLES_DIR,
-    FIGURES_DIR
+    PREPROCESSING_REPORTS_DIR,
+    PREPROCESSING_TABLES_DIR,
+    PREPROCESSING_FIGURES_DIR
 )
 
 from src.preprocessing.integration import (
@@ -22,9 +22,9 @@ def create_output_directories():
     """Create required result directories."""
 
     for directory in [
-        REPORTS_DIR,
-        TABLES_DIR,
-        FIGURES_DIR
+        PREPROCESSING_REPORTS_DIR,
+        PREPROCESSING_TABLES_DIR,
+        PREPROCESSING_FIGURES_DIR
     ]:
 
         directory.mkdir(
@@ -32,11 +32,10 @@ def create_output_directories():
             exist_ok=True
         )
 
-
 def save_text_report(filename, report_function, *args):
     """Save a generated text report."""
 
-    REPORTS_DIR.mkdir(
+    PREPROCESSING_REPORTS_DIR.mkdir(
         parents=True,
         exist_ok=True
     )
@@ -47,7 +46,7 @@ def save_text_report(filename, report_function, *args):
 
         report_function(*args)
 
-    output_path = REPORTS_DIR / filename
+    output_path = PREPROCESSING_REPORTS_DIR / filename
 
     output_path.write_text(
         buffer.getvalue(),
@@ -65,7 +64,7 @@ def save_text_report(filename, report_function, *args):
 def save_csv_table(filename, rows, columns=None):
     """Save structured data as a CSV table."""
 
-    TABLES_DIR.mkdir(
+    PREPROCESSING_TABLES_DIR.mkdir(
         parents=True,
         exist_ok=True
     )
@@ -75,7 +74,7 @@ def save_csv_table(filename, rows, columns=None):
         columns=columns
     )
 
-    output_path = TABLES_DIR / filename
+    output_path = PREPROCESSING_TABLES_DIR / filename
 
     dataframe.to_csv(
         output_path,
@@ -89,7 +88,6 @@ def save_csv_table(filename, rows, columns=None):
     )
 
     return output_path
-
 
 def export_loading_table(datasets):
     """Export dataset loading statistics."""
