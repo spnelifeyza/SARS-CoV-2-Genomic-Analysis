@@ -1,5 +1,5 @@
 
-"""Generate text reports and structured CSV tables for genomic preprocessing."""
+"""Generate dynamic text reports and structured preprocessing tables."""
 
 from contextlib import redirect_stdout
 from io import StringIO
@@ -19,22 +19,32 @@ from src.preprocessing.integration import (
 
 
 def create_output_directories():
-    """Create directories required for preprocessing outputs."""
+    """Create required result directories."""
 
     for directory in [
         REPORTS_DIR,
         TABLES_DIR,
         FIGURES_DIR
     ]:
-        directory.mkdir(parents=True, exist_ok=True)
+
+        directory.mkdir(
+            parents=True,
+            exist_ok=True
+        )
 
 
 def save_text_report(filename, report_function, *args):
-    """Capture and save a detailed text report."""
+    """Save a generated text report."""
+
+    REPORTS_DIR.mkdir(
+        parents=True,
+        exist_ok=True
+    )
 
     buffer = StringIO()
 
     with redirect_stdout(buffer):
+
         report_function(*args)
 
     output_path = REPORTS_DIR / filename
@@ -44,15 +54,26 @@ def save_text_report(filename, report_function, *args):
         encoding="utf-8"
     )
 
-    print(f"  Saved: {output_path.relative_to(BASE_DIR).as_posix()}")
+    print(
+        f"  Saved: "
+        f"{output_path.relative_to(BASE_DIR).as_posix()}"
+    )
 
     return output_path
 
 
 def save_csv_table(filename, rows, columns=None):
-    """Save structured records as a CSV table."""
+    """Save structured data as a CSV table."""
 
-    dataframe = pd.DataFrame(rows, columns=columns)
+    TABLES_DIR.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    dataframe = pd.DataFrame(
+        rows,
+        columns=columns
+    )
 
     output_path = TABLES_DIR / filename
 
@@ -62,13 +83,16 @@ def save_csv_table(filename, rows, columns=None):
         encoding="utf-8-sig"
     )
 
-    print(f"  Saved: {output_path.relative_to(BASE_DIR).as_posix()}")
+    print(
+        f"  Saved: "
+        f"{output_path.relative_to(BASE_DIR).as_posix()}"
+    )
 
     return output_path
 
 
 def export_loading_table(datasets):
-    """Export sequence and metadata loading statistics."""
+    """Export dataset loading statistics."""
 
     rows = []
 
@@ -91,7 +115,7 @@ def export_loading_table(datasets):
 
 
 def export_sequence_validation_table(results):
-    """Export genomic sequence validation results."""
+    """Export sequence validation results."""
 
     rows = []
 
@@ -161,12 +185,13 @@ def export_metadata_validation_table(results):
 
 
 def export_duplicate_sequences_table(duplicate_groups):
-    """Export groups of identical genomic sequences."""
+    """Export detected duplicate sequence groups."""
 
     rows = []
 
     for group_id, group in enumerate(
-        duplicate_groups, start=1
+        duplicate_groups,
+        start=1
     ):
 
         for record in group:
@@ -189,7 +214,7 @@ def export_duplicate_sequences_table(duplicate_groups):
 
 
 def export_missing_metadata_table(missing_values):
-    """Export missing metadata fields."""
+    """Export missing metadata information."""
 
     return save_csv_table(
         "missing_metadata.csv",
@@ -203,7 +228,7 @@ def export_missing_metadata_table(missing_values):
 
 
 def export_header_mapping_table(header_mapping):
-    """Export original and standardized FASTA identifiers."""
+    """Export original and standardized sequence identifiers."""
 
     return save_csv_table(
         "header_mapping.csv",
@@ -221,7 +246,7 @@ def export_integration_table(
     combined_sequences,
     combined_metadata
 ):
-    """Export integrated sequence and metadata counts."""
+    """Export genomic integration statistics."""
 
     rows = get_integration_statistics(
         combined_sequences,
@@ -241,7 +266,7 @@ def export_integration_table(
 
 
 def export_genome_statistics_table(genome_statistics):
-    """Export genome-level descriptive statistics."""
+    """Export individual genome statistics."""
 
     return save_csv_table(
         "genome_statistics.csv",
@@ -250,7 +275,7 @@ def export_genome_statistics_table(genome_statistics):
 
 
 def export_variant_statistics_table(variant_statistics):
-    """Export variant-level descriptive statistics."""
+    """Export genomic group statistics."""
 
     return save_csv_table(
         "variant_statistics.csv",
@@ -259,18 +284,16 @@ def export_variant_statistics_table(variant_statistics):
 
 
 def export_data_validation_table(export_results):
-    """Export processed data integrity validation results."""
+    """Export processed data integrity checks."""
 
-    rows = []
-
-    for check, passed in (
-        export_results["validation_results"].items()
-    ):
-
-        rows.append({
+    rows = [
+        {
             "validation_check": check,
             "status": "PASS" if passed else "FAIL"
-        })
+        }
+        for check, passed
+        in export_results["validation_results"].items()
+    ]
 
     return save_csv_table(
         "data_export_validation.csv",
@@ -297,7 +320,7 @@ def print_preprocessing_summary(
     figure_files,
     export_results
 ):
-    """Generate a final summary of the genomic preprocessing pipeline."""
+    """Generate a dataset-independent preprocessing summary."""
 
     total_sequences = sum(
         len(data["sequences"])
@@ -320,118 +343,9 @@ def print_preprocessing_summary(
         for result in metadata_results
     )
 
-    retained_sequences = sum(
+    cleaned_sequence_count = sum(
         len(data["sequences"])
         for data in cleaned_datasets.values()
-    )
-
-    retained_metadata = sum(
-        len(data["metadata"])
-        for data in cleaned_datasets.values()
-        if data["metadata"] is not None
-    )
-
-    print("\nPREPROCESSING SUMMARY")
-    print("=" * 65)
-
-    print("\nDATASET QUALITY")
-    print("-" * 65)
-
-    print(f"Total sequences           : {total_sequences}")
-    print(f"Total metadata records    : {total_metadata}")
-    print(f"Valid sequences           : {valid_sequences}")
-    print(f"Valid metadata records    : {valid_metadata}")
-
-    print(
-        f"Invalid sequences         : "
-        f"{len(sequence_results) - valid_sequences}"
-    )
-
-    print(
-        f"Invalid metadata records  : "
-        f"{len(metadata_results) - valid_metadata}"
-    )
-
-    print(
-        f"Duplicate sequence groups : "
-        f"{len(duplicate_groups)}"
-    )
-
-    print(
-        f"Missing metadata values   : "
-        f"{len(missing_values)}"
-    )
-
-    print(f"Retained sequences        : {retained_sequences}")
-    print(f"Retained metadata records : {retained_metadata}")
-
-    print("\nDATA INTEGRATION")
-    print("-" * 65)
-
-    print(
-        f"Standardized headers      : "
-        f"{len(header_mapping)}"
-    )
-
-    print(
-        f"Combined sequences        : "
-        f"{len(combined_sequences)}"
-    )
-
-    print(
-        f"Combined metadata records : "
-        f"{len(combined_metadata)}"
-    )
-
-    print(
-        f"Reference metadata records: "
-        f"{(combined_metadata['Variant'] == 'reference').sum()}"
-    )
-
-    print("\nDESCRIPTIVE STATISTICS")
-    print("-" * 65)
-
-    print(
-        f"Analyzed genomes          : "
-        f"{len(genome_statistics)}"
-    )
-
-    print(
-        f"Analyzed genomic groups   : "
-        f"{len(variant_statistics)}"
-    )
-
-    print(
-        f"Mean genome length        : "
-        f"{genome_statistics['length'].mean():.2f} bp"
-    )
-
-    print(
-        f"Mean GC content           : "
-        f"{genome_statistics['gc_content'].mean():.4f}%"
-    )
-
-    print(
-        f"Mean AT content           : "
-        f"{genome_statistics['at_content'].mean():.4f}%"
-    )
-
-    print(
-        f"Generated figures         : "
-        f"{len(figure_files)}"
-    )
-
-    print("\nDATA EXPORT")
-    print("-" * 65)
-
-    print(
-        f"Exported sequences        : "
-        f"{export_results['sequence_count']}"
-    )
-
-    print(
-        f"Exported metadata records : "
-        f"{export_results['metadata_count']}"
     )
 
     validation_results = (
@@ -442,43 +356,94 @@ def print_preprocessing_summary(
         validation_results.values()
     )
 
+    print("\nPREPROCESSING SUMMARY")
+    print("=" * 75)
+
+    print("\nDATASET OVERVIEW")
+    print("-" * 75)
+
+    print(f"Variant groups: {len(datasets) - 1}")
+    print(f"Total genomic groups: {len(datasets)}")
+    print(f"Total sequences: {total_sequences}")
+    print(f"Total raw metadata: {total_metadata}")
+
+    print("\nGROUP DISTRIBUTION")
+    print("-" * 75)
+
+    for variant, data in datasets.items():
+
+        print(
+            f"{variant:<25}"
+            f"{len(data['sequences']):>8} genomes"
+        )
+
+    print("\nDATA QUALITY")
+    print("-" * 75)
+
     print(
-        f"Export validation checks  : "
+        f"Valid sequences: "
+        f"{valid_sequences}/{total_sequences}"
+    )
+
+    print(
+        f"Valid metadata: "
+        f"{valid_metadata}/{total_metadata}"
+    )
+
+    print(f"Duplicate groups: {len(duplicate_groups)}")
+    print(f"Missing metadata values: {len(missing_values)}")
+    print(f"Retained sequences: {cleaned_sequence_count}")
+    print(f"Standardized headers: {len(header_mapping)}")
+
+    print("\nDATA INTEGRATION")
+    print("-" * 75)
+
+    print(f"Combined sequences: {len(combined_sequences)}")
+    print(f"Combined metadata: {len(combined_metadata)}")
+
+    print("\nDESCRIPTIVE STATISTICS")
+    print("-" * 75)
+
+    print(f"Analyzed genomes: {len(genome_statistics)}")
+    print(f"Analyzed groups: {len(variant_statistics)}")
+
+    print(
+        f"Mean genome length: "
+        f"{genome_statistics['length'].mean():.2f} bp"
+    )
+
+    print(
+        f"Mean GC content: "
+        f"{genome_statistics['gc_content'].mean():.4f}%"
+    )
+
+    print(
+        f"Mean AT content: "
+        f"{genome_statistics['at_content'].mean():.4f}%"
+    )
+
+    print(f"Generated figures: {len(figure_files)}")
+
+    print("\nDATA EXPORT")
+    print("-" * 75)
+
+    print(
+        f"Exported sequences: "
+        f"{export_results['sequence_count']}"
+    )
+
+    print(
+        f"Exported metadata: "
+        f"{export_results['metadata_count']}"
+    )
+
+    print(
+        f"Export validation: "
         f"{passed_checks}/{len(validation_results)}"
     )
 
     print(
-        f"Export integrity          : "
-        f"{'PASSED' if export_results['passed'] else 'FAILED'}"
-    )
-
-    print("\nPROCESSED DATA FILES")
-    print("-" * 65)
-
-    print(
-        export_results["fasta_path"]
-        .relative_to(BASE_DIR).as_posix()
-    )
-
-    print(
-        export_results["metadata_path"]
-        .relative_to(BASE_DIR).as_posix()
-    )
-
-    print("\nPREPROCESSING STAGE STATUS")
-    print("-" * 65)
-
-    print("3.1. Data Loading           : COMPLETED")
-    print("3.2. Data Validation        : PASSED")
-    print("3.3. Metadata Matching      : PASSED")
-    print("3.4. Data Cleaning          : COMPLETED")
-    print("3.5. Header Standardization : COMPLETED")
-    print("3.6. Data Integration       : PASSED")
-    print("3.7. Descriptive Statistics : PASSED")
-    print("     Figure Generation      : COMPLETED")
-
-    print(
-        "3.8. Data Export            : "
+        "Export integrity: "
         + (
             "PASSED"
             if export_results["passed"]
@@ -486,7 +451,22 @@ def print_preprocessing_summary(
         )
     )
 
-    print("=" * 65)
+    print("\nPROCESSED FILES")
+    print("-" * 75)
+
+    print(
+        export_results["fasta_path"]
+        .relative_to(BASE_DIR)
+        .as_posix()
+    )
+
+    print(
+        export_results["metadata_path"]
+        .relative_to(BASE_DIR)
+        .as_posix()
+    )
+
+    print("=" * 75)
 
     print(
         "Preprocessing status: "

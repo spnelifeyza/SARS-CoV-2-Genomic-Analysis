@@ -1,5 +1,5 @@
 
-"""Generate publication-ready figures for genomic descriptive statistics."""
+"""Generate dynamically sized genomic descriptive statistics figures."""
 
 import matplotlib
 
@@ -11,48 +11,45 @@ import numpy as np
 from src.config import (
     BASE_DIR,
     FIGURES_DIR,
-    VARIANTS
+    VARIANT_ORDER,
+    VARIANT_COLORS
 )
 
 
-VARIANT_ORDER = ["reference", *VARIANTS]
-
-VARIANT_COLORS = {
-    "reference": "#64748B",
-    "alpha": "#2563EB",
-    "beta": "#16A34A",
-    "gamma": "#D97706",
-    "delta": "#DC2626",
-    "omicron": "#9333EA"
-}
-
-NUCLEOTIDE_COLORS = {
-    "A": "#16A34A",
-    "T": "#DC2626",
-    "G": "#D97706",
-    "C": "#2563EB"
-}
-
-
 def configure_plot_style():
-    """Configure consistent figure appearance."""
+    """Configure consistent scientific figure styling."""
 
     plt.rcParams.update({
-        "figure.facecolor": "white",
-        "axes.facecolor": "white",
-        "font.size": 11,
-        "axes.titlesize": 14,
-        "axes.titleweight": "bold",
+        "font.family": "DejaVu Sans",
+        "font.size": 10,
+        "axes.titlesize": 13,
         "axes.labelsize": 11,
         "axes.spines.top": False,
         "axes.spines.right": False,
-        "axes.axisbelow": True,
-        "savefig.facecolor": "white"
+        "figure.facecolor": "white",
+        "axes.facecolor": "white"
     })
 
 
+def get_active_variants(genome_statistics):
+    """Return configured groups present in the dataset."""
+
+    available = set(genome_statistics["variant"])
+
+    return [
+        variant
+        for variant in VARIANT_ORDER
+        if variant in available
+    ]
+
+
 def save_figure(fig, filename):
-    """Save a figure and release its resources."""
+    """Save a figure and return its output path."""
+
+    FIGURES_DIR.mkdir(
+        parents=True,
+        exist_ok=True
+    )
 
     output_path = FIGURES_DIR / filename
 
@@ -61,7 +58,8 @@ def save_figure(fig, filename):
     fig.savefig(
         output_path,
         dpi=300,
-        bbox_inches="tight"
+        bbox_inches="tight",
+        facecolor="white"
     )
 
     plt.close(fig)
@@ -81,67 +79,89 @@ def plot_variant_distribution(
     ylabel,
     filename
 ):
-    """Generate a box plot with individual genome observations."""
+    """Plot metric distributions for all available genomic groups."""
 
-    fig, ax = plt.subplots(figsize=(10, 6))
-
-    groups = [
-        genome_statistics[
-            genome_statistics["variant"] == variant
-        ][metric].to_numpy()
-        for variant in VARIANT_ORDER
-    ]
-
-    positions = np.arange(1, len(VARIANT_ORDER) + 1)
-
-    boxplot = ax.boxplot(
-        groups,
-        positions=positions,
-        patch_artist=True,
-        widths=0.5,
-        showfliers=False,
-        medianprops={
-            "color": "#1F2937",
-            "linewidth": 1.5
-        }
+    variants = get_active_variants(
+        genome_statistics
     )
 
-    for patch, variant in zip(
-        boxplot["boxes"],
-        VARIANT_ORDER
-    ):
+    values = [
+        genome_statistics.loc[
+            genome_statistics["variant"] == variant,
+            metric
+        ].dropna().to_numpy()
 
-        patch.set_facecolor(VARIANT_COLORS[variant])
-        patch.set_alpha(0.35)
+        for variant in variants
+    ]
 
-    for position, variant, values in zip(
-        positions,
-        VARIANT_ORDER,
-        groups
-    ):
+    figure_width = max(
+        9,
+        len(variants) * 1.4
+    )
+
+    fig, ax = plt.subplots(
+        figsize=(figure_width, 6)
+    )
+
+    positions = np.arange(
+        1,
+        len(variants) + 1
+    )
+
+    boxplot = ax.boxplot(
+        values,
+        positions=positions,
+        patch_artist=True,
+        widths=0.55,
+        showfliers=False
+    )
+
+    for index, variant in enumerate(variants):
+
+        color = VARIANT_COLORS[variant]
+
+        boxplot["boxes"][index].set_facecolor(
+            color
+        )
+
+        boxplot["boxes"][index].set_alpha(
+            0.35
+        )
+
+        group_values = values[index]
 
         offsets = (
-            np.linspace(-0.12, 0.12, len(values))
-            if len(values) > 1
-            else np.zeros(len(values))
+            np.linspace(
+                -0.15,
+                0.15,
+                len(group_values)
+            )
+            if len(group_values) > 1
+            else np.zeros(len(group_values))
         )
 
         ax.scatter(
-            position + offsets,
-            values,
-            color=VARIANT_COLORS[variant],
-            edgecolor="white",
-            linewidth=0.7,
-            s=45,
+            positions[index] + offsets,
+            group_values,
+            color=color,
+            alpha=0.8,
+            s=25,
             zorder=3
         )
 
     ax.set_xticks(positions)
 
-    ax.set_xticklabels([
-        variant.capitalize()
-        for variant in VARIANT_ORDER
-    ])
+    ax.set_xticklabels(
+        [
+            f"{variant.capitalize()}\n(n={len(group)})"
+            for variant, group in zip(
+                variants,
+                values
+            )
+        ],
+        rotation=30 if len(variants) > 7 else 0,
+        ha="right" if len(variants) > 7 else "center"
+    )
 
     ax.set_title(title)
     ax.set_xlabel("Genomic Group")
@@ -149,8 +169,7 @@ def plot_variant_distribution(
 
     ax.grid(
         axis="y",
-        linestyle="--",
-        alpha=0.3
+        alpha=0.2
     )
 
     return save_figure(fig, filename)
@@ -162,7 +181,7 @@ def plot_genome_length(genome_statistics):
     return plot_variant_distribution(
         genome_statistics,
         "length",
-        "Genome Length Distribution by Variant",
+        "Genome Length Distribution",
         "Genome Length (bp)",
         "genome_length_distribution.png"
     )
@@ -174,84 +193,85 @@ def plot_gc_content(genome_statistics):
     return plot_variant_distribution(
         genome_statistics,
         "gc_content",
-        "GC Content Distribution by Variant",
+        "GC Content Distribution",
         "GC Content (%)",
         "gc_content_distribution.png"
     )
 
 
 def plot_nucleotide_composition(genome_statistics):
-    """Plot mean nucleotide composition for each genomic group."""
+    """Plot mean nucleotide composition by genomic group."""
 
-    columns = [
-        "a_percentage",
-        "t_percentage",
-        "g_percentage",
-        "c_percentage"
-    ]
-
-    composition = (
+    variants = get_active_variants(
         genome_statistics
-        .groupby("variant")[columns]
-        .mean()
-        .reindex(VARIANT_ORDER)
     )
 
-    fig, ax = plt.subplots(figsize=(10, 6))
+    nucleotide_columns = {
+        "A": "a_percentage",
+        "T": "t_percentage",
+        "G": "g_percentage",
+        "C": "c_percentage"
+    }
 
-    positions = np.arange(len(VARIANT_ORDER))
+    nucleotide_colors = {
+        "A": "#2563EB",
+        "T": "#DC2626",
+        "G": "#16A34A",
+        "C": "#D97706"
+    }
 
-    bottom = np.zeros(len(VARIANT_ORDER))
+    group_means = (
+        genome_statistics
+        .groupby("variant")[
+            list(nucleotide_columns.values())
+        ]
+        .mean()
+        .reindex(variants)
+    )
 
-    for nucleotide in ["A", "T", "G", "C"]:
+    fig, ax = plt.subplots(
+        figsize=(
+            max(9, len(variants) * 1.4),
+            6
+        )
+    )
 
-        values = composition[
-            f"{nucleotide.lower()}_percentage"
-        ].to_numpy()
+    positions = np.arange(len(variants))
+
+    bottom = np.zeros(len(variants))
+
+    for nucleotide, column in nucleotide_columns.items():
+
+        values = group_means[column].to_numpy()
 
         ax.bar(
             positions,
             values,
             bottom=bottom,
-            color=NUCLEOTIDE_COLORS[nucleotide],
             label=nucleotide,
+            color=nucleotide_colors[nucleotide],
             width=0.65
         )
-
-        for position, value, base in zip(
-            positions,
-            values,
-            bottom
-        ):
-
-            ax.text(
-                position,
-                base + value / 2,
-                f"{value:.1f}%",
-                ha="center",
-                va="center",
-                color="white",
-                fontsize=9
-            )
 
         bottom += values
 
     ax.set_xticks(positions)
 
-    ax.set_xticklabels([
-        variant.capitalize()
-        for variant in VARIANT_ORDER
-    ])
+    ax.set_xticklabels(
+        [variant.capitalize() for variant in variants],
+        rotation=30 if len(variants) > 7 else 0,
+        ha="right" if len(variants) > 7 else "center"
+    )
 
-    ax.set_title("Mean Nucleotide Composition by Variant")
+    ax.set_title("Mean Nucleotide Composition")
     ax.set_xlabel("Genomic Group")
-    ax.set_ylabel("Nucleotide Composition (%)")
+    ax.set_ylabel("Nucleotide Percentage (%)")
     ax.set_ylim(0, 100)
 
     ax.legend(
         title="Nucleotide",
-        bbox_to_anchor=(1.02, 1),
-        loc="upper left"
+        loc="upper left",
+        bbox_to_anchor=(1.02, 1)
     )
 
     return save_figure(
@@ -267,59 +287,91 @@ def plot_genome_metric(
     xlabel,
     filename
 ):
-    """Generate a horizontal bar chart for individual genomes."""
+    """Plot an individual metric for each genomic sequence."""
+
+    variants = get_active_variants(
+        genome_statistics
+    )
+
+    order = {
+        variant: index
+        for index, variant in enumerate(variants)
+    }
 
     data = genome_statistics.copy()
+
+    data["_group_order"] = (
+        data["variant"].map(order)
+    )
+
+    data = data.sort_values(
+        ["_group_order", "sequence_id"]
+    )
+
+    figure_height = max(
+        6,
+        len(data) * 0.28
+    )
+
+    fig, ax = plt.subplots(
+        figsize=(11, figure_height)
+    )
 
     colors = [
         VARIANT_COLORS[variant]
         for variant in data["variant"]
     ]
 
-    fig, ax = plt.subplots(figsize=(11, 10))
+    positions = np.arange(len(data))
 
     ax.barh(
-        data["sequence_id"],
+        positions,
         data[metric],
         color=colors,
-        height=0.65
+        alpha=0.85
+    )
+
+    ax.set_yticks(positions)
+
+    ax.set_yticklabels(
+        data["sequence_id"],
+        fontsize=8
     )
 
     ax.invert_yaxis()
 
     ax.set_title(title)
     ax.set_xlabel(xlabel)
-    ax.set_ylabel("Genome Identifier")
+    ax.set_ylabel("Genome")
 
     ax.grid(
         axis="x",
-        linestyle="--",
-        alpha=0.3
+        alpha=0.2
     )
 
     return save_figure(fig, filename)
 
 
 def plot_n_content(genome_statistics):
-    """Plot unknown nucleotide percentages for all genomes."""
+    """Plot N percentages for individual genomes."""
 
     return plot_genome_metric(
         genome_statistics,
         "n_percentage",
-        "Unknown Nucleotide Content Across Genomes",
-        "N Content (%)",
+        "N Nucleotide Distribution",
+        "N Percentage (%)",
         "n_content_distribution.png"
     )
 
 
 def plot_ambiguous_content(genome_statistics):
-    """Plot ambiguous nucleotide percentages for all genomes."""
+    """Plot ambiguous nucleotide percentages."""
 
     return plot_genome_metric(
         genome_statistics,
         "ambiguous_percentage",
-        "Ambiguous Nucleotide Content Across Genomes",
-        "Ambiguous Nucleotides (%)",
+        "Ambiguous Nucleotide Distribution",
+        "Ambiguous Nucleotide Percentage (%)",
         "ambiguous_nucleotide_distribution.png"
     )
 
@@ -327,19 +379,12 @@ def plot_ambiguous_content(genome_statistics):
 def generate_statistics_figures(genome_statistics):
     """Generate all descriptive statistics figures."""
 
-    FIGURES_DIR.mkdir(
-        parents=True,
-        exist_ok=True
-    )
-
     configure_plot_style()
 
-    generated_files = [
+    return [
         plot_genome_length(genome_statistics),
         plot_gc_content(genome_statistics),
         plot_nucleotide_composition(genome_statistics),
         plot_n_content(genome_statistics),
         plot_ambiguous_content(genome_statistics)
     ]
-
-    return generated_files

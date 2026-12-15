@@ -1,17 +1,20 @@
 
-"""Test genomic preprocessing functions and automatically generate a test report."""
+"""Test genomic preprocessing, dataset scalability, and automatic reporting."""
 
 import math
 import sys
 import subprocess
+import os
 
 from pathlib import Path
+
 
 # Ensure project modules are accessible during direct execution.
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
+
 
 import pandas as pd
 import pytest
@@ -20,7 +23,8 @@ from Bio.Seq import Seq
 from Bio.SeqRecord import SeqRecord
 
 from src.config import (
-    REPORTS_DIR,
+    TEST_REPORTS_DIR,
+    REFERENCE_ACCESSION,
     REQUIRED_METADATA_COLUMNS,
     EXPECTED_ORGANISM,
     EXPECTED_HOST,
@@ -34,7 +38,8 @@ from src.preprocessing.loader import (
 )
 
 from src.preprocessing.validator import (
-    validate_sequence
+    validate_sequence,
+    validate_dataset
 )
 
 from src.preprocessing.metadata import (
@@ -70,7 +75,72 @@ from src.preprocessing.exporter import (
     validate_exported_data
 )
 
-from src.preprocessing import exporter
+from src.preprocessing.pipeline import (
+    get_dataset_counts
+)
+
+from src.preprocessing import (
+    validator,
+    metadata,
+    cleaner,
+    statistics,
+    exporter
+)
+
+
+# ============================================================
+# TEST CONFIGURATION
+# ============================================================
+
+TEST_VARIANTS = [
+    "alpha",
+    "beta",
+    "gamma",
+    "delta",
+    "omicron"
+]
+
+TEST_LINEAGES = {
+    "alpha": "B.1.1.7",
+    "beta": "B.1.351",
+    "gamma": "P.1",
+    "delta": "B.1.617.2",
+    "omicron": "BA.1"
+}
+
+TEST_GENOMES_PER_VARIANT = 5
+
+TEST_METADATA_COUNT = (
+    len(TEST_VARIANTS) * TEST_GENOMES_PER_VARIANT
+)
+
+TEST_SEQUENCE_COUNT = TEST_METADATA_COUNT + 1
+
+TEST_GROUP_COUNT = len(TEST_VARIANTS) + 1
+
+
+@pytest.fixture(autouse=True)
+def isolate_test_configuration(monkeypatch):
+    """Keep controlled test configuration independent of real datasets."""
+
+    for module in [
+        validator,
+        metadata,
+        cleaner,
+        statistics
+    ]:
+
+        monkeypatch.setattr(
+            module,
+            "VARIANTS",
+            TEST_VARIANTS.copy()
+        )
+
+    monkeypatch.setattr(
+        metadata,
+        "EXPECTED_LINEAGES",
+        TEST_LINEAGES.copy()
+    )
 
 
 # ============================================================
@@ -89,35 +159,45 @@ def create_record(sequence, accession):
 
 @pytest.fixture
 def sample_datasets():
-    """Create a controlled dataset with six genomic groups."""
+    """Create a controlled dataset with predefined genomic groups."""
 
     datasets = {
         "reference": {
             "sequences": [
-                create_record("ATGCGCNN", "NC_TEST.1")
+                create_record(
+                    "ATGCGCNN",
+                    "NC_TEST.1"
+                )
             ],
             "metadata": None
         }
     }
 
-    for variant in VARIANTS:
+    for variant in TEST_VARIANTS:
 
         records = []
         metadata_rows = []
 
-        for index in range(1, 6):
+        for index in range(
+            1,
+            TEST_GENOMES_PER_VARIANT + 1
+        ):
 
             accession = f"{variant.upper()}_{index}.1"
+
             sequence = "ATGC" * 7500
 
-            record = create_record(sequence, accession)
+            record = create_record(
+                sequence,
+                accession
+            )
 
             records.append(record)
 
             metadata_rows.append({
                 "Accession": accession,
                 "Organism_Name": EXPECTED_ORGANISM,
-                "Pangolin": EXPECTED_LINEAGES[variant],
+                "Pangolin": TEST_LINEAGES[variant],
                 "PangoVersions": "test",
                 "Isolate_Strain": "test_isolate",
                 "Length": len(sequence),
@@ -153,6 +233,41 @@ def integrated_data(sample_datasets):
     )
 
 
+@pytest.fixture
+def scalable_datasets(sample_datasets):
+    """Create a valid dataset with unequal genomic group sizes."""
+
+    reference = (
+        sample_datasets["reference"]["sequences"][0]
+    )
+
+    reference.id = REFERENCE_ACCESSION
+    reference.name = REFERENCE_ACCESSION
+    reference.seq = Seq("ATGC" * 7500)
+
+    group_sizes = {
+        "alpha": 2,
+        "beta": 3,
+        "gamma": 4,
+        "delta": 1,
+        "omicron": 5
+    }
+
+    for variant, count in group_sizes.items():
+
+        sample_datasets[variant]["sequences"] = (
+            sample_datasets[variant]["sequences"][:count]
+        )
+
+        sample_datasets[variant]["metadata"] = (
+            sample_datasets[variant]["metadata"]
+            .iloc[:count]
+            .copy()
+        )
+
+    return sample_datasets
+
+
 # ============================================================
 # 3.1. DATA LOADING TESTS
 # ============================================================
@@ -185,11 +300,11 @@ def test_load_metadata(tmp_path):
         encoding="utf-8"
     )
 
-    metadata = load_metadata(csv_path)
+    metadata_frame = load_metadata(csv_path)
 
-    assert len(metadata) == 2
-    assert metadata.iloc[0]["Accession"] == "TEST_1"
-    assert metadata.iloc[1]["Length"] == 6
+    assert len(metadata_frame) == 2
+    assert metadata_frame.iloc[0]["Accession"] == "TEST_1"
+    assert metadata_frame.iloc[1]["Length"] == 6
 
 
 # ============================================================
@@ -307,8 +422,9 @@ def test_valid_metadata(sample_datasets):
         sample_datasets
     )
 
-    assert len(results) == 25
+    assert len(results) == TEST_METADATA_COUNT
     assert not errors
+
     assert all(
         result["valid"]
         for result in results
@@ -428,7 +544,9 @@ def test_data_cleaning(sample_datasets):
         0, "Nuc_Completeness"
     ] = " Complete "
 
-    cleaned = clean_datasets(sample_datasets)
+    cleaned = clean_datasets(
+        sample_datasets
+    )
 
     cleaned_record = (
         cleaned["alpha"]["sequences"][0]
@@ -472,14 +590,14 @@ def test_header_standardization(sample_datasets):
         sample_datasets
     )
 
-    assert len(mapping) == 26
+    assert len(mapping) == TEST_SEQUENCE_COUNT
 
     identifiers = [
         item["standardized_id"]
         for item in mapping
     ]
 
-    assert len(set(identifiers)) == 26
+    assert len(set(identifiers)) == TEST_SEQUENCE_COUNT
 
     original = (
         sample_datasets["alpha"]["sequences"][0]
@@ -492,7 +610,6 @@ def test_header_standardization(sample_datasets):
     assert updated.id == f"Alpha_{original.id}"
     assert updated.description == ""
     assert str(updated.seq) == str(original.seq)
-
     assert original.id == "ALPHA_1.1"
 
 
@@ -510,6 +627,7 @@ def test_duplicate_standardized_id():
     }
 
     with pytest.raises(ValueError):
+
         standardize_headers(datasets)
 
 
@@ -520,20 +638,20 @@ def test_duplicate_standardized_id():
 def test_data_integration(integrated_data):
     """Verify integrated sequence and metadata records."""
 
-    sequences, metadata = integrated_data
+    sequences, metadata_frame = integrated_data
 
-    assert len(sequences) == 26
-    assert len(metadata) == 26
+    assert len(sequences) == TEST_SEQUENCE_COUNT
+    assert len(metadata_frame) == TEST_SEQUENCE_COUNT
 
-    assert metadata["Sequence_ID"].is_unique
-    assert metadata["Accession"].is_unique
+    assert metadata_frame["Sequence_ID"].is_unique
+    assert metadata_frame["Accession"].is_unique
 
     assert [
         record.id for record in sequences
-    ] == metadata["Sequence_ID"].tolist()
+    ] == metadata_frame["Sequence_ID"].tolist()
 
-    reference = metadata[
-        metadata["Variant"] == "reference"
+    reference = metadata_frame[
+        metadata_frame["Variant"] == "reference"
     ]
 
     assert len(reference) == 1
@@ -544,11 +662,11 @@ def test_data_integration(integrated_data):
 def test_integration_validation(integrated_data):
     """Accept correctly integrated genomic data."""
 
-    sequences, metadata = integrated_data
+    sequences, metadata_frame = integrated_data
 
     passed, errors = validate_integration(
         sequences,
-        metadata
+        metadata_frame
     )
 
     assert passed
@@ -558,15 +676,15 @@ def test_integration_validation(integrated_data):
 def test_integration_length_mismatch(integrated_data):
     """Detect incorrect integrated sequence lengths."""
 
-    sequences, metadata = integrated_data
+    sequences, metadata_frame = integrated_data
 
-    metadata = metadata.copy()
+    metadata_frame = metadata_frame.copy()
 
-    metadata.loc[0, "Length"] = 999
+    metadata_frame.loc[0, "Length"] = 999
 
     passed, errors = validate_integration(
         sequences,
-        metadata
+        metadata_frame
     )
 
     assert not passed
@@ -647,10 +765,12 @@ def test_ambiguous_percentage():
     assert result["ambiguous_count"] == 4
     assert result["other_ambiguous_count"] == 2
 
-    assert result["n_percentage"] == pytest.approx(25.0)
+    assert result["n_percentage"] == pytest.approx(
+        25.0
+    )
 
-    assert result["ambiguous_percentage"] == (
-        pytest.approx(50.0)
+    assert result["ambiguous_percentage"] == pytest.approx(
+        50.0
     )
 
 
@@ -690,10 +810,10 @@ def test_variant_statistics():
         for record in records
     ]
 
-    statistics = pd.DataFrame(rows)
+    genome_statistics = pd.DataFrame(rows)
 
-    variant_statistics = (
-        calculate_variant_statistics(statistics)
+    variant_statistics = calculate_variant_statistics(
+        genome_statistics
     )
 
     alpha = variant_statistics.iloc[0]
@@ -711,11 +831,11 @@ def test_variant_statistics():
 def test_dataset_statistics(integrated_data):
     """Verify complete genome and variant statistics."""
 
-    sequences, metadata = integrated_data
+    sequences, metadata_frame = integrated_data
 
     genome_statistics = calculate_dataset_statistics(
         sequences,
-        metadata
+        metadata_frame
     )
 
     variant_statistics = calculate_variant_statistics(
@@ -728,8 +848,8 @@ def test_dataset_statistics(integrated_data):
         sequences
     )
 
-    assert len(genome_statistics) == 26
-    assert len(variant_statistics) == 6
+    assert len(genome_statistics) == TEST_SEQUENCE_COUNT
+    assert len(variant_statistics) == TEST_GROUP_COUNT
 
     assert passed
     assert not errors
@@ -746,7 +866,7 @@ def test_data_export(
 ):
     """Verify FASTA and CSV round-trip integrity."""
 
-    sequences, metadata = integrated_data
+    sequences, metadata_frame = integrated_data
 
     monkeypatch.setattr(
         exporter,
@@ -765,12 +885,12 @@ def test_data_export(
     )
 
     metadata_path = export_combined_metadata(
-        metadata
+        metadata_frame
     )
 
     results = validate_exported_data(
         sequences,
-        metadata,
+        metadata_frame,
         fasta_path,
         metadata_path
     )
@@ -778,8 +898,8 @@ def test_data_export(
     assert fasta_path.exists()
     assert metadata_path.exists()
 
-    assert results["sequence_count"] == 26
-    assert results["metadata_count"] == 26
+    assert results["sequence_count"] == TEST_SEQUENCE_COUNT
+    assert results["metadata_count"] == TEST_SEQUENCE_COUNT
 
     assert results["passed"]
 
@@ -795,7 +915,7 @@ def test_corrupted_export(
 ):
     """Detect modified genomic sequences after export."""
 
-    sequences, metadata = integrated_data
+    sequences, metadata_frame = integrated_data
 
     monkeypatch.setattr(
         exporter,
@@ -814,7 +934,7 @@ def test_corrupted_export(
     )
 
     metadata_path = export_combined_metadata(
-        metadata
+        metadata_frame
     )
 
     fasta_path.write_text(
@@ -824,7 +944,7 @@ def test_corrupted_export(
 
     results = validate_exported_data(
         sequences,
-        metadata,
+        metadata_frame,
         fasta_path,
         metadata_path
     )
@@ -839,19 +959,277 @@ def test_corrupted_export(
 
 
 # ============================================================
-# 3.9. AUTOMATIC TEST EXECUTION AND REPORTING
+# 3.9. DATASET SCALABILITY TESTS
+# ============================================================
+
+def test_dynamic_dataset_counts(scalable_datasets):
+    """Calculate record counts for unequal genomic group sizes."""
+
+    sequence_count, metadata_count = get_dataset_counts(
+        scalable_datasets
+    )
+
+    assert sequence_count == 16
+    assert metadata_count == 15
+
+
+def test_unequal_variant_sizes(scalable_datasets):
+    """Accept variants containing different numbers of genomes."""
+
+    results, errors = validate_dataset(
+        scalable_datasets
+    )
+
+    assert len(results) == 16
+    assert not errors
+
+    assert all(
+        result["valid"]
+        for result in results
+    )
+
+
+def test_dynamic_metadata_matching(scalable_datasets):
+    """Accept metadata matching unequal genomic group sizes."""
+
+    results, errors = validate_metadata(
+        scalable_datasets
+    )
+
+    assert len(results) == 15
+    assert not errors
+
+    assert all(
+        result["valid"]
+        for result in results
+    )
+
+
+def test_empty_variant_dataset(scalable_datasets):
+    """Reject an empty genomic group."""
+
+    scalable_datasets["alpha"]["sequences"] = []
+
+    results, errors = validate_dataset(
+        scalable_datasets
+    )
+
+    assert errors
+
+    assert any(
+        "alpha" in error.lower()
+        for error in errors
+    )
+
+
+def test_dynamic_metadata_count_mismatch(scalable_datasets):
+    """Reject inconsistent FASTA and metadata record counts."""
+
+    scalable_datasets["beta"]["metadata"] = (
+        scalable_datasets["beta"]["metadata"]
+        .iloc[:-1]
+        .copy()
+    )
+
+    results, errors = validate_metadata(
+        scalable_datasets
+    )
+
+    assert errors
+
+    assert any(
+        "beta" in error.lower()
+        for error in errors
+    )
+
+
+def test_dynamic_data_integration(scalable_datasets):
+    """Integrate genomic groups with unequal sample sizes."""
+
+    standardized, mapping = standardize_headers(
+        scalable_datasets
+    )
+
+    sequences, metadata_frame = integrate_datasets(
+        standardized,
+        mapping
+    )
+
+    passed, errors = validate_integration(
+        sequences,
+        metadata_frame
+    )
+
+    assert len(sequences) == 16
+    assert len(metadata_frame) == 16
+
+    assert metadata_frame["Sequence_ID"].is_unique
+    assert metadata_frame["Accession"].is_unique
+
+    assert passed
+    assert not errors
+
+
+def test_additional_variant(
+    scalable_datasets,
+    monkeypatch
+):
+    """Verify support for an additional genomic group."""
+
+    extended_variants = [
+        *TEST_VARIANTS,
+        "omicron_ba2"
+    ]
+
+    extended_lineages = {
+        **TEST_LINEAGES,
+        "omicron_ba2": "BA.2"
+    }
+
+    for module in [
+        validator,
+        metadata,
+        cleaner,
+        statistics
+    ]:
+
+        monkeypatch.setattr(
+            module,
+            "VARIANTS",
+            extended_variants
+        )
+
+    monkeypatch.setattr(
+        metadata,
+        "EXPECTED_LINEAGES",
+        extended_lineages
+    )
+
+    new_record = create_record(
+        "ATGC" * 7500,
+        "BA2_TEST.1"
+    )
+
+    new_metadata = (
+        scalable_datasets["omicron"]["metadata"]
+        .iloc[:1]
+        .copy()
+    )
+
+    new_metadata["Accession"] = "BA2_TEST.1"
+    new_metadata["Pangolin"] = "BA.2"
+
+    scalable_datasets["omicron_ba2"] = {
+        "sequences": [new_record],
+        "metadata": new_metadata
+    }
+
+    sequence_count, metadata_count = get_dataset_counts(
+        scalable_datasets
+    )
+
+    assert sequence_count == 17
+    assert metadata_count == 16
+
+    sequence_results, sequence_errors = validate_dataset(
+        scalable_datasets
+    )
+
+    metadata_results, metadata_errors = validate_metadata(
+        scalable_datasets
+    )
+
+    assert len(sequence_results) == 17
+    assert len(metadata_results) == 16
+
+    assert not sequence_errors
+    assert not metadata_errors
+
+    assert all(
+        result["valid"]
+        for result in sequence_results
+    )
+
+    assert all(
+        result["valid"]
+        for result in metadata_results
+    )
+
+    cleaned_datasets = clean_datasets(
+        scalable_datasets
+    )
+
+    assert "omicron_ba2" in cleaned_datasets
+
+    standardized, mapping = standardize_headers(
+        cleaned_datasets
+    )
+
+    sequences, combined_metadata = integrate_datasets(
+        standardized,
+        mapping
+    )
+
+    integration_passed, integration_errors = (
+        validate_integration(
+            sequences,
+            combined_metadata
+        )
+    )
+
+    assert integration_passed
+    assert not integration_errors
+
+    assert len(sequences) == 17
+    assert len(combined_metadata) == 17
+
+    genome_statistics = calculate_dataset_statistics(
+        sequences,
+        combined_metadata
+    )
+
+    variant_statistics = calculate_variant_statistics(
+        genome_statistics
+    )
+
+    passed, errors = validate_statistics(
+        genome_statistics,
+        variant_statistics,
+        sequences
+    )
+
+    assert len(genome_statistics) == 17
+    assert len(variant_statistics) == 7
+
+    assert "omicron_ba2" in (
+        variant_statistics["variant"].values
+    )
+
+    new_group = variant_statistics[
+        variant_statistics["variant"] == "omicron_ba2"
+    ]
+
+    assert len(new_group) == 1
+    assert new_group.iloc[0]["genome_count"] == 1
+
+    assert passed
+    assert not errors
+
+
+# ============================================================
+# AUTOMATIC TEST EXECUTION AND REPORTING
 # ============================================================
 
 def main():
     """Execute preprocessing tests and automatically save the report."""
 
-    REPORTS_DIR.mkdir(
-        parents=True,
-        exist_ok=True
+    TEST_REPORTS_DIR.mkdir(
+    parents=True,
+    exist_ok=True
     )
 
     report_path = (
-        REPORTS_DIR / "unit_testing_report.txt"
+        TEST_REPORTS_DIR / "preprocessing_unit_testing_report.txt"
     )
 
     test_file = Path(__file__).resolve()
@@ -865,6 +1243,11 @@ def main():
         "--color=no"
     ]
 
+    environment = os.environ.copy()
+
+    environment["PYTHONIOENCODING"] = "utf-8"
+    environment["PYTHONUNBUFFERED"] = "1"
+
     print("\nPREPROCESSING UNIT TESTING")
     print("=" * 75)
 
@@ -877,11 +1260,14 @@ def main():
             "PREPROCESSING UNIT TESTING REPORT\n"
         )
 
-        report_file.write("=" * 75 + "\n\n")
+        report_file.write(
+            "=" * 75 + "\n\n"
+        )
 
         with subprocess.Popen(
             command,
             cwd=PROJECT_ROOT,
+            env=environment,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             text=True,
@@ -892,7 +1278,11 @@ def main():
 
             for line in process.stdout:
 
-                print(line, end="", flush=True)
+                print(
+                    line,
+                    end="",
+                    flush=True
+                )
 
                 report_file.write(line)
                 report_file.flush()
@@ -905,7 +1295,9 @@ def main():
             else "FAILED"
         )
 
-        report_file.write("\n" + "=" * 75 + "\n")
+        report_file.write(
+            "\n" + "=" * 75 + "\n"
+        )
 
         report_file.write(
             f"Pytest exit code: {exit_code}\n"

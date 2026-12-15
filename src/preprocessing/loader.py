@@ -1,75 +1,100 @@
 
-"""Load SARS-CoV-2 genomic sequences and metadata from raw data files."""
+"""Load reference and variant genomic datasets from configured input files."""
 
 import pandas as pd
+
 from Bio import SeqIO
 
-from src.config import RAW_DIR, VARIANTS
+from src.config import (
+    RAW_DIR,
+    REFERENCE_FASTA,
+    VARIANT_CONFIG
+)
 
 
 def load_fasta(file_path):
     """Load genomic sequences from a FASTA file."""
+
     return list(SeqIO.parse(file_path, "fasta"))
 
 
 def load_metadata(file_path):
-    """Load metadata from a CSV file."""
+    """Load genomic metadata from a CSV file."""
+
     return pd.read_csv(file_path)
 
 
 def load_all_data():
-    """Load the reference genome and all variant datasets."""
+    """Load all configured reference and variant datasets."""
 
-    datasets = {}
-
-    # Load reference genome
-    datasets["reference"] = {
-        "sequences": load_fasta(RAW_DIR / "reference.fasta"),
-        "metadata": None
+    datasets = {
+        "reference": {
+            "sequences": load_fasta(
+                RAW_DIR / REFERENCE_FASTA
+            ),
+            "metadata": None
+        }
     }
 
-    # Load variant genomes and metadata
-    for variant in VARIANTS:
+    for variant, settings in VARIANT_CONFIG.items():
+
+        fasta_path = RAW_DIR / settings["fasta"]
+        metadata_path = RAW_DIR / settings["metadata"]
+
         datasets[variant] = {
-            "sequences": load_fasta(
-                RAW_DIR / f"{variant}.fasta"
-            ),
-            "metadata": load_metadata(
-                RAW_DIR / f"{variant}_metadata.csv"
-            )
+            "sequences": load_fasta(fasta_path),
+            "metadata": load_metadata(metadata_path)
         }
 
     return datasets
 
 
 def print_loading_report(datasets):
-    """Display the number of loaded sequences and metadata records."""
+    """Generate a dynamic dataset loading report."""
+
+    print("\nDATA LOADING REPORT")
+    print("=" * 65)
+
+    print(
+        f"{'Variant':<20}"
+        f"{'Sequences':>15}"
+        f"{'Metadata':>15}"
+    )
+
+    print("-" * 65)
 
     total_sequences = 0
     total_metadata = 0
 
-    print("\nDATA LOADING REPORT")
-    print("-" * 45)
-
-    for name, data in datasets.items():
+    for variant, data in datasets.items():
 
         sequence_count = len(data["sequences"])
 
         metadata_count = (
             len(data["metadata"])
             if data["metadata"] is not None
-            else "N/A"
+            else 0
         )
 
         total_sequences += sequence_count
+        total_metadata += metadata_count
 
-        if data["metadata"] is not None:
-            total_metadata += len(data["metadata"])
+        print(
+            f"{variant:<20}"
+            f"{sequence_count:>15}"
+            f"{metadata_count:>15}"
+        )
 
-        print(f"{name.capitalize()}:")
-        print(f"  Sequences: {sequence_count}")
-        print(f"  Metadata records: {metadata_count}")
+    print("-" * 65)
 
-    print("-" * 45)
+    print(
+        f"{'TOTAL':<20}"
+        f"{total_sequences:>15}"
+        f"{total_metadata:>15}"
+    )
+
+    print(f"\nVariant groups: {len(datasets) - 1}")
     print(f"Total sequences: {total_sequences}")
     print(f"Total metadata records: {total_metadata}")
+
+    print("=" * 65)

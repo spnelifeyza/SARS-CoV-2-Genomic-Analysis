@@ -1,5 +1,5 @@
 
-"""Coordinate genomic preprocessing, statistical analysis, and processed data export."""
+"""Coordinate dynamic genomic preprocessing and processed data export."""
 
 from src.preprocessing.loader import (
     load_all_data,
@@ -69,8 +69,34 @@ from src.preprocessing.reporter import (
 )
 
 
+def get_dataset_counts(datasets):
+    """Calculate expected record counts from loaded genomic data."""
+
+    sequence_count = sum(
+        len(data["sequences"])
+        for data in datasets.values()
+    )
+
+    metadata_count = sum(
+        len(data["sequences"])
+        for variant, data in datasets.items()
+        if variant != "reference"
+    )
+
+    return sequence_count, metadata_count
+
+
+def stop_pipeline(message):
+    """Terminate preprocessing after a failed stage."""
+
+    print(f"\n{message}")
+    print("Pipeline status: FAILED")
+
+    raise SystemExit(1)
+
+
 def main():
-    """Execute the complete genomic data preprocessing pipeline."""
+    """Execute the genomic preprocessing pipeline."""
 
     create_output_directories()
 
@@ -83,9 +109,24 @@ def main():
     # 3.1. DATA LOADING
     # ========================================================
 
-    datasets = load_all_data()
+    try:
+
+        datasets = load_all_data()
+
+    except (OSError, ValueError) as error:
+
+        stop_pipeline(
+            f"[3.1] Data Loading: FAILED\nError: {error}"
+        )
+
+    expected_sequences, expected_metadata = (
+        get_dataset_counts(datasets)
+    )
 
     print("\n[3.1] Data Loading: COMPLETED")
+
+    print(f"  Variant groups: {len(datasets) - 1}")
+    print(f"  Loaded sequences: {expected_sequences}")
 
     generated_files.append(
         save_text_report(
@@ -103,13 +144,14 @@ def main():
     # 3.2. DATA VALIDATION
     # ========================================================
 
-    sequence_results, sequence_errors = validate_dataset(
-        datasets
+    sequence_results, sequence_errors = (
+        validate_dataset(datasets)
     )
 
     sequence_passed = (
-        not sequence_errors
-        and len(sequence_results) == 26
+        expected_sequences > 0
+        and not sequence_errors
+        and len(sequence_results) == expected_sequences
         and all(
             result["valid"]
             for result in sequence_results
@@ -120,7 +162,9 @@ def main():
         "PASSED" if sequence_passed else "FAILED"
     )
 
-    print(f"\n[3.2] Data Validation: {sequence_status}")
+    print(
+        f"\n[3.2] Data Validation: {sequence_status}"
+    )
 
     generated_files.append(
         save_text_report(
@@ -132,20 +176,23 @@ def main():
     )
 
     generated_files.append(
-        export_sequence_validation_table(sequence_results)
+        export_sequence_validation_table(
+            sequence_results
+        )
     )
 
     # ========================================================
     # 3.3. METADATA MATCHING
     # ========================================================
 
-    metadata_results, metadata_errors = validate_metadata(
-        datasets
+    metadata_results, metadata_errors = (
+        validate_metadata(datasets)
     )
 
     metadata_passed = (
-        not metadata_errors
-        and len(metadata_results) == 25
+        expected_metadata > 0
+        and not metadata_errors
+        and len(metadata_results) == expected_metadata
         and all(
             result["valid"]
             for result in metadata_results
@@ -156,7 +203,9 @@ def main():
         "PASSED" if metadata_passed else "FAILED"
     )
 
-    print(f"\n[3.3] Metadata Matching: {metadata_status}")
+    print(
+        f"\n[3.3] Metadata Matching: {metadata_status}"
+    )
 
     generated_files.append(
         save_text_report(
@@ -168,15 +217,16 @@ def main():
     )
 
     generated_files.append(
-        export_metadata_validation_table(metadata_results)
+        export_metadata_validation_table(
+            metadata_results
+        )
     )
 
     if not sequence_passed or not metadata_passed:
 
-        print("\nPipeline status: FAILED")
-        print("Check validation reports in results/reports/")
-
-        raise SystemExit(1)
+        stop_pipeline(
+            "Check validation reports in results/reports/."
+        )
 
     # ========================================================
     # 3.4. DATA CLEANING
@@ -186,9 +236,13 @@ def main():
         datasets
     )
 
-    missing_values = detect_missing_metadata(datasets)
+    missing_values = detect_missing_metadata(
+        datasets
+    )
 
-    cleaned_datasets = clean_datasets(datasets)
+    cleaned_datasets = clean_datasets(
+        datasets
+    )
 
     print("\n[3.4] Data Cleaning: COMPLETED")
 
@@ -203,20 +257,33 @@ def main():
     )
 
     generated_files.append(
-        export_duplicate_sequences_table(duplicate_groups)
+        export_duplicate_sequences_table(
+            duplicate_groups
+        )
     )
 
     generated_files.append(
-        export_missing_metadata_table(missing_values)
+        export_missing_metadata_table(
+            missing_values
+        )
     )
 
     # ========================================================
     # 3.5. HEADER STANDARDIZATION
     # ========================================================
 
-    standardized_datasets, header_mapping = (
-        standardize_headers(cleaned_datasets)
-    )
+    try:
+
+        standardized_datasets, header_mapping = (
+            standardize_headers(cleaned_datasets)
+        )
+
+    except ValueError as error:
+
+        stop_pipeline(
+            f"[3.5] Header Standardization: FAILED\n"
+            f"Error: {error}"
+        )
 
     original_sequences = {
         record.id: str(record.seq)
@@ -231,25 +298,34 @@ def main():
     }
 
     standardization_passed = (
-        len(header_mapping) == len(sequence_results)
-        and len(standardized_sequences) == len(sequence_results)
+        len(header_mapping) == expected_sequences
+        and len(original_sequences) == expected_sequences
+        and len(standardized_sequences) == expected_sequences
         and len({
             item["original_accession"]
             for item in header_mapping
-        }) == len(sequence_results)
+        }) == expected_sequences
+        and len({
+            item["standardized_id"]
+            for item in header_mapping
+        }) == expected_sequences
         and all(
-            original_sequences[item["original_accession"]]
-            == standardized_sequences[item["standardized_id"]]
+            item["original_accession"] in original_sequences
+            and item["standardized_id"] in standardized_sequences
+            and original_sequences[
+                item["original_accession"]
+            ] == standardized_sequences[
+                item["standardized_id"]
+            ]
             for item in header_mapping
         )
     )
 
     if not standardization_passed:
 
-        print("\n[3.5] Header Standardization: FAILED")
-        print("Pipeline status: FAILED")
-
-        raise SystemExit(1)
+        stop_pipeline(
+            "[3.5] Header Standardization: FAILED"
+        )
 
     print("\n[3.5] Header Standardization: COMPLETED")
 
@@ -262,7 +338,9 @@ def main():
     )
 
     generated_files.append(
-        export_header_mapping_table(header_mapping)
+        export_header_mapping_table(
+            header_mapping
+        )
     )
 
     # ========================================================
@@ -280,11 +358,10 @@ def main():
 
     except ValueError as error:
 
-        print("\n[3.6] Data Integration: FAILED")
-        print(f"Error: {error}")
-        print("Pipeline status: FAILED")
-
-        raise SystemExit(1) from error
+        stop_pipeline(
+            f"[3.6] Data Integration: FAILED\n"
+            f"Error: {error}"
+        )
 
     integration_passed, integration_errors = (
         validate_integration(
@@ -293,13 +370,13 @@ def main():
         )
     )
 
-    if len(combined_sequences) != len(sequence_results):
+    if len(combined_sequences) != expected_sequences:
 
         integration_errors.append(
             "Unexpected number of integrated sequences."
         )
 
-    if len(combined_metadata) != len(metadata_results) + 1:
+    if len(combined_metadata) != expected_sequences:
 
         integration_errors.append(
             "Unexpected number of integrated metadata records."
@@ -314,7 +391,9 @@ def main():
         "PASSED" if integration_passed else "FAILED"
     )
 
-    print(f"\n[3.6] Data Integration: {integration_status}")
+    print(
+        f"\n[3.6] Data Integration: {integration_status}"
+    )
 
     generated_files.append(
         save_text_report(
@@ -336,10 +415,9 @@ def main():
 
     if not integration_passed:
 
-        print("\nPipeline status: FAILED")
-        print("Check data_integration_report.txt")
-
-        raise SystemExit(1)
+        stop_pipeline(
+            "Check data_integration_report.txt."
+        )
 
     # ========================================================
     # 3.7. DESCRIPTIVE STATISTICS
@@ -367,8 +445,7 @@ def main():
     )
 
     print(
-        f"\n[3.7] Descriptive Statistics: "
-        f"{statistics_status}"
+        f"\n[3.7] Descriptive Statistics: {statistics_status}"
     )
 
     generated_files.append(
@@ -396,10 +473,9 @@ def main():
 
     if not statistics_passed:
 
-        print("\nPipeline status: FAILED")
-        print("Check descriptive_statistics_report.txt")
-
-        raise SystemExit(1)
+        stop_pipeline(
+            "Check descriptive_statistics_report.txt."
+        )
 
     print("\n[3.7] Figure Generation: STARTED")
 
@@ -441,11 +517,9 @@ def main():
 
     except (OSError, ValueError) as error:
 
-        print("[3.8] Data Export: FAILED")
-        print(f"Error: {error}")
-        print("Pipeline status: FAILED")
-
-        raise SystemExit(1) from error
+        stop_pipeline(
+            f"[3.8] Data Export: FAILED\nError: {error}"
+        )
 
     generated_files.append(
         save_text_report(
@@ -463,12 +537,9 @@ def main():
 
     if not export_results["passed"]:
 
-        print("[3.8] Data Export: FAILED")
-        print("Check data_export_report.txt")
-        print("Do not use the failed exported files.")
-        print("Pipeline status: FAILED")
-
-        raise SystemExit(1)
+        stop_pipeline(
+            "Data export failed. Do not use exported files."
+        )
 
     print("[3.8] Data Export: PASSED")
 
@@ -476,25 +547,54 @@ def main():
     # PREPROCESSING SUMMARY
     # ========================================================
 
-    print("\nPREPROCESSING SUMMARY")
-    print("-" * 65)
+    generated_files.append(
+        save_text_report(
+            "preprocessing_summary.txt",
+            print_preprocessing_summary,
+            datasets,
+            sequence_results,
+            metadata_results,
+            duplicate_groups,
+            missing_values,
+            cleaned_datasets,
+            header_mapping,
+            combined_sequences,
+            combined_metadata,
+            genome_statistics,
+            variant_statistics,
+            figure_files,
+            export_results
+        )
+    )
 
     valid_sequences = sum(
-        result["valid"] for result in sequence_results
+        result["valid"]
+        for result in sequence_results
     )
 
     valid_metadata = sum(
-        result["valid"] for result in metadata_results
+        result["valid"]
+        for result in metadata_results
     )
+
+    validation_results = (
+        export_results["validation_results"]
+    )
+
+    print("\nPREPROCESSING SUMMARY")
+    print("=" * 65)
+
+    print(f"Variant groups        : {len(datasets) - 1}")
+    print(f"Total genomic groups  : {len(datasets)}")
 
     print(
         f"Valid sequences       : "
-        f"{valid_sequences}/{len(sequence_results)}"
+        f"{valid_sequences}/{expected_sequences}"
     )
 
     print(
         f"Valid metadata        : "
-        f"{valid_metadata}/{len(metadata_results)}"
+        f"{valid_metadata}/{expected_metadata}"
     )
 
     print(f"Duplicate groups      : {len(duplicate_groups)}")
@@ -516,34 +616,10 @@ def main():
         f"{export_results['metadata_count']}"
     )
 
-    validation_results = (
-        export_results["validation_results"]
-    )
-
     print(
         f"Export validation     : "
-        f"{sum(validation_results.values())}/"
-        f"{len(validation_results)}"
-    )
-
-    generated_files.append(
-        save_text_report(
-            "preprocessing_summary.txt",
-            print_preprocessing_summary,
-            datasets,
-            sequence_results,
-            metadata_results,
-            duplicate_groups,
-            missing_values,
-            cleaned_datasets,
-            header_mapping,
-            combined_sequences,
-            combined_metadata,
-            genome_statistics,
-            variant_statistics,
-            figure_files,
-            export_results
-        )
+        f"{sum(validation_results.values())}"
+        f"/{len(validation_results)}"
     )
 
     print(f"Generated files       : {len(generated_files)}")
