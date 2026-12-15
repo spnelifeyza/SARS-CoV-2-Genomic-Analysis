@@ -1,0 +1,21 @@
+
+DATA INTEGRATION REPORT
+-----------------------------------------------------------------
+Variant        Sequences      Metadata       Status    
+-----------------------------------------------------------------
+reference      1              1              PASS      
+alpha          5              5              PASS      
+beta           5              5              PASS      
+gamma          5              5              PASS      
+delta          5              5              PASS      
+omicron        5              5              PASS      
+-----------------------------------------------------------------
+Combined sequences: 26
+Combined metadata records: 26
+Unique sequence identifiers: 26
+Unique accessions: 26
+Reference metadata: GENERATED FROM AVAILABLE DATA
+Unavailable reference fields: LEFT EMPTY
+Original accessions: PRESERVED
+-----------------------------------------------------------------
+Data integration: PASSED

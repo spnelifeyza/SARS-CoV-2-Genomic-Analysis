@@ -1,0 +1,71 @@
+ALIGNMENT STATISTICS
+==============================================================================================================
+
+SEQUENCE-LEVEL STATISTICS
+--------------------------------------------------------------------------------------------------------------
+       Sequence_ID  NW_Score  SW_Score  NW_Identity  SW_Identity  DP_Diagonal_Rate  Score_Difference
+  Alpha_OZ291865.1       667       667      99.8505      99.8505           98.4848                 0
+  Alpha_MZ255480.1       667       667      99.8505      99.8505           98.4848                 0
+  Alpha_MZ255434.1       665       665      99.7010      99.7010           96.9697                 0
+  Alpha_OD965488.1       667       667      99.8505      99.8505           98.4848                 0
+  Alpha_MZ320769.1       667       667      99.8505      99.8505           98.4848                 0
+   Beta_OD927808.1       663       663      99.5516      99.5516           95.4545                 0
+   Beta_MW964609.1       663       663      99.5516      99.5516           95.4545                 0
+   Beta_PP522439.1       663       663      99.5516      99.5516           95.4545                 0
+   Beta_OM062514.1       663       663      99.5516      99.5516           95.4545                 0
+   Beta_OQ757017.1       661       661      99.4021      99.4021           93.9394                 0
+  Gamma_MZ283260.1       661       661      99.4021      99.4021           93.9394                 0
+  Gamma_OZ062676.1       663       663      99.5516      99.5516           95.4545                 0
+  Gamma_MZ415685.1       661       661      99.4021      99.4021           93.9394                 0
+  Gamma_MZ132687.1       661       661      99.4021      99.4021           93.9394                 0
+  Gamma_MZ307834.1       661       661      99.4021      99.4021           94.3939                 0
+  Delta_MZ576143.1       665       665      99.7010      99.7010           96.9697                 0
+  Delta_MZ859891.1       665       665      99.7010      99.7010           96.9697                 0
+  Delta_ON195451.1       665       665      99.7010      99.7010           96.9697                 0
+  Delta_OL743827.1       665       665      99.7010      99.7010           96.9697                 0
+  Delta_OR302777.1       665       665      99.7010      99.7010           96.9697                 0
+Omicron_OM010664.1       641       641      98.0539      98.0539           84.7692                 0
+Omicron_OY628814.1       637       637      97.6084      97.6084           80.4545                 0
+Omicron_OM664281.1       637       637      97.6084      97.6084           80.4545                 0
+Omicron_OP769021.1       637       637      97.6084      97.6084           80.4545                 0
+Omicron_OM878790.1       637       637      97.6084      97.6084           80.4545                 0
+
+VARIANT-LEVEL STATISTICS
+--------------------------------------------------------------------------------------------------------------
+Variant  Genome_Count  NW_Mean_Score  SW_Mean_Score  NW_Mean_Identity  SW_Mean_Identity  DP_Mean_Rate
+  alpha             5       666.6000       666.6000           99.8206           99.8206       98.1818
+   beta             5       662.6000       662.6000           99.5217           99.5217       95.1515
+  gamma             5       661.4000       661.4000           99.4320           99.4320       94.3333
+  delta             5       665.0000       665.0000           99.7010           99.7010       96.9697
+omicron             5       637.8000       637.8000           97.6975           97.6975       81.3175
+
+VARIANT-LEVEL MUTATION STATISTICS
+--------------------------------------------------------------------------------------------------------------
+Variant  NW_Total_Mismatches  NW_Total_Insertions  NW_Total_Deletions  NW_Total_Ambiguous
+  alpha                    6                    0                   0                   0
+   beta                   16                    0                   0                   0
+  gamma                   19                    0                   0                   0
+  delta                   10                    0                   0                   0
+omicron                   77                    0                   0                   1
+
+OVERALL ALIGNMENT SUMMARY
+--------------------------------------------------------------------------------------------------------------
+Total comparisons        : 25
+Variant count            : 5
+Mean NW score            : 658.6800
+Mean SW score            : 658.6800
+Mean NW identity         : 99.2346%
+Mean SW identity         : 99.2346%
+Mean dot plot rate       : 93.1908%
+Total NW mismatches      : 128
+Total SW mismatches      : 128
+Total dot plot matches   : 15617
+Mean reference coverage  : 100.0000%
+Mean query coverage      : 100.0000%
+Equal NW/SW scores       : 25
+Higher local scores      : 0
+Total NW comparison time : 9.1776 seconds
+Total SW comparison time : 11.9582 seconds
+Total DP comparison time : 0.0605 seconds
+==============================================================================================================
+Alignment statistics validation: PASSED

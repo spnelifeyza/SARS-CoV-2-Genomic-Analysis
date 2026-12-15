@@ -1,0 +1,179 @@
+{
+    "Analysis": "SARS-CoV-2 Mutation Analysis",
+    "Started_At_UTC": "2026-12-15T14:43:10.949563+00:00",
+    "Status": "success",
+    "Total_Stages": 12,
+    "Stages": [
+        {
+            "Stage_Number": 1,
+            "Stage_Name": "Loader",
+            "Started_At_UTC": "2026-12-15T14:43:10.960230+00:00",
+            "Status": "success",
+            "Finished_At_UTC": "2026-12-15T14:43:10.985029+00:00",
+            "Duration_Seconds": 0.024114
+        },
+        {
+            "Stage_Number": 2,
+            "Stage_Name": "Validator",
+            "Started_At_UTC": "2026-12-15T14:43:10.987040+00:00",
+            "Status": "success",
+            "Finished_At_UTC": "2026-12-15T14:43:11.015352+00:00",
+            "Duration_Seconds": 0.032171
+        },
+        {
+            "Stage_Number": 3,
+            "Stage_Name": "Coordinate Mapper",
+            "Started_At_UTC": "2026-12-15T14:43:11.015352+00:00",
+            "Status": "success",
+            "Finished_At_UTC": "2026-12-15T14:43:11.021975+00:00",
+            "Duration_Seconds": 0.006302
+        },
+        {
+            "Stage_Number": 4,
+            "Stage_Name": "Mutation Detector",
+            "Started_At_UTC": "2026-12-15T14:43:11.021975+00:00",
+            "Status": "success",
+            "Finished_At_UTC": "2026-12-15T14:43:11.683858+00:00",
+            "Duration_Seconds": 0.65599
+        },
+        {
+            "Stage_Number": 5,
+            "Stage_Name": "Region Annotator",
+            "Started_At_UTC": "2026-12-15T14:43:11.683858+00:00",
+            "Status": "success",
+            "Finished_At_UTC": "2026-12-15T14:43:11.688872+00:00",
+            "Duration_Seconds": 0.006538
+        },
+        {
+            "Stage_Number": 6,
+            "Stage_Name": "Amino Acid Analyzer",
+            "Started_At_UTC": "2026-12-15T14:43:11.688872+00:00",
+            "Status": "success",
+            "Finished_At_UTC": "2026-12-15T14:43:11.820090+00:00",
+            "Duration_Seconds": 0.128112
+        },
+        {
+            "Stage_Number": 7,
+            "Stage_Name": "Frequency Analyzer",
+            "Started_At_UTC": "2026-12-15T14:43:11.820090+00:00",
+            "Status": "success",
+            "Finished_At_UTC": "2026-12-15T14:43:12.811876+00:00",
+            "Duration_Seconds": 0.99531
+        },
+        {
+            "Stage_Number": 8,
+            "Stage_Name": "Variant Comparator",
+            "Started_At_UTC": "2026-12-15T14:43:12.811876+00:00",
+            "Status": "success",
+            "Finished_At_UTC": "2026-12-15T14:43:12.825839+00:00",
+            "Duration_Seconds": 0.013889
+        },
+        {
+            "Stage_Number": 9,
+            "Stage_Name": "Statistics",
+            "Started_At_UTC": "2026-12-15T14:43:12.832356+00:00",
+            "Status": "success",
+            "Finished_At_UTC": "2026-12-15T14:43:12.846523+00:00",
+            "Duration_Seconds": 0.014275
+        },
+        {
+            "Stage_Number": 10,
+            "Stage_Name": "Exporter",
+            "Started_At_UTC": "2026-12-15T14:43:12.847492+00:00",
+            "Status": "success",
+            "Finished_At_UTC": "2026-12-15T14:43:13.318437+00:00",
+            "Duration_Seconds": 0.471516
+        },
+        {
+            "Stage_Number": 11,
+            "Stage_Name": "Visualizer",
+            "Started_At_UTC": "2026-12-15T14:43:13.318437+00:00",
+            "Status": "success",
+            "Finished_At_UTC": "2026-12-15T14:43:46.852033+00:00",
+            "Duration_Seconds": 33.532581
+        },
+        {
+            "Stage_Number": 12,
+            "Stage_Name": "Reporter",
+            "Started_At_UTC": "2026-12-15T14:43:46.852033+00:00",
+            "Status": "success",
+            "Finished_At_UTC": "2026-12-15T14:43:47.202020+00:00",
+            "Duration_Seconds": 0.359045
+        }
+    ],
+    "Input_Files": {
+        "Aligned_FASTA": {
+            "Relative_Path": "data/aligned/aligned_genomes.fasta",
+            "File_Size_Bytes": 804268,
+            "SHA256": "30d40325bb83370a2a00be7f49b3e5607403eaf3bd7fb8da99452e3156effc14"
+        },
+        "Metadata": {
+            "Relative_Path": "data/processed/combined_metadata.csv",
+            "File_Size_Bytes": 5406,
+            "SHA256": "d0970ae4b6145ca0822c3f0bc6c646ca68b075d43b0e42e41478c34aed6e4540"
+        },
+        "Reference_GenBank": {
+            "Relative_Path": "data/raw/reference.gb",
+            "File_Size_Bytes": 78517,
+            "SHA256": "87744b176aa9ce71350c8becf0d062950dbc485a59766fcfe723ec859f6b6d5c"
+        }
+    },
+    "Input_Integrity": "passed",
+    "Output_Manifests": {
+        "Export_Manifest": {
+            "Relative_Path": "results/tables/mutation/export_manifest.json",
+            "File_Size_Bytes": 11903,
+            "SHA256": "093945b183abb283ff82512842ddcd623b3902b47898b22d38acc6d885fb7966"
+        },
+        "Figure_Manifest": {
+            "Relative_Path": "results/figures/mutation/figure_manifest.json",
+            "File_Size_Bytes": 54427,
+            "SHA256": "1417ec65a328c23e06b6fb93647a28c7aa5f20b0a88eafa02d5d898cc23f68d0"
+        },
+        "Report_Manifest": {
+            "Relative_Path": "results/reports/mutation/report_manifest.json",
+            "File_Size_Bytes": 5887,
+            "SHA256": "d1a115ef9e4b7070d3bf33eac0425ee80695f956381fe2bc3d2796eef141bc8d"
+        }
+    },
+    "Dataset_Summary": {
+        "Reference_ID": "Reference_NC_045512.2",
+        "Total_Genomes": 26,
+        "Reference_Count": 1,
+        "Query_Genomes": 25,
+        "Variant_Count": 5,
+        "Reference_Length": 29903,
+        "Alignment_Length": 29916,
+        "Reference_Gap_Count": 13
+    },
+    "Mutation_Summary": {
+        "Total_Mutation_Events": 1075,
+        "Unique_Mutations": 300,
+        "Substitution_Count": 988,
+        "Insertion_Count": 10,
+        "Deletion_Count": 77,
+        "Coding_Mutations": 1005,
+        "Non_Coding_Mutations": 70,
+        "Mixed_Region_Mutations": 0
+    },
+    "Amino_Acid_Summary": {
+        "CDS_Count": 12,
+        "Total_Effect_Records": 1332,
+        "Raw_AA_Observations": 837,
+        "Unique_AA_Observations": 805,
+        "Duplicate_AA_Observations": 32,
+        "Unique_AA_Changes": 233
+    },
+    "Output_Summary": {
+        "Exported_Files": 34,
+        "Generated_Figures": 89,
+        "Figure_Manifest_Files": 1,
+        "Generated_Reports": 12,
+        "Report_Output_Files": 13
+    },
+    "Finished_At_UTC": "2026-12-15T14:43:47.212543+00:00",
+    "Total_Duration_Seconds": 36.261582,
+    "Completed_Stages": 12,
+    "Failed_Stages": 0,
+    "Skipped_Stages": 0
+}

@@ -1,0 +1,65 @@
+====================================================================================================
+SARS-CoV-2 GENOMIC ANALYSIS
+AMINO ACID ANALYSIS REPORT
+====================================================================================================
+Generated at UTC: 2026-12-15T14:43:47.048200+00:00
+
+ALGORITHM
+----------------------------------------------------------------------------------------------------
+Use GenBank CDS annotations and reference-to-alignment coordinate maps to identify affected codons. Reconstruct query codons and classify amino acid effects.
+
+AMINO ACID SUMMARY
+----------------------------------------------------------------------------------------------------
+Cds Count                               : 12
+Total Effect Records                    : 1332
+Raw Aa Observations                     : 837
+Unique Aa Observations                  : 805
+Duplicate Aa Observations               : 32
+Unique Aa Changes                       : 233
+
+AMINO ACID EFFECT DISTRIBUTION
+----------------------------------------------------------------------------------------------------
+  Mutation Effect  Effect Count  Percentage
+         missense           829     62.2372
+       synonymous           321     24.0991
+ inframe_deletion            93      6.9820
+       non_coding            70      5.2553
+        stop_gain             8      0.6006
+          complex             6      0.4505
+inframe_insertion             5      0.3754
+        stop_loss             0      0.0000
+       start_loss             0      0.0000
+        ambiguous             0      0.0000
+       frameshift             0      0.0000
+
+PROTEIN STATISTICS
+----------------------------------------------------------------------------------------------------
+  Gene     Protein ID             Protein Product  Effect Records  Raw AA Observations  Unique AA Observations  Unique AA Changes
+ORF1ab YP_009724389.1          ORF1ab polyprotein             363                  190                     190                 76
+ORF1ab YP_009725295.1           ORF1a polyprotein             257                  127                     127                 51
+     S YP_009724390.1        surface glycoprotein             384                  321                     315                 58
+  ORF8 YP_009724396.1                ORF8 protein              37                   26                      26                  8
+     N YP_009724397.2 nucleocapsid phosphoprotein             118                  102                      76                 18
+     E YP_009724392.1            envelope protein              13                   13                      13                  4
+ ORF7a YP_009724395.1               ORF7a protein              13                   10                      10                  2
+     M YP_009724393.1       membrane glycoprotein              25                   22                      22                  6
+ ORF3a YP_009724391.1               ORF3a protein              38                   25                      25                  9
+ ORF7b YP_009725318.1                       ORF7b               7                    1                       1                  1
+  ORF6 YP_009724394.1                ORF6 protein               5                    0                       0                  0
+ ORF10 YP_009725255.1               ORF10 protein               2                    0                       0                  0
+
+DEDUPLICATION
+----------------------------------------------------------------------------------------------------
+Genome-level observation key:
+Sequence_ID + Protein_ID + Amino_Acid_Change
+
+Distinct amino acid mutation key:
+Protein_ID + Amino_Acid_Change
+
+LIMITATIONS
+----------------------------------------------------------------------------------------------------
+Overlapping CDS models can produce multiple effect records for one nucleotide mutation. ORF1a and ORF1ab are overlapping protein models. Indel effects are evaluated conservatively. Full query protein reconstruction is not performed.
+
+====================================================================================================
+END OF REPORT
+====================================================================================================

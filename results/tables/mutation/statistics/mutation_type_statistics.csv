@@ -1,0 +1,4 @@
+﻿Mutation_Type,Event_Count,Unique_Mutations,Affected_Bases,Percentage,Mean_Event_Length,Maximum_Event_Length
+substitution,988,283,988,91.907,1,1
+insertion,10,2,65,0.9302,6.5,9
+deletion,77,15,484,7.1628,6.2857,15

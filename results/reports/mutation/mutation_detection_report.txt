@@ -1,0 +1,78 @@
+====================================================================================================
+SARS-CoV-2 GENOMIC ANALYSIS
+MUTATION DETECTION REPORT
+====================================================================================================
+Generated at UTC: 2026-12-15T14:43:47.020124+00:00
+
+ALGORITHM
+----------------------------------------------------------------------------------------------------
+Compare each aligned query sequence against the reference. Classify alignment columns and group consecutive insertion or deletion columns into mutation events.
+
+MUTATION SUMMARY
+----------------------------------------------------------------------------------------------------
+Total Mutation Events                   : 1075
+Unique Mutations                        : 300
+Substitution Count                      : 988
+Insertion Count                         : 10
+Deletion Count                          : 77
+Coding Mutations                        : 1005
+Non Coding Mutations                    : 70
+Mixed Region Mutations                  : 0
+
+ALIGNMENT COLUMN CLASSIFICATION
+----------------------------------------------------------------------------------------------------
+Match                                   : 743448
+Substitution                            : 988
+Insertion                               : 65
+Deletion                                : 484
+Shared Gap                              : 260
+Ambiguous                               : 811
+Terminal Gap                            : 1844
+
+MUTATION TYPE STATISTICS
+----------------------------------------------------------------------------------------------------
+Mutation Type  Event Count  Unique Mutations  Affected Bases  Percentage  Mean Event Length  Maximum Event Length
+ substitution          988               283             988     91.9070             1.0000                     1
+    insertion           10                 2              65      0.9302             6.5000                     9
+     deletion           77                15             484      7.1628             6.2857                    15
+
+MUTATION BURDEN PER GENOME
+----------------------------------------------------------------------------------------------------
+       Sequence ID  Total Mutations  Substitution Count  Insertion Count  Deletion Count
+  Alpha_OZ291865.1               41                  37                0               4
+  Alpha_MZ255480.1               40                  35                0               5
+  Alpha_MZ255434.1               42                  38                0               4
+  Alpha_OD965488.1               34                  30                0               4
+  Alpha_MZ320769.1               48                  44                0               4
+   Beta_OD927808.1               25                  23                0               2
+   Beta_MW964609.1               29                  27                0               2
+   Beta_PP522439.1               23                  21                0               2
+   Beta_OM062514.1               30                  28                0               2
+   Beta_OQ757017.1               30                  28                0               2
+  Gamma_MZ283260.1               42                  40                1               1
+  Gamma_OZ062676.1               40                  38                1               1
+  Gamma_MZ415685.1               41                  39                1               1
+  Gamma_MZ132687.1               41                  39                1               1
+  Gamma_MZ307834.1               44                  42                1               1
+  Delta_MZ576143.1               39                  39                0               0
+  Delta_MZ859891.1               40                  38                0               2
+  Delta_ON195451.1               41                  38                0               3
+  Delta_OL743827.1               43                  39                0               4
+  Delta_OR302777.1               39                  37                0               2
+Omicron_OM010664.1               60                  53                1               6
+Omicron_OY628814.1               69                  62                1               6
+Omicron_OM664281.1               63                  56                1               6
+Omicron_OP769021.1               67                  60                1               6
+Omicron_OM878790.1               64                  57                1               6
+
+MUTATION HANDLING RULES
+----------------------------------------------------------------------------------------------------
+Shared gaps and ambiguous nucleotides are excluded from mutation calls. Terminal query gaps are treated as potential missing coverage rather than confirmed deletions.
+
+LIMITATIONS
+----------------------------------------------------------------------------------------------------
+Mutation identifiers are project-specific. Indel left-normalization is not applied. Mutation calls depend on the input alignment.
+
+====================================================================================================
+END OF REPORT
+====================================================================================================

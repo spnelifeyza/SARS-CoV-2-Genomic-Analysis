@@ -1,0 +1,27 @@
+2026-12-15 17:43:10,949 | INFO | ====================================================================================================
+2026-12-15 17:43:10,949 | INFO | Mutation pipeline started
+2026-12-15 17:43:10,960 | INFO | [01/12] Loader started
+2026-12-15 17:43:10,985 | INFO | [01/12] Loader completed in 0.0241 seconds
+2026-12-15 17:43:10,987 | INFO | [02/12] Validator started
+2026-12-15 17:43:11,015 | INFO | [02/12] Validator completed in 0.0322 seconds
+2026-12-15 17:43:11,015 | INFO | [03/12] Coordinate Mapper started
+2026-12-15 17:43:11,021 | INFO | [03/12] Coordinate Mapper completed in 0.0063 seconds
+2026-12-15 17:43:11,021 | INFO | [04/12] Mutation Detector started
+2026-12-15 17:43:11,683 | INFO | [04/12] Mutation Detector completed in 0.6560 seconds
+2026-12-15 17:43:11,683 | INFO | [05/12] Region Annotator started
+2026-12-15 17:43:11,688 | INFO | [05/12] Region Annotator completed in 0.0065 seconds
+2026-12-15 17:43:11,688 | INFO | [06/12] Amino Acid Analyzer started
+2026-12-15 17:43:11,820 | INFO | [06/12] Amino Acid Analyzer completed in 0.1281 seconds
+2026-12-15 17:43:11,820 | INFO | [07/12] Frequency Analyzer started
+2026-12-15 17:43:12,811 | INFO | [07/12] Frequency Analyzer completed in 0.9953 seconds
+2026-12-15 17:43:12,811 | INFO | [08/12] Variant Comparator started
+2026-12-15 17:43:12,825 | INFO | [08/12] Variant Comparator completed in 0.0139 seconds
+2026-12-15 17:43:12,825 | INFO | [09/12] Statistics started
+2026-12-15 17:43:12,846 | INFO | [09/12] Statistics completed in 0.0143 seconds
+2026-12-15 17:43:12,846 | INFO | [10/12] Exporter started
+2026-12-15 17:43:13,318 | INFO | [10/12] Exporter completed in 0.4715 seconds
+2026-12-15 17:43:13,318 | INFO | [11/12] Visualizer started
+2026-12-15 17:43:46,852 | INFO | [11/12] Visualizer completed in 33.5326 seconds
+2026-12-15 17:43:46,852 | INFO | [12/12] Reporter started
+2026-12-15 17:43:47,202 | INFO | [12/12] Reporter completed in 0.3590 seconds
+2026-12-15 17:43:47,212 | INFO | Mutation pipeline completed successfully

@@ -1,0 +1,128 @@
+====================================================================================================
+SARS-CoV-2 GENOMIC ANALYSIS
+COMPREHENSIVE MUTATION ANALYSIS REPORT
+====================================================================================================
+Generated at UTC: 2026-12-15T14:43:47.180711+00:00
+
+OBJECTIVE
+----------------------------------------------------------------------------------------------------
+Identify and characterize nucleotide and amino acid mutations in selected SARS-CoV-2 variant genomes using reference-based comparative genomic analysis.
+
+ANALYSIS METHODOLOGY
+----------------------------------------------------------------------------------------------------
+1. Load aligned genomes and metadata.
+2. Validate analysis inputs.
+3. Build reference coordinate maps.
+4. Detect nucleotide mutation events.
+5. Annotate genomic regions.
+6. Analyze amino acid effects.
+7. Calculate mutation frequencies.
+8. Compare variant mutation profiles.
+9. Calculate descriptive statistics.
+10. Export analysis tables.
+11. Generate and validate visualizations.
+12. Generate analysis reports.
+
+DATASET SUMMARY
+----------------------------------------------------------------------------------------------------
+Reference Id                            : Reference_NC_045512.2
+Total Genomes                           : 26
+Reference Count                         : 1
+Query Genomes                           : 25
+Variant Count                           : 5
+Reference Length                        : 29903
+Alignment Length                        : 29916
+Reference Gap Count                     : 13
+
+MUTATION SUMMARY
+----------------------------------------------------------------------------------------------------
+Total Mutation Events                   : 1075
+Unique Mutations                        : 300
+Substitution Count                      : 988
+Insertion Count                         : 10
+Deletion Count                          : 77
+Coding Mutations                        : 1005
+Non Coding Mutations                    : 70
+Mixed Region Mutations                  : 0
+
+AMINO ACID SUMMARY
+----------------------------------------------------------------------------------------------------
+Cds Count                               : 12
+Total Effect Records                    : 1332
+Raw Aa Observations                     : 837
+Unique Aa Observations                  : 805
+Duplicate Aa Observations               : 32
+Unique Aa Changes                       : 233
+
+VARIANT COMPARISON
+----------------------------------------------------------------------------------------------------
+Variant  Genome Count  Total Mutations  Unique Mutations  Mean Mutations  Standard Deviation  Spike Mutations  RBD Mutations
+  alpha             5              205                70         41.0000              5.0000               49              6
+   beta             5              137                52         27.4000              3.2094               45             16
+  gamma             5              208                62         41.6000              1.5166               67             19
+  delta             5              202                82         40.4000              1.6733               56             10
+omicron             5              323                77         64.6000              3.5071              167             77
+
+MUTATION PROFILE STATISTICS
+----------------------------------------------------------------------------------------------------
+  Analysis Scope  Unique Mutations  Universal Mutations  Common Mutations  Shared Mutations  Variant Specific Mutations  Unobserved Mutations  Characteristic Mutations  Pairwise Comparisons  Mean Jaccard Similarity  Minimum Jaccard Similarity  Maximum Jaccard Similarity
+      nucleotide               300                    4                 0                20                         276                     0                       122                    10                   0.0600                      0.0342                      0.0902
+      amino_acid               233                    2                 0                14                         217                     0                        98                    10                   0.0452                      0.0169                      0.0729
+spike_nucleotide                79                    1                 0                10                          68                     0                        49                    10                   0.0715                      0.0345                      0.1481
+  rbd_nucleotide                23                    0                 0                 4                          19                     0                        15                    10                   0.0931                      0.0000                      0.2857
+spike_amino_acid                58                    1                 0                 8                          49                     0                        38                    10                   0.0914                      0.0417                      0.2105
+
+KEY FINDINGS
+----------------------------------------------------------------------------------------------------
+The dataset contains 26 genomes, including 1 reference genome(s) and 25 query genomes.
+
+A total of 1075 mutation events and 300 distinct nucleotide mutations were identified.
+
+Amino acid analysis generated 1332 effect records and 233 distinct protein-specific amino acid changes.
+
+The highest mean mutation burden was observed in Omicron (64.6000 events per genome).
+
+The lowest mean mutation burden was observed in Beta (27.4000 events per genome).
+
+These comparisons describe the selected samples and should not be generalized to all genomes belonging to the corresponding lineages.
+
+OUTPUT SUMMARY
+----------------------------------------------------------------------------------------------------
+Csv Files                               : 32
+Exported Data Files                     : 33
+Generated Figures                       : 89
+Verified Analysis Files                 : 122
+
+SCIENTIFIC LIMITATIONS
+----------------------------------------------------------------------------------------------------
+1. The dataset contains selected genomic samples and does not represent population prevalence.
+
+2. Mutation calls depend on the quality and representation of the multiple sequence alignment.
+
+3. Terminal query gaps are excluded from deletion calls because they may represent missing coverage.
+
+4. Ambiguous nucleotides and uncertain absence observations are handled conservatively.
+
+5. Indel left-normalization is not implemented.
+
+6. Overlapping CDS models may generate multiple effect records for one nucleotide event.
+
+7. Full query protein reconstruction is not performed. Complex codon and indel effects require conservative interpretation.
+
+8. Raw and callable frequencies use different denominators when unknown observations exist.
+
+9. Characteristic mutations are dataset-specific candidates, not universally validated markers.
+
+10. Jaccard distance is not phylogenetic distance.
+
+11. Mutation density uses reference region length rather than genome-specific callable coverage.
+
+12. Descriptive statistics do not establish statistical significance or biological causality.
+
+CONCLUSION
+----------------------------------------------------------------------------------------------------
+The mutation analysis workflow provides a reproducible description of nucleotide variation, protein effects, mutation frequencies and observed mutation profile relationships within the analyzed dataset. Phylogenetic analysis is required for separate investigation of evolutionary relationships.
+
+====================================================================================================
+END OF REPORT
+====================================================================================================

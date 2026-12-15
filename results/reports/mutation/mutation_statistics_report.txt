@@ -1,0 +1,73 @@
+====================================================================================================
+SARS-CoV-2 GENOMIC ANALYSIS
+MUTATION STATISTICS REPORT
+====================================================================================================
+Generated at UTC: 2026-12-15T14:43:47.140970+00:00
+
+GLOBAL DESCRIPTIVE STATISTICS
+----------------------------------------------------------------------------------------------------
+Count                                   : 25
+Total                                   : 1075
+Mean                                    : 43
+Median                                  : 41
+Minimum                                 : 23
+Maximum                                 : 69
+Standard Deviation                      : 12.6227
+
+VARIANT DESCRIPTIVE STATISTICS
+----------------------------------------------------------------------------------------------------
+Variant  Genome Count  Total Mutations  Unique Mutations  Mean Mutations  Median Mutations  Minimum Mutations  Maximum Mutations  Standard Deviation  Substitution Count  Insertion Count  Deletion Count  Spike Mutations  RBD Mutations  Mutations Per Kb Per Genome
+  alpha             5              205                70         41.0000                41                 34                 48              5.0000                 184                0              21               49              6                       1.3711
+   beta             5              137                52         27.4000                29                 23                 30              3.2094                 127                0              10               45             16                       0.9163
+  gamma             5              208                62         41.6000                41                 40                 44              1.5166                 198                5               5               67             19                       1.3912
+  delta             5              202                82         40.4000                40                 39                 43              1.6733                 191                0              11               56             10                       1.3510
+omicron             5              323                77         64.6000                64                 60                 69              3.5071                 288                5              30              167             77                       2.1603
+
+MUTATION TYPE STATISTICS
+----------------------------------------------------------------------------------------------------
+Mutation Type  Event Count  Unique Mutations  Affected Bases  Percentage  Mean Event Length  Maximum Event Length
+ substitution          988               283             988     91.9070             1.0000                     1
+    insertion           10                 2              65      0.9302             6.5000                     9
+     deletion           77                15             484      7.1628             6.2857                    15
+
+GLOBAL SUBSTITUTION SPECTRUM
+----------------------------------------------------------------------------------------------------
+Group Substitution Reference Base Alternate Base     Category  Count  Percentage
+  all          A>C              A              C transversion     31      3.1377
+  all          A>G              A              G   transition    118     11.9433
+  all          A>T              A              T transversion     47      4.7571
+  all          C>A              C              A transversion     65      6.5789
+  all          C>G              C              G transversion     20      2.0243
+  all          C>T              C              T   transition    372     37.6518
+  all          G>A              G              A   transition     92      9.3117
+  all          G>C              G              C transversion     33      3.3401
+  all          G>T              G              T transversion     99     10.0202
+  all          T>A              T              A transversion     16      1.6194
+  all          T>C              T              C   transition     66      6.6802
+  all          T>G              T              G transversion     29      2.9352
+
+TRANSITION AND TRANSVERSION STATISTICS
+----------------------------------------------------------------------------------------------------
+  Group  Total Substitutions  Transition Count  Transversion Count  Transition Percentage  Transversion Percentage  Ti Tv Ratio
+    all                  988               648                 340                65.5870                  34.4130       1.9059
+  alpha                  184               119                  65                64.6739                  35.3261       1.8308
+   beta                  127                85                  42                66.9291                  33.0709       2.0238
+  gamma                  198               132                  66                66.6667                  33.3333       2.0000
+  delta                  191               125                  66                65.4450                  34.5550       1.8939
+omicron                  288               187                 101                64.9306                  35.0694       1.8515
+
+STATISTICAL METHODOLOGY
+----------------------------------------------------------------------------------------------------
+Descriptive statistics include mean, median, minimum, maximum and sample standard deviation. Transition substitutions occur within purine or pyrimidine groups. Transversions occur between these groups.
+
+TRANSITION TRANSVERSION RATIO
+----------------------------------------------------------------------------------------------------
+Ti/Tv ratio = Transition count / Transversion count
+
+LIMITATIONS
+----------------------------------------------------------------------------------------------------
+The statistics are descriptive. No hypothesis testing or population-level statistical inference is performed.
+
+====================================================================================================
+END OF REPORT
+====================================================================================================

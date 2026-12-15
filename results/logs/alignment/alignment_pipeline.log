@@ -1,0 +1,705 @@
+
+====================================================================================================
+SARS-CoV-2 GENOMIC ALIGNMENT PIPELINE
+====================================================================================================
+Started at : 2026-12-15T17:41:07+03:00
+Log file   : C:\Users\sapan\Documents\4th grade\BIOINFORMATICS\SARS-CoV-2-Genomic-Analysis\results\logs\alignment\alignment_pipeline.log
+====================================================================================================
+
+====================================================================================================
+STAGE 01: ALIGNMENT INPUT VALIDATION
+====================================================================================================
+
+ALIGNMENT INPUT REPORT
+=================================================================
+
+INPUT FILES
+-----------------------------------------------------------------
+FASTA file: data/processed/combined_genomes.fasta
+Metadata file: data/processed/combined_metadata.csv
+
+DATASET SUMMARY
+-----------------------------------------------------------------
+Loaded sequences       : 26
+Loaded metadata records: 26
+Minimum sequence length: 29694 bp
+Maximum sequence length: 29903 bp
+Average sequence length: 29815.96 bp
+
+INPUT VALIDATION
+-----------------------------------------------------------------
+All alignment input checks passed.
+=================================================================
+Alignment input: PASSED
+Stage status: PASSED | Time: 0.0731s
+
+====================================================================================================
+STAGE 02: MULTIPLE SEQUENCE ALIGNMENT
+====================================================================================================
+
+MULTIPLE SEQUENCE ALIGNMENT
+=================================================================
+MAFFT version   : Active code page: 65001
+ 
+Preparing environment to run MAFFT on Windows. 
+This may take a while, if real-time scanning by anti-virus software is on. 
+
+It may take a while before the calculation starts
+if being scanned by anti-virus software.
+Also consider using a faster version for Windows 10:
+https://mafft.cbrc.jp/alignment/software/wsl.html
+v7.526 (2024/Apr/26)
+Input sequences : 26
+Alignment mode  : Automatic
+Sequence type   : Nucleotide
+Thread setting  : -1
+
+MAFFT alignment: STARTED
+
+MAFFT EXECUTION REPORT
+=================================================================
+
+ALIGNMENT FILES
+-----------------------------------------------------------------
+Input FASTA: data/processed/combined_genomes.fasta
+Aligned FASTA: data/aligned/aligned_genomes.fasta
+Execution log: results/reports/alignment/mafft_execution_log.txt
+
+EXECUTION STATISTICS
+-----------------------------------------------------------------
+Input sequences : 26
+Execution time  : 6.10 seconds
+Output file size: 804268 bytes
+=================================================================
+MAFFT execution: COMPLETED
+Stage status: PASSED | Time: 6.4424s
+
+====================================================================================================
+STAGE 03: ALIGNMENT VALIDATION
+====================================================================================================
+
+ALIGNMENT VALIDATION REPORT
+=================================================================
+
+ALIGNMENT FILES
+-----------------------------------------------------------------
+Original FASTA: data/processed/combined_genomes.fasta
+Aligned FASTA: data/aligned/aligned_genomes.fasta
+
+ALIGNMENT SUMMARY
+-----------------------------------------------------------------
+Original sequences : 26
+Aligned sequences  : 26
+Alignment length   : 29916 columns
+All-gap columns    : 0
+
+VALIDATION RESULTS
+-----------------------------------------------------------------
+Sequence count                               PASS
+Unique identifiers                           PASS
+Sequence identifiers                         PASS
+Sequence order                               PASS
+Alignment length                             PASS
+Valid characters                             PASS
+Sequence integrity                           PASS
+Alignment columns                            PASS
+
+VALIDATION SUMMARY
+-----------------------------------------------------------------
+Passed checks: 8/8
+=================================================================
+Alignment validation: PASSED
+Stage status: PASSED | Time: 0.0860s
+
+====================================================================================================
+STAGE 04: GENOMIC REGION EXTRACTION
+====================================================================================================
+
+GENOMIC REGION EXTRACTION REPORT
+=====================================================================================
+
+REGION INFORMATION
+-------------------------------------------------------------------------------------
+Region name       : Spike_RBD
+Reference ID      : Reference_NC_045512.2
+Reference interval: 22517-23185
+Alignment interval: 22526-23194
+Reference length  : 669 bp
+Extracted regions : 26
+
+EXTRACTED GENOMIC REGIONS
+-------------------------------------------------------------------------------------
+Sequence ID                                Aligned  Ungapped      Gaps   Ambiguous
+-------------------------------------------------------------------------------------
+Reference_NC_045512.2                          669       669         0           0
+Alpha_OZ291865.1                               669       669         0           0
+Alpha_MZ255480.1                               669       669         0           0
+Alpha_MZ255434.1                               669       669         0           0
+Alpha_OD965488.1                               669       669         0           0
+Alpha_MZ320769.1                               669       669         0           0
+Beta_OD927808.1                                669       669         0           0
+Beta_MW964609.1                                669       669         0           0
+Beta_PP522439.1                                669       669         0           0
+Beta_OM062514.1                                669       669         0           0
+Beta_OQ757017.1                                669       669         0           0
+Gamma_MZ283260.1                               669       669         0           0
+Gamma_OZ062676.1                               669       669         0           0
+Gamma_MZ415685.1                               669       669         0           0
+Gamma_MZ132687.1                               669       669         0           0
+Gamma_MZ307834.1                               669       669         0           0
+Delta_MZ576143.1                               669       669         0           0
+Delta_MZ859891.1                               669       669         0           0
+Delta_ON195451.1                               669       669         0           0
+Delta_OL743827.1                               669       669         0           0
+Delta_OR302777.1                               669       669         0           0
+Omicron_OM010664.1                             669       669         0           1
+Omicron_OY628814.1                             669       669         0           0
+Omicron_OM664281.1                             669       669         0           0
+Omicron_OP769021.1                             669       669         0           0
+Omicron_OM878790.1                             669       669         0           0
+
+EXTRACTION SUMMARY
+-------------------------------------------------------------------------------------
+Total regions          : 26
+Minimum region length  : 669 bp
+Maximum region length  : 669 bp
+Mean region length     : 669.00 bp
+Regions with ambiguity : 1
+Pairwise comparisons   : 25
+=====================================================================================
+Region extraction: PASSED
+Stage status: PASSED | Time: 0.0859s
+
+====================================================================================================
+STAGE 05: GLOBAL ALIGNMENT
+====================================================================================================
+
+GLOBAL ALIGNMENT ANALYSIS
+=====================================================================================
+Algorithm        : Needleman-Wunsch
+Region           : Spike_RBD
+Reference ID     : Reference_NC_045512.2
+Reference length : 669 bp
+Query sequences  : 25
+
+SCORING PARAMETERS
+-------------------------------------------------------------------------------------
+Match score      : 1
+Mismatch score   : -1
+Gap score        : -2
+
+PAIRWISE ALIGNMENTS
+-------------------------------------------------------------------------------------
+[01/25] Alpha_OZ291865.1                    Score:  667 Time: 0.472s PASS
+[02/25] Alpha_MZ255480.1                    Score:  667 Time: 0.433s PASS
+[03/25] Alpha_MZ255434.1                    Score:  665 Time: 0.372s PASS
+[04/25] Alpha_OD965488.1                    Score:  667 Time: 0.338s PASS
+[05/25] Alpha_MZ320769.1                    Score:  667 Time: 0.352s PASS
+[06/25] Beta_OD927808.1                     Score:  663 Time: 0.365s PASS
+[07/25] Beta_MW964609.1                     Score:  663 Time: 0.328s PASS
+[08/25] Beta_PP522439.1                     Score:  663 Time: 0.352s PASS
+[09/25] Beta_OM062514.1                     Score:  663 Time: 0.353s PASS
+[10/25] Beta_OQ757017.1                     Score:  661 Time: 0.343s PASS
+[11/25] Gamma_MZ283260.1                    Score:  661 Time: 0.386s PASS
+[12/25] Gamma_OZ062676.1                    Score:  663 Time: 0.372s PASS
+[13/25] Gamma_MZ415685.1                    Score:  661 Time: 0.383s PASS
+[14/25] Gamma_MZ132687.1                    Score:  661 Time: 0.435s PASS
+[15/25] Gamma_MZ307834.1                    Score:  661 Time: 0.370s PASS
+[16/25] Delta_MZ576143.1                    Score:  665 Time: 0.339s PASS
+[17/25] Delta_MZ859891.1                    Score:  665 Time: 0.344s PASS
+[18/25] Delta_ON195451.1                    Score:  665 Time: 0.321s PASS
+[19/25] Delta_OL743827.1                    Score:  665 Time: 0.342s PASS
+[20/25] Delta_OR302777.1                    Score:  665 Time: 0.414s PASS
+[21/25] Omicron_OM010664.1                  Score:  641 Time: 0.324s PASS
+[22/25] Omicron_OY628814.1                  Score:  637 Time: 0.322s PASS
+[23/25] Omicron_OM664281.1                  Score:  637 Time: 0.320s PASS
+[24/25] Omicron_OP769021.1                  Score:  637 Time: 0.404s PASS
+[25/25] Omicron_OM878790.1                  Score:  637 Time: 0.392s PASS
+
+GLOBAL ALIGNMENT REPORT
+===================================================================================================================
+Sequence ID                        Score   Length   Match  Mismatch   Ins   Del   Ambig   Identity %
+-------------------------------------------------------------------------------------------------------------------
+Alpha_OZ291865.1                     667      669     668         1     0     0       0      99.8505
+Alpha_MZ255480.1                     667      669     668         1     0     0       0      99.8505
+Alpha_MZ255434.1                     665      669     667         2     0     0       0      99.7010
+Alpha_OD965488.1                     667      669     668         1     0     0       0      99.8505
+Alpha_MZ320769.1                     667      669     668         1     0     0       0      99.8505
+Beta_OD927808.1                      663      669     666         3     0     0       0      99.5516
+Beta_MW964609.1                      663      669     666         3     0     0       0      99.5516
+Beta_PP522439.1                      663      669     666         3     0     0       0      99.5516
+Beta_OM062514.1                      663      669     666         3     0     0       0      99.5516
+Beta_OQ757017.1                      661      669     665         4     0     0       0      99.4021
+Gamma_MZ283260.1                     661      669     665         4     0     0       0      99.4021
+Gamma_OZ062676.1                     663      669     666         3     0     0       0      99.5516
+Gamma_MZ415685.1                     661      669     665         4     0     0       0      99.4021
+Gamma_MZ132687.1                     661      669     665         4     0     0       0      99.4021
+Gamma_MZ307834.1                     661      669     665         4     0     0       0      99.4021
+Delta_MZ576143.1                     665      669     667         2     0     0       0      99.7010
+Delta_MZ859891.1                     665      669     667         2     0     0       0      99.7010
+Delta_ON195451.1                     665      669     667         2     0     0       0      99.7010
+Delta_OL743827.1                     665      669     667         2     0     0       0      99.7010
+Delta_OR302777.1                     665      669     667         2     0     0       0      99.7010
+Omicron_OM010664.1                   641      669     655        13     0     0       1      98.0539
+Omicron_OY628814.1                   637      669     653        16     0     0       0      97.6084
+Omicron_OM664281.1                   637      669     653        16     0     0       0      97.6084
+Omicron_OP769021.1                   637      669     653        16     0     0       0      97.6084
+Omicron_OM878790.1                   637      669     653        16     0     0       0      97.6084
+
+GLOBAL ALIGNMENT SUMMARY
+-------------------------------------------------------------------------------------------------------------------
+Total comparisons : 25
+Passed comparisons: 25/25
+Minimum score     : 637
+Maximum score     : 667
+Mean score        : 658.68
+Minimum identity  : 97.6084%
+Maximum identity  : 99.8505%
+Mean identity     : 99.2346%
+Total mismatches  : 128
+Total insertions  : 0
+Total deletions   : 0
+Total ambiguity   : 1
+Execution time    : 9.18 seconds
+===================================================================================================================
+Global alignment analysis: PASSED
+Stage status: PASSED | Time: 9.2607s
+
+====================================================================================================
+STAGE 06: LOCAL ALIGNMENT
+====================================================================================================
+
+LOCAL ALIGNMENT ANALYSIS
+=====================================================================================
+Algorithm        : Smith-Waterman
+Region           : Spike_RBD
+Reference ID     : Reference_NC_045512.2
+Reference length : 669 bp
+Query sequences  : 25
+
+SCORING PARAMETERS
+-------------------------------------------------------------------------------------
+Match score      : 1
+Mismatch score   : -1
+Gap score        : -2
+
+PAIRWISE ALIGNMENTS
+-------------------------------------------------------------------------------------
+[01/25] Alpha_OZ291865.1                    Score:  667 Time: 0.548s PASS
+[02/25] Alpha_MZ255480.1                    Score:  667 Time: 0.447s PASS
+[03/25] Alpha_MZ255434.1                    Score:  665 Time: 0.481s PASS
+[04/25] Alpha_OD965488.1                    Score:  667 Time: 0.466s PASS
+[05/25] Alpha_MZ320769.1                    Score:  667 Time: 0.444s PASS
+[06/25] Beta_OD927808.1                     Score:  663 Time: 0.429s PASS
+[07/25] Beta_MW964609.1                     Score:  663 Time: 0.524s PASS
+[08/25] Beta_PP522439.1                     Score:  663 Time: 0.467s PASS
+[09/25] Beta_OM062514.1                     Score:  663 Time: 0.477s PASS
+[10/25] Beta_OQ757017.1                     Score:  661 Time: 0.440s PASS
+[11/25] Gamma_MZ283260.1                    Score:  661 Time: 0.472s PASS
+[12/25] Gamma_OZ062676.1                    Score:  663 Time: 0.453s PASS
+[13/25] Gamma_MZ415685.1                    Score:  661 Time: 0.443s PASS
+[14/25] Gamma_MZ132687.1                    Score:  661 Time: 0.419s PASS
+[15/25] Gamma_MZ307834.1                    Score:  661 Time: 0.412s PASS
+[16/25] Delta_MZ576143.1                    Score:  665 Time: 0.445s PASS
+[17/25] Delta_MZ859891.1                    Score:  665 Time: 0.547s PASS
+[18/25] Delta_ON195451.1                    Score:  665 Time: 0.490s PASS
+[19/25] Delta_OL743827.1                    Score:  665 Time: 0.589s PASS
+[20/25] Delta_OR302777.1                    Score:  665 Time: 0.556s PASS
+[21/25] Omicron_OM010664.1                  Score:  641 Time: 0.489s PASS
+[22/25] Omicron_OY628814.1                  Score:  637 Time: 0.484s PASS
+[23/25] Omicron_OM664281.1                  Score:  637 Time: 0.455s PASS
+[24/25] Omicron_OP769021.1                  Score:  637 Time: 0.447s PASS
+[25/25] Omicron_OM878790.1                  Score:  637 Time: 0.535s PASS
+
+LOCAL ALIGNMENT REPORT
+=============================================================================================================================
+Sequence ID                     Score  Length   Match  Mismatch   Gaps  Ambig  Identity %   Ref Cov %  Query Cov %
+-----------------------------------------------------------------------------------------------------------------------------
+Alpha_OZ291865.1                  667     669     668         1      0      0     99.8505    100.0000     100.0000
+Alpha_MZ255480.1                  667     669     668         1      0      0     99.8505    100.0000     100.0000
+Alpha_MZ255434.1                  665     669     667         2      0      0     99.7010    100.0000     100.0000
+Alpha_OD965488.1                  667     669     668         1      0      0     99.8505    100.0000     100.0000
+Alpha_MZ320769.1                  667     669     668         1      0      0     99.8505    100.0000     100.0000
+Beta_OD927808.1                   663     669     666         3      0      0     99.5516    100.0000     100.0000
+Beta_MW964609.1                   663     669     666         3      0      0     99.5516    100.0000     100.0000
+Beta_PP522439.1                   663     669     666         3      0      0     99.5516    100.0000     100.0000
+Beta_OM062514.1                   663     669     666         3      0      0     99.5516    100.0000     100.0000
+Beta_OQ757017.1                   661     669     665         4      0      0     99.4021    100.0000     100.0000
+Gamma_MZ283260.1                  661     669     665         4      0      0     99.4021    100.0000     100.0000
+Gamma_OZ062676.1                  663     669     666         3      0      0     99.5516    100.0000     100.0000
+Gamma_MZ415685.1                  661     669     665         4      0      0     99.4021    100.0000     100.0000
+Gamma_MZ132687.1                  661     669     665         4      0      0     99.4021    100.0000     100.0000
+Gamma_MZ307834.1                  661     669     665         4      0      0     99.4021    100.0000     100.0000
+Delta_MZ576143.1                  665     669     667         2      0      0     99.7010    100.0000     100.0000
+Delta_MZ859891.1                  665     669     667         2      0      0     99.7010    100.0000     100.0000
+Delta_ON195451.1                  665     669     667         2      0      0     99.7010    100.0000     100.0000
+Delta_OL743827.1                  665     669     667         2      0      0     99.7010    100.0000     100.0000
+Delta_OR302777.1                  665     669     667         2      0      0     99.7010    100.0000     100.0000
+Omicron_OM010664.1                641     669     655        13      0      1     98.0539    100.0000     100.0000
+Omicron_OY628814.1                637     669     653        16      0      0     97.6084    100.0000     100.0000
+Omicron_OM664281.1                637     669     653        16      0      0     97.6084    100.0000     100.0000
+Omicron_OP769021.1                637     669     653        16      0      0     97.6084    100.0000     100.0000
+Omicron_OM878790.1                637     669     653        16      0      0     97.6084    100.0000     100.0000
+
+LOCAL ALIGNMENT COORDINATES
+-----------------------------------------------------------------------------------------------------------------------------
+Sequence ID                             Reference Range         Query Range
+Alpha_OZ291865.1                                  1-669               1-669
+Alpha_MZ255480.1                                  1-669               1-669
+Alpha_MZ255434.1                                  1-669               1-669
+Alpha_OD965488.1                                  1-669               1-669
+Alpha_MZ320769.1                                  1-669               1-669
+Beta_OD927808.1                                   1-669               1-669
+Beta_MW964609.1                                   1-669               1-669
+Beta_PP522439.1                                   1-669               1-669
+Beta_OM062514.1                                   1-669               1-669
+Beta_OQ757017.1                                   1-669               1-669
+Gamma_MZ283260.1                                  1-669               1-669
+Gamma_OZ062676.1                                  1-669               1-669
+Gamma_MZ415685.1                                  1-669               1-669
+Gamma_MZ132687.1                                  1-669               1-669
+Gamma_MZ307834.1                                  1-669               1-669
+Delta_MZ576143.1                                  1-669               1-669
+Delta_MZ859891.1                                  1-669               1-669
+Delta_ON195451.1                                  1-669               1-669
+Delta_OL743827.1                                  1-669               1-669
+Delta_OR302777.1                                  1-669               1-669
+Omicron_OM010664.1                                1-669               1-669
+Omicron_OY628814.1                                1-669               1-669
+Omicron_OM664281.1                                1-669               1-669
+Omicron_OP769021.1                                1-669               1-669
+Omicron_OM878790.1                                1-669               1-669
+
+LOCAL ALIGNMENT SUMMARY
+-----------------------------------------------------------------------------------------------------------------------------
+Total comparisons      : 25
+Passed comparisons     : 25/25
+Minimum score          : 637
+Maximum score          : 667
+Mean score             : 658.68
+Minimum identity       : 97.6084%
+Maximum identity       : 99.8505%
+Mean identity          : 99.2346%
+Mean reference coverage: 100.0000%
+Mean query coverage    : 100.0000%
+Total mismatches       : 128
+Total insertions       : 0
+Total deletions        : 0
+Total ambiguity        : 1
+Execution time         : 11.96 seconds
+=============================================================================================================================
+Local alignment analysis: PASSED
+Stage status: PASSED | Time: 12.0235s
+
+====================================================================================================
+STAGE 07: DOT PLOT ANALYSIS
+====================================================================================================
+
+DOT PLOT ANALYSIS
+=====================================================================================
+Method           : K-mer based dot plot
+Region           : Spike_RBD
+Reference ID     : Reference_NC_045512.2
+Reference length : 669 bp
+Query sequences  : 25
+K-mer size       : 10
+
+PAIRWISE COMPARISONS
+-------------------------------------------------------------------------------------
+[01/25] Alpha_OZ291865.1                    Rate:  98.4848% Time: 0.0028s PASS
+[02/25] Alpha_MZ255480.1                    Rate:  98.4848% Time: 0.0028s PASS
+[03/25] Alpha_MZ255434.1                    Rate:  96.9697% Time: 0.0029s PASS
+[04/25] Alpha_OD965488.1                    Rate:  98.4848% Time: 0.0023s PASS
+[05/25] Alpha_MZ320769.1                    Rate:  98.4848% Time: 0.0023s PASS
+[06/25] Beta_OD927808.1                     Rate:  95.4545% Time: 0.0023s PASS
+[07/25] Beta_MW964609.1                     Rate:  95.4545% Time: 0.0024s PASS
+[08/25] Beta_PP522439.1                     Rate:  95.4545% Time: 0.0023s PASS
+[09/25] Beta_OM062514.1                     Rate:  95.4545% Time: 0.0024s PASS
+[10/25] Beta_OQ757017.1                     Rate:  93.9394% Time: 0.0023s PASS
+[11/25] Gamma_MZ283260.1                    Rate:  93.9394% Time: 0.0025s PASS
+[12/25] Gamma_OZ062676.1                    Rate:  95.4545% Time: 0.0024s PASS
+[13/25] Gamma_MZ415685.1                    Rate:  93.9394% Time: 0.0027s PASS
+[14/25] Gamma_MZ132687.1                    Rate:  93.9394% Time: 0.0026s PASS
+[15/25] Gamma_MZ307834.1                    Rate:  94.3939% Time: 0.0025s PASS
+[16/25] Delta_MZ576143.1                    Rate:  96.9697% Time: 0.0024s PASS
+[17/25] Delta_MZ859891.1                    Rate:  96.9697% Time: 0.0024s PASS
+[18/25] Delta_ON195451.1                    Rate:  96.9697% Time: 0.0024s PASS
+[19/25] Delta_OL743827.1                    Rate:  96.9697% Time: 0.0024s PASS
+[20/25] Delta_OR302777.1                    Rate:  96.9697% Time: 0.0025s PASS
+[21/25] Omicron_OM010664.1                  Rate:  84.7692% Time: 0.0022s PASS
+[22/25] Omicron_OY628814.1                  Rate:  80.4545% Time: 0.0022s PASS
+[23/25] Omicron_OM664281.1                  Rate:  80.4545% Time: 0.0021s PASS
+[24/25] Omicron_OP769021.1                  Rate:  80.4545% Time: 0.0022s PASS
+[25/25] Omicron_OM878790.1                  Rate:  80.4545% Time: 0.0021s PASS
+
+DOT PLOT REPORT
+==================================================================================================================================
+Sequence ID                    Valid Ref  Valid Query   Shared    Total  Diagonal  Off-Diag  Comparable      Rate %
+----------------------------------------------------------------------------------------------------------------------------------
+Alpha_OZ291865.1                     660          660      646      660       650        10         660     98.4848
+Alpha_MZ255480.1                     660          660      646      660       650        10         660     98.4848
+Alpha_MZ255434.1                     660          660      636      650       640        10         660     96.9697
+Alpha_OD965488.1                     660          660      646      660       650        10         660     98.4848
+Alpha_MZ320769.1                     660          660      646      660       650        10         660     98.4848
+Beta_OD927808.1                      660          660      626      639       630         9         660     95.4545
+Beta_MW964609.1                      660          660      626      639       630         9         660     95.4545
+Beta_PP522439.1                      660          660      626      639       630         9         660     95.4545
+Beta_OM062514.1                      660          660      626      639       630         9         660     95.4545
+Beta_OQ757017.1                      660          660      616      629       620         9         660     93.9394
+Gamma_MZ283260.1                     660          660      616      629       620         9         660     93.9394
+Gamma_OZ062676.1                     660          660      626      639       630         9         660     95.4545
+Gamma_MZ415685.1                     660          660      616      629       620         9         660     93.9394
+Gamma_MZ132687.1                     660          660      616      629       620         9         660     93.9394
+Gamma_MZ307834.1                     660          660      619      631       623         8         660     94.3939
+Delta_MZ576143.1                     660          660      634      652       640        12         660     96.9697
+Delta_MZ859891.1                     660          660      634      652       640        12         660     96.9697
+Delta_ON195451.1                     660          660      634      652       640        12         660     96.9697
+Delta_OL743827.1                     660          660      634      652       640        12         660     96.9697
+Delta_OR302777.1                     660          660      634      652       640        12         660     96.9697
+Omicron_OM010664.1                   660          650      547      561       551        10         650     84.7692
+Omicron_OY628814.1                   660          660      527      541       531        10         660     80.4545
+Omicron_OM664281.1                   660          660      527      541       531        10         660     80.4545
+Omicron_OP769021.1                   660          660      527      541       531        10         660     80.4545
+Omicron_OM878790.1                   660          660      527      541       531        10         660     80.4545
+
+DOT PLOT SUMMARY
+----------------------------------------------------------------------------------------------------------------------------------
+Total comparisons        : 25
+Passed comparisons       : 25/25
+K-mer size               : 10
+Total matches            : 15617
+Total diagonal matches   : 15368
+Total off-diagonal       : 249
+Total comparable windows : 16490
+Minimum diagonal rate    : 80.4545%
+Maximum diagonal rate    : 98.4848%
+Mean diagonal rate       : 93.1908%
+Execution time           : 0.0611 seconds
+==================================================================================================================================
+Dot plot analysis: PASSED
+Dot plot summary validation: PASSED
+Stage status: PASSED | Time: 0.1224s
+
+====================================================================================================
+STAGE 08: ALIGNMENT STATISTICS
+====================================================================================================
+
+ALIGNMENT STATISTICS
+==============================================================================================================
+
+SEQUENCE-LEVEL STATISTICS
+--------------------------------------------------------------------------------------------------------------
+       Sequence_ID  NW_Score  SW_Score  NW_Identity  SW_Identity  DP_Diagonal_Rate  Score_Difference
+  Alpha_OZ291865.1       667       667      99.8505      99.8505           98.4848                 0
+  Alpha_MZ255480.1       667       667      99.8505      99.8505           98.4848                 0
+  Alpha_MZ255434.1       665       665      99.7010      99.7010           96.9697                 0
+  Alpha_OD965488.1       667       667      99.8505      99.8505           98.4848                 0
+  Alpha_MZ320769.1       667       667      99.8505      99.8505           98.4848                 0
+   Beta_OD927808.1       663       663      99.5516      99.5516           95.4545                 0
+   Beta_MW964609.1       663       663      99.5516      99.5516           95.4545                 0
+   Beta_PP522439.1       663       663      99.5516      99.5516           95.4545                 0
+   Beta_OM062514.1       663       663      99.5516      99.5516           95.4545                 0
+   Beta_OQ757017.1       661       661      99.4021      99.4021           93.9394                 0
+  Gamma_MZ283260.1       661       661      99.4021      99.4021           93.9394                 0
+  Gamma_OZ062676.1       663       663      99.5516      99.5516           95.4545                 0
+  Gamma_MZ415685.1       661       661      99.4021      99.4021           93.9394                 0
+  Gamma_MZ132687.1       661       661      99.4021      99.4021           93.9394                 0
+  Gamma_MZ307834.1       661       661      99.4021      99.4021           94.3939                 0
+  Delta_MZ576143.1       665       665      99.7010      99.7010           96.9697                 0
+  Delta_MZ859891.1       665       665      99.7010      99.7010           96.9697                 0
+  Delta_ON195451.1       665       665      99.7010      99.7010           96.9697                 0
+  Delta_OL743827.1       665       665      99.7010      99.7010           96.9697                 0
+  Delta_OR302777.1       665       665      99.7010      99.7010           96.9697                 0
+Omicron_OM010664.1       641       641      98.0539      98.0539           84.7692                 0
+Omicron_OY628814.1       637       637      97.6084      97.6084           80.4545                 0
+Omicron_OM664281.1       637       637      97.6084      97.6084           80.4545                 0
+Omicron_OP769021.1       637       637      97.6084      97.6084           80.4545                 0
+Omicron_OM878790.1       637       637      97.6084      97.6084           80.4545                 0
+
+VARIANT-LEVEL STATISTICS
+--------------------------------------------------------------------------------------------------------------
+Variant  Genome_Count  NW_Mean_Score  SW_Mean_Score  NW_Mean_Identity  SW_Mean_Identity  DP_Mean_Rate
+  alpha             5       666.6000       666.6000           99.8206           99.8206       98.1818
+   beta             5       662.6000       662.6000           99.5217           99.5217       95.1515
+  gamma             5       661.4000       661.4000           99.4320           99.4320       94.3333
+  delta             5       665.0000       665.0000           99.7010           99.7010       96.9697
+omicron             5       637.8000       637.8000           97.6975           97.6975       81.3175
+
+VARIANT-LEVEL MUTATION STATISTICS
+--------------------------------------------------------------------------------------------------------------
+Variant  NW_Total_Mismatches  NW_Total_Insertions  NW_Total_Deletions  NW_Total_Ambiguous
+  alpha                    6                    0                   0                   0
+   beta                   16                    0                   0                   0
+  gamma                   19                    0                   0                   0
+  delta                   10                    0                   0                   0
+omicron                   77                    0                   0                   1
+
+OVERALL ALIGNMENT SUMMARY
+--------------------------------------------------------------------------------------------------------------
+Total comparisons        : 25
+Variant count            : 5
+Mean NW score            : 658.6800
+Mean SW score            : 658.6800
+Mean NW identity         : 99.2346%
+Mean SW identity         : 99.2346%
+Mean dot plot rate       : 93.1908%
+Total NW mismatches      : 128
+Total SW mismatches      : 128
+Total dot plot matches   : 15617
+Mean reference coverage  : 100.0000%
+Mean query coverage      : 100.0000%
+Equal NW/SW scores       : 25
+Higher local scores      : 0
+Total NW comparison time : 9.1776 seconds
+Total SW comparison time : 11.9582 seconds
+Total DP comparison time : 0.0605 seconds
+==============================================================================================================
+Alignment statistics validation: PASSED
+Stage status: PASSED | Time: 0.0416s
+
+====================================================================================================
+STAGE 09: ALIGNMENT EXPORT
+====================================================================================================
+
+ALIGNMENT EXPORT REPORT
+=========================================================================================================
+File Name                                         Records      Size (KB)     Validation
+---------------------------------------------------------------------------------------------------------
+global_alignment_results.csv                           25           3.32           PASS
+local_alignment_results.csv                            25           3.96           PASS
+dot_plot_results.csv                                   25           3.48           PASS
+dot_plot_coordinates.csv                            15617        1003.93           PASS
+alignment_statistics.csv                               25           7.09           PASS
+variant_alignment_statistics.csv                        5           2.63           PASS
+overall_alignment_statistics.csv                        1           0.46           PASS
+global_pairwise_alignments.fasta                       50          38.41           PASS
+local_pairwise_alignments.fasta                        50          38.32           PASS
+
+EXPORT SUMMARY
+---------------------------------------------------------------------------------------------------------
+Exported files       : 9
+Validated files      : 9/9
+Total size           : 1101.61 KB
+Tables directory     : C:\Users\sapan\Documents\4th grade\BIOINFORMATICS\SARS-CoV-2-Genomic-Analysis\results\tables\alignment
+Alignments directory : C:\Users\sapan\Documents\4th grade\BIOINFORMATICS\SARS-CoV-2-Genomic-Analysis\data\aligned
+=========================================================================================================
+Alignment export: PASSED
+Stage status: PASSED | Time: 0.2367s
+
+====================================================================================================
+STAGE 10: ALIGNMENT VISUALIZATION
+====================================================================================================
+
+ALIGNMENT VISUALIZATION
+=====================================================================================
+Generating summary figures...
+Generating individual dot plots...
+Generating variant-level dot plots...
+
+VISUALIZATION REPORT
+====================================================================================================
+Figure Name                                                       Size (KB)     Validation
+----------------------------------------------------------------------------------------------------
+alignment_scores.png                                                 118.52           PASS
+sequence_identity.png                                                119.21           PASS
+dot_plot_match_rates.png                                             101.56           PASS
+alignment_similarity_heatmap.png                                     536.21           PASS
+mismatch_distribution.png                                             78.75           PASS
+local_alignment_coverage.png                                         108.38           PASS
+execution_time_comparison.png                                        101.62           PASS
+Alpha_OZ291865.1_dot_plot.png                                        148.50           PASS
+Alpha_MZ255480.1_dot_plot.png                                        147.85           PASS
+Alpha_MZ255434.1_dot_plot.png                                        146.85           PASS
+Alpha_OD965488.1_dot_plot.png                                        148.31           PASS
+Alpha_MZ320769.1_dot_plot.png                                        148.41           PASS
+Beta_OD927808.1_dot_plot.png                                         147.32           PASS
+Beta_MW964609.1_dot_plot.png                                         147.37           PASS
+Beta_PP522439.1_dot_plot.png                                         146.47           PASS
+Beta_OM062514.1_dot_plot.png                                         147.35           PASS
+Beta_OQ757017.1_dot_plot.png                                         146.38           PASS
+Gamma_MZ283260.1_dot_plot.png                                        147.29           PASS
+Gamma_OZ062676.1_dot_plot.png                                        146.45           PASS
+Gamma_MZ415685.1_dot_plot.png                                        146.52           PASS
+Gamma_MZ132687.1_dot_plot.png                                        147.06           PASS
+Gamma_MZ307834.1_dot_plot.png                                        145.54           PASS
+Delta_MZ576143.1_dot_plot.png                                        147.99           PASS
+Delta_MZ859891.1_dot_plot.png                                        147.58           PASS
+Delta_ON195451.1_dot_plot.png                                        147.31           PASS
+Delta_OL743827.1_dot_plot.png                                        147.89           PASS
+Delta_OR302777.1_dot_plot.png                                        147.87           PASS
+Omicron_OM010664.1_dot_plot.png                                      142.35           PASS
+Omicron_OY628814.1_dot_plot.png                                      142.59           PASS
+Omicron_OM664281.1_dot_plot.png                                      142.74           PASS
+Omicron_OP769021.1_dot_plot.png                                      142.96           PASS
+Omicron_OM878790.1_dot_plot.png                                      142.68           PASS
+alpha_combined_dot_plots.png                                         278.02           PASS
+beta_combined_dot_plots.png                                          279.68           PASS
+gamma_combined_dot_plots.png                                         276.30           PASS
+delta_combined_dot_plots.png                                         278.48           PASS
+omicron_combined_dot_plots.png                                       283.94           PASS
+
+VISUALIZATION SUMMARY
+----------------------------------------------------------------------------------------------------
+Summary figures      : 7
+Individual dot plots : 25
+Combined dot plots   : 5
+Total figures        : 37
+Total size           : 6220.27 KB
+Output directory     : C:\Users\sapan\Documents\4th grade\BIOINFORMATICS\SARS-CoV-2-Genomic-Analysis\results\figures\alignment
+====================================================================================================
+Alignment visualization: PASSED
+Stage status: PASSED | Time: 17.4543s
+
+====================================================================================================
+STAGE 11: ALIGNMENT REPORTING
+====================================================================================================
+
+ALIGNMENT REPORTING
+=====================================================================================
+alignment_loading_report.txt                            PASS
+alignment_validation_report.txt                         PASS
+region_extraction_report.txt                            PASS
+global_alignment_report.txt                             PASS
+local_alignment_report.txt                              PASS
+dot_plot_report.txt                                     PASS
+alignment_statistics_report.txt                         PASS
+alignment_export_report.txt                             PASS
+alignment_visualization_report.txt                      PASS
+alignment_summary.txt                                   PASS
+
+REPORT GENERATION SUMMARY
+====================================================================================================
+Report Name                                            Lines      Size (KB)     Validation
+----------------------------------------------------------------------------------------------------
+alignment_loading_report.txt                              21           0.73           PASS
+alignment_validation_report.txt                           31           1.16           PASS
+region_extraction_report.txt                              53           3.23           PASS
+global_alignment_report.txt                               47           3.47           PASS
+local_alignment_report.txt                                78           6.11           PASS
+dot_plot_report.txt                                       46           3.96           PASS
+alignment_statistics_report.txt                           71           5.16           PASS
+alignment_export_report.txt                               23           1.68           PASS
+alignment_visualization_report.txt                        52           4.15           PASS
+alignment_summary.txt                                     94           3.71           PASS
+----------------------------------------------------------------------------------------------------
+Generated reports : 10
+Validated reports : 10/10
+Total size        : 33.35 KB
+Output directory  : C:\Users\sapan\Documents\4th grade\BIOINFORMATICS\SARS-CoV-2-Genomic-Analysis\results\reports\alignment
+====================================================================================================
+Alignment reporting: PASSED
+Stage status: PASSED | Time: 0.1064s
+
+===========================================================================
+ALIGNMENT PIPELINE SUMMARY
+===========================================================================
+Passed stages        : 11/11
+Total genomes        : 26
+Query genomes        : 25
+Variant count        : 5
+Exported data files  : 9
+Generated figures    : 37
+Generated reports    : 10
+Total execution time : 45.94 seconds
+===========================================================================
+Alignment pipeline: PASSED

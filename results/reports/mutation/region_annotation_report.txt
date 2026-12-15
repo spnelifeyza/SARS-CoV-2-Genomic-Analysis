@@ -1,0 +1,58 @@
+====================================================================================================
+SARS-CoV-2 GENOMIC ANALYSIS
+GENOMIC REGION ANNOTATION REPORT
+====================================================================================================
+Generated at UTC: 2026-12-15T14:43:47.021706+00:00
+
+ALGORITHM
+----------------------------------------------------------------------------------------------------
+Map mutation reference coordinates to configured genomic regions using inclusive interval overlap. For insertions, evaluate both sides of the insertion anchor.
+
+GENOMIC REGION STATISTICS
+----------------------------------------------------------------------------------------------------
+    Region Region Category  Region Length  Mutation Events  Unique Mutations  Substitution Count  Insertion Count  Deletion Count
+     5_UTR          region       265.0000               39                 7                  39                0               0
+    ORF1ab          region     21290.0000              363               132                 337                0              26
+         S          region      3822.0000              384                79                 344                5              35
+     ORF3a          region       828.0000               38                15                  38                0               0
+         E          region       228.0000               13                 4                  13                0               0
+         M          region       669.0000               25                 9                  25                0               0
+      ORF6          region       186.0000                5                 1                   5                0               0
+     ORF7a          region       366.0000               13                 4                  13                0               0
+     ORF7b          region       132.0000                7                 3                   7                0               0
+      ORF8          region       366.0000               37                11                  36                0               1
+         N          region      1260.0000              118                25                 113                0               5
+     ORF10          region       117.0000                2                 2                   2                0               0
+     3_UTR          region       229.0000               11                 4                  10                0               1
+ Spike_RBD       subregion       669.0000              128                23                 128                0               0
+Intergenic          region            N/A               20                 4                   6                5               9
+
+NORMALIZED MUTATION DENSITY
+----------------------------------------------------------------------------------------------------
+   Region  Mutation Events  Mutations Per Kb Per Genome
+Spike_RBD              128                       7.6532
+    5_UTR               39                       5.8868
+     ORF8               37                       4.0437
+        S              384                       4.0188
+        N              118                       3.7460
+        E               13                       2.2807
+    ORF7b                7                       2.1212
+    3_UTR               11                       1.9214
+    ORF3a               38                       1.8357
+        M               25                       1.4948
+    ORF7a               13                       1.4208
+     ORF6                5                       1.0753
+    ORF10                2                       0.6838
+   ORF1ab              363                       0.6820
+
+DENSITY FORMULA
+----------------------------------------------------------------------------------------------------
+Density = Mutation events / ((Region length / 1000) x Genome count)
+
+LIMITATIONS
+----------------------------------------------------------------------------------------------------
+Spike RBD is a subregion of Spike. Overlapping regions must not be summed as independent mutation totals. Density is normalized by reference region length rather than callable coverage.
+
+====================================================================================================
+END OF REPORT
+====================================================================================================

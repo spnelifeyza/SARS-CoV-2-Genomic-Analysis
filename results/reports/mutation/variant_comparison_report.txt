@@ -1,0 +1,443 @@
+====================================================================================================
+SARS-CoV-2 GENOMIC ANALYSIS
+VARIANT MUTATION COMPARISON REPORT
+====================================================================================================
+Generated at UTC: 2026-12-15T14:43:47.105058+00:00
+
+MUTATION PROFILE DEFINITIONS
+----------------------------------------------------------------------------------------------------
+Universal: Present in every query genome.
+Common: Present in every variant group, but not every genome.
+Shared: Present in multiple, but not all, variant groups.
+Variant-specific: Observed in one variant group.
+Unobserved: No observed carriers.
+
+CHARACTERISTIC MUTATION CRITERIA
+----------------------------------------------------------------------------------------------------
+Minimum callable frequency: 80.0%
+Minimum callable ratio: 1.0
+No observed carriers in other variant groups.
+
+NUCLEOTIDE PROFILE DISTRIBUTION
+----------------------------------------------------------------------------------------------------
+Variant Specific                        : 276
+Shared                                  : 20
+Universal                               : 4
+
+NUCLEOTIDE VARIANT SUMMARY
+----------------------------------------------------------------------------------------------------
+Variant  Observed Mutations  Variant Specific Mutations  Characteristic Mutations  Shared Mutations
+  alpha                  70                          56                        20                14
+   beta                  52                          41                        12                11
+  gamma                  62                          49                        21                13
+  delta                  82                          71                        24                11
+omicron                  77                          59                        45                18
+
+NUCLEOTIDE CHARACTERISTIC MUTATIONS
+----------------------------------------------------------------------------------------------------
+Characteristic Variant              Mutation ID  Reference Start Genomic Regions
+                 alpha                    C913T              913          ORF1ab
+                 alpha                   C3267T             3267          ORF1ab
+                 alpha                   C5388A             5388          ORF1ab
+                 alpha                   C5986T             5986          ORF1ab
+                 alpha                   T6954C             6954          ORF1ab
+                 alpha                  C14676T            14676          ORF1ab
+                 alpha                  C15279T            15279          ORF1ab
+                 alpha                  T16176C            16176          ORF1ab
+                 alpha       del21991-21993:TTA            21991               S
+                 alpha                  C23271A            23271               S
+                 alpha                  C23709T            23709               S
+                 alpha                  T24506G            24506               S
+                 alpha                  G24914C            24914               S
+                 alpha                  C27972T            27972            ORF8
+                 alpha                  G28048T            28048            ORF8
+                 alpha                  A28111G            28111            ORF8
+                 alpha                  G28280C            28280               N
+                 alpha                  A28281T            28281               N
+                 alpha                  T28282A            28282               N
+                 alpha                  C28977T            28977               N
+                  beta                    G174T              174           5_UTR
+                  beta                   C1059T             1059          ORF1ab
+                  beta                   G5230T             5230          ORF1ab
+                  beta                  A10323G            10323          ORF1ab
+                  beta                  A21801C            21801               S
+                  beta                  A22206G            22206               S
+                  beta del22281-22289:CTTTACTTG            22281               S
+                  beta                  C23664T            23664               S
+                  beta                  G25563T            25563           ORF3a
+                  beta                  C25904T            25904           ORF3a
+                  beta                  C26456T            26456               E
+                  beta                  C28887T            28887               N
+                 delta                    G210T              210           5_UTR
+                 delta                   C1191T             1191          ORF1ab
+                 delta                   C1267T             1267          ORF1ab
+                 delta                   C5184T             5184          ORF1ab
+                 delta                   G9203A             9203          ORF1ab
+                 delta                   T9678C             9678          ORF1ab
+                 delta                  A17496G            17496          ORF1ab
+                 delta                  A20396G            20396          ORF1ab
+                 delta                  C21618G            21618               S
+                 delta                  A21792C            21792               S
+                 delta                  T22032G            22032               S
+                 delta                  C22033T            22033               S
+                 delta                  A22034G            22034               S
+                 delta                  T22917G            22917               S
+                 delta                  C23604G            23604               S
+                 delta                  C25469T            25469           ORF3a
+                 delta                  T26767C            26767               M
+                 delta                  T27638C            27638           ORF7a
+                 delta                  C27752T            27752           ORF7a
+                 delta                  A28461G            28461               N
+                 delta                  G28881T            28881               N
+                 delta                  G29402T            29402               N
+                 delta                  G29742T            29742           3_UTR
+                 delta                  G24410A            24410               S
+                 gamma                    T733C              733          ORF1ab
+                 gamma                   C2749T             2749          ORF1ab
+                 gamma                   C3828T             3828          ORF1ab
+                 gamma                   A5648C             5648          ORF1ab
+                 gamma                   A6319G             6319          ORF1ab
+                 gamma                   A6613G             6613          ORF1ab
+                 gamma                  C12778T            12778          ORF1ab
+                 gamma                  C13860T            13860          ORF1ab
+                 gamma                  G17259T            17259          ORF1ab
+                 gamma                  C21621A            21621               S
+                 gamma                  C21638T            21638               S
+                 gamma                  G22132T            22132               S
+                 gamma                  A22812C            22812               S
+                 gamma                  C24642T            24642               S
+                 gamma                  G25088T            25088               S
+                 gamma                  T26149C            26149           ORF3a
+                 gamma                  G28167A            28167            ORF8
+                 gamma            ins28262:AACA            28262      Intergenic
+                 gamma                  C28512G            28512               N
+                 gamma                  A28877T            28877               N
+                 gamma                  G28878C            28878               N
+               omicron                   A2832G             2832          ORF1ab
+               omicron                   T5386G             5386          ORF1ab
+               omicron         del6513-6515:GTT             6513          ORF1ab
+               omicron                   G8393A             8393          ORF1ab
+               omicron                  C10449A            10449          ORF1ab
+               omicron                  G11287T            11287          ORF1ab
+               omicron                  A11537G            11537          ORF1ab
+               omicron                  T13195C            13195          ORF1ab
+               omicron                  C15240T            15240          ORF1ab
+               omicron                  A18163G            18163          ORF1ab
+               omicron                  C21762T            21762               S
+               omicron del21987-21995:GTGTTTATT            21987               S
+               omicron       del22194-22196:ATT            22194               S
+               omicron       ins22204:GAGCCAGAA            22204               S
+               omicron                  G22578A            22578               S
+               omicron                  T22673C            22673               S
+               omicron                  C22674T            22674               S
+               omicron                  T22679C            22679               S
+               omicron                  C22686T            22686               S
+               omicron                  G22992A            22992               S
+               omicron                  A23013C            23013               S
+               omicron                  A23040G            23040               S
+               omicron                  G23048A            23048               S
+               omicron                  A23055G            23055               S
+               omicron                  T23075C            23075               S
+               omicron                  C23202A            23202               S
+               omicron                  T23599G            23599               S
+               omicron                  C23854A            23854               S
+               omicron                  G23948T            23948               S
+               omicron                  C24130A            24130               S
+               omicron                  A24424T            24424               S
+               omicron                  T24469A            24469               S
+               omicron                  C24503T            24503               S
+               omicron                  C25000T            25000               S
+               omicron                  C25584T            25584           ORF3a
+               omicron                  A26530G            26530               M
+               omicron                  C26577G            26577               M
+               omicron                  G26709A            26709               M
+               omicron                  A27259C            27259            ORF6
+               omicron                  C27807T            27807           ORF7b
+               omicron                  A28271T            28271      Intergenic
+               omicron                  C28311T            28311               N
+               omicron del28362-28370:GAGAACGCA            28362               N
+               omicron                  T22882G            22882               S
+               omicron                  G22898A            22898               S
+
+AMINO ACID PROFILE DISTRIBUTION
+----------------------------------------------------------------------------------------------------
+Variant Specific                        : 217
+Shared                                  : 14
+Universal                               : 2
+
+AMINO ACID VARIANT SUMMARY
+----------------------------------------------------------------------------------------------------
+Variant  Observed Mutations  Variant Specific Mutations  Characteristic Mutations  Shared Mutations
+  alpha                  48                          41                        15                 7
+   beta                  44                          38                        13                 6
+  gamma                  40                          32                        14                 8
+  delta                  72                          65                        20                 7
+omicron                  55                          41                        36                14
+
+AMINO ACID CHARACTERISTIC MUTATIONS
+----------------------------------------------------------------------------------------------------
+Characteristic Variant   Gene     Protein ID Amino Acid Change
+                 alpha ORF1ab YP_009724389.1            T1001I
+                 alpha ORF1ab YP_009724389.1            A1708D
+                 alpha ORF1ab YP_009724389.1            I2230T
+                 alpha ORF1ab YP_009725295.1            T1001I
+                 alpha ORF1ab YP_009725295.1            A1708D
+                 alpha ORF1ab YP_009725295.1            I2230T
+                 alpha      S YP_009724390.1             A570D
+                 alpha      S YP_009724390.1             T716I
+                 alpha      S YP_009724390.1             S982A
+                 alpha      S YP_009724390.1            D1118H
+                 alpha   ORF8 YP_009724396.1              Q27*
+                 alpha   ORF8 YP_009724396.1              R52I
+                 alpha   ORF8 YP_009724396.1              Y73C
+                 alpha      N YP_009724397.2               D3L
+                 alpha      N YP_009724397.2             S235F
+                  beta ORF1ab YP_009724389.1             T265I
+                  beta ORF1ab YP_009724389.1            K1655N
+                  beta ORF1ab YP_009724389.1            K3353R
+                  beta ORF1ab YP_009725295.1             T265I
+                  beta ORF1ab YP_009725295.1            K1655N
+                  beta ORF1ab YP_009725295.1            K3353R
+                  beta      S YP_009724390.1              D80A
+                  beta      S YP_009724390.1             D215G
+                  beta      S YP_009724390.1             A701V
+                  beta  ORF3a YP_009724391.1              Q57H
+                  beta  ORF3a YP_009724391.1             S171L
+                  beta      E YP_009724392.1              P71L
+                  beta      N YP_009724397.2             T205I
+                 delta ORF1ab YP_009724389.1             P309L
+                 delta ORF1ab YP_009724389.1            P1640L
+                 delta ORF1ab YP_009724389.1            D2980N
+                 delta ORF1ab YP_009724389.1            F3138S
+                 delta ORF1ab YP_009724389.1            K6711R
+                 delta ORF1ab YP_009725295.1             P309L
+                 delta ORF1ab YP_009725295.1            P1640L
+                 delta ORF1ab YP_009725295.1            D2980N
+                 delta ORF1ab YP_009725295.1            F3138S
+                 delta      S YP_009724390.1              T19R
+                 delta      S YP_009724390.1              K77T
+                 delta      S YP_009724390.1             P681R
+                 delta  ORF3a YP_009724391.1              S26L
+                 delta      M YP_009724393.1              I82T
+                 delta  ORF7a YP_009724395.1              V82A
+                 delta  ORF7a YP_009724395.1             T120I
+                 delta      N YP_009724397.2              D63G
+                 delta      N YP_009724397.2             R203M
+                 delta      N YP_009724397.2             D377Y
+                 delta      S YP_009724390.1             D950N
+                 gamma ORF1ab YP_009724389.1            S1188L
+                 gamma ORF1ab YP_009724389.1            K1795Q
+                 gamma ORF1ab YP_009724389.1            E5665D
+                 gamma ORF1ab YP_009725295.1            S1188L
+                 gamma ORF1ab YP_009725295.1            K1795Q
+                 gamma      S YP_009724390.1              T20N
+                 gamma      S YP_009724390.1              P26S
+                 gamma      S YP_009724390.1             R190S
+                 gamma      S YP_009724390.1             K417T
+                 gamma      S YP_009724390.1            T1027I
+                 gamma      S YP_009724390.1            V1176F
+                 gamma  ORF3a YP_009724391.1             S253P
+                 gamma   ORF8 YP_009724396.1              E92K
+                 gamma      N YP_009724397.2              P80R
+               omicron ORF1ab YP_009724389.1             K856R
+               omicron ORF1ab YP_009724389.1            A2710T
+               omicron ORF1ab YP_009724389.1            P3395H
+               omicron ORF1ab YP_009724389.1            L3674F
+               omicron ORF1ab YP_009724389.1            I3758V
+               omicron ORF1ab YP_009724389.1            I5967V
+               omicron ORF1ab YP_009725295.1             K856R
+               omicron ORF1ab YP_009725295.1            A2710T
+               omicron ORF1ab YP_009725295.1            P3395H
+               omicron ORF1ab YP_009725295.1            L3674F
+               omicron ORF1ab YP_009725295.1            I3758V
+               omicron      S YP_009724390.1              A67V
+               omicron      S YP_009724390.1             G339D
+               omicron      S YP_009724390.1             S371L
+               omicron      S YP_009724390.1             S373P
+               omicron      S YP_009724390.1             S375F
+               omicron      S YP_009724390.1             S477N
+               omicron      S YP_009724390.1             E484A
+               omicron      S YP_009724390.1             Q493R
+               omicron      S YP_009724390.1             G496S
+               omicron      S YP_009724390.1             Q498R
+               omicron      S YP_009724390.1             Y505H
+               omicron      S YP_009724390.1             T547K
+               omicron      S YP_009724390.1             N679K
+               omicron      S YP_009724390.1             N764K
+               omicron      S YP_009724390.1             D796Y
+               omicron      S YP_009724390.1             N856K
+               omicron      S YP_009724390.1             Q954H
+               omicron      S YP_009724390.1             N969K
+               omicron      S YP_009724390.1             L981F
+               omicron      M YP_009724393.1               D3G
+               omicron      M YP_009724393.1              Q19E
+               omicron      M YP_009724393.1              A63T
+               omicron      N YP_009724397.2              P13L
+               omicron      S YP_009724390.1             N440K
+               omicron      S YP_009724390.1             G446S
+
+SPIKE NUCLEOTIDE PROFILE DISTRIBUTION
+----------------------------------------------------------------------------------------------------
+Variant Specific                        : 68
+Shared                                  : 10
+Universal                               : 1
+
+SPIKE NUCLEOTIDE VARIANT SUMMARY
+----------------------------------------------------------------------------------------------------
+Variant  Observed Mutations  Variant Specific Mutations  Characteristic Mutations  Shared Mutations
+  alpha                  13                           9                         5                 4
+   beta                  13                           8                         4                 5
+  gamma                  18                          12                         6                 6
+  delta                  17                          13                         8                 4
+omicron                  34                          26                        26                 8
+
+SPIKE NUCLEOTIDE CHARACTERISTIC MUTATIONS
+----------------------------------------------------------------------------------------------------
+Characteristic Variant              Mutation ID  Reference Start Genomic Regions
+                 alpha       del21991-21993:TTA            21991               S
+                 alpha                  C23271A            23271               S
+                 alpha                  C23709T            23709               S
+                 alpha                  T24506G            24506               S
+                 alpha                  G24914C            24914               S
+                  beta                  A21801C            21801               S
+                  beta                  A22206G            22206               S
+                  beta del22281-22289:CTTTACTTG            22281               S
+                  beta                  C23664T            23664               S
+                 delta                  C21618G            21618               S
+                 delta                  A21792C            21792               S
+                 delta                  T22032G            22032               S
+                 delta                  C22033T            22033               S
+                 delta                  A22034G            22034               S
+                 delta                  T22917G            22917               S
+                 delta                  C23604G            23604               S
+                 delta                  G24410A            24410               S
+                 gamma                  C21621A            21621               S
+                 gamma                  C21638T            21638               S
+                 gamma                  G22132T            22132               S
+                 gamma                  A22812C            22812               S
+                 gamma                  C24642T            24642               S
+                 gamma                  G25088T            25088               S
+               omicron                  C21762T            21762               S
+               omicron del21987-21995:GTGTTTATT            21987               S
+               omicron       del22194-22196:ATT            22194               S
+               omicron       ins22204:GAGCCAGAA            22204               S
+               omicron                  G22578A            22578               S
+               omicron                  T22673C            22673               S
+               omicron                  C22674T            22674               S
+               omicron                  T22679C            22679               S
+               omicron                  C22686T            22686               S
+               omicron                  G22992A            22992               S
+               omicron                  A23013C            23013               S
+               omicron                  A23040G            23040               S
+               omicron                  G23048A            23048               S
+               omicron                  A23055G            23055               S
+               omicron                  T23075C            23075               S
+               omicron                  C23202A            23202               S
+               omicron                  T23599G            23599               S
+               omicron                  C23854A            23854               S
+               omicron                  G23948T            23948               S
+               omicron                  C24130A            24130               S
+               omicron                  A24424T            24424               S
+               omicron                  T24469A            24469               S
+               omicron                  C24503T            24503               S
+               omicron                  C25000T            25000               S
+               omicron                  T22882G            22882               S
+               omicron                  G22898A            22898               S
+
+RBD NUCLEOTIDE PROFILE DISTRIBUTION
+----------------------------------------------------------------------------------------------------
+Variant Specific                        : 19
+Shared                                  : 4
+
+RBD NUCLEOTIDE VARIANT SUMMARY
+----------------------------------------------------------------------------------------------------
+Variant  Observed Mutations  Variant Specific Mutations  Characteristic Mutations  Shared Mutations
+  alpha                   2                           1                         0                 1
+   beta                   4                           1                         0                 3
+  gamma                   5                           3                         1                 2
+  delta                   2                           1                         1                 1
+omicron                  16                          13                        13                 3
+
+RBD NUCLEOTIDE CHARACTERISTIC MUTATIONS
+----------------------------------------------------------------------------------------------------
+Characteristic Variant Mutation ID  Reference Start Genomic Regions
+                 delta     T22917G            22917               S
+                 gamma     A22812C            22812               S
+               omicron     G22578A            22578               S
+               omicron     T22673C            22673               S
+               omicron     C22674T            22674               S
+               omicron     T22679C            22679               S
+               omicron     C22686T            22686               S
+               omicron     G22992A            22992               S
+               omicron     A23013C            23013               S
+               omicron     A23040G            23040               S
+               omicron     G23048A            23048               S
+               omicron     A23055G            23055               S
+               omicron     T23075C            23075               S
+               omicron     T22882G            22882               S
+               omicron     G22898A            22898               S
+
+SPIKE AMINO ACID PROFILE DISTRIBUTION
+----------------------------------------------------------------------------------------------------
+Variant Specific                        : 49
+Shared                                  : 8
+Universal                               : 1
+
+SPIKE AMINO ACID VARIANT SUMMARY
+----------------------------------------------------------------------------------------------------
+Variant  Observed Mutations  Variant Specific Mutations  Characteristic Mutations  Shared Mutations
+  alpha                   9                           6                         4                 3
+   beta                   9                           4                         3                 5
+  gamma                  14                           9                         6                 5
+  delta                  12                           9                         4                 3
+omicron                  28                          21                        21                 7
+
+SPIKE AMINO ACID CHARACTERISTIC MUTATIONS
+----------------------------------------------------------------------------------------------------
+Characteristic Variant Gene     Protein ID Amino Acid Change
+                 alpha    S YP_009724390.1             A570D
+                 alpha    S YP_009724390.1             T716I
+                 alpha    S YP_009724390.1             S982A
+                 alpha    S YP_009724390.1            D1118H
+                  beta    S YP_009724390.1              D80A
+                  beta    S YP_009724390.1             D215G
+                  beta    S YP_009724390.1             A701V
+                 delta    S YP_009724390.1              T19R
+                 delta    S YP_009724390.1              K77T
+                 delta    S YP_009724390.1             P681R
+                 delta    S YP_009724390.1             D950N
+                 gamma    S YP_009724390.1              T20N
+                 gamma    S YP_009724390.1              P26S
+                 gamma    S YP_009724390.1             R190S
+                 gamma    S YP_009724390.1             K417T
+                 gamma    S YP_009724390.1            T1027I
+                 gamma    S YP_009724390.1            V1176F
+               omicron    S YP_009724390.1              A67V
+               omicron    S YP_009724390.1             G339D
+               omicron    S YP_009724390.1             S371L
+               omicron    S YP_009724390.1             S373P
+               omicron    S YP_009724390.1             S375F
+               omicron    S YP_009724390.1             S477N
+               omicron    S YP_009724390.1             E484A
+               omicron    S YP_009724390.1             Q493R
+               omicron    S YP_009724390.1             G496S
+               omicron    S YP_009724390.1             Q498R
+               omicron    S YP_009724390.1             Y505H
+               omicron    S YP_009724390.1             T547K
+               omicron    S YP_009724390.1             N679K
+               omicron    S YP_009724390.1             N764K
+               omicron    S YP_009724390.1             D796Y
+               omicron    S YP_009724390.1             N856K
+               omicron    S YP_009724390.1             Q954H
+               omicron    S YP_009724390.1             N969K
+               omicron    S YP_009724390.1             L981F
+               omicron    S YP_009724390.1             N440K
+               omicron    S YP_009724390.1             G446S
+
+LIMITATIONS
+----------------------------------------------------------------------------------------------------
+Variant-specific means observed in one variant group within this dataset. Uncertain absence observations must not be treated as confirmed absence. Characteristic mutations are dataset-specific candidates and not universally validated lineage markers.
+
+====================================================================================================
+END OF REPORT
+====================================================================================================

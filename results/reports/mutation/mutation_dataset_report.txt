@@ -1,0 +1,46 @@
+====================================================================================================
+SARS-CoV-2 GENOMIC ANALYSIS
+MUTATION DATASET REPORT
+====================================================================================================
+Generated at UTC: 2026-12-15T14:43:46.973899+00:00
+
+PURPOSE
+----------------------------------------------------------------------------------------------------
+Describe the genomic dataset used for reference-based mutation analysis.
+
+INPUT FILES
+----------------------------------------------------------------------------------------------------
+Aligned Fasta                           : data/aligned/aligned_genomes.fasta
+Metadata                                : data/processed/combined_metadata.csv
+
+DATASET SUMMARY
+----------------------------------------------------------------------------------------------------
+Reference Id                            : Reference_NC_045512.2
+Total Genomes                           : 26
+Reference Count                         : 1
+Query Genomes                           : 25
+Variant Count                           : 5
+Reference Length                        : 29903
+Alignment Length                        : 29916
+Reference Gap Count                     : 13
+
+GENOME GROUPS
+----------------------------------------------------------------------------------------------------
+All                                     : 25
+Alpha                                   : 5
+Beta                                    : 5
+Gamma                                   : 5
+Delta                                   : 5
+Omicron                                 : 5
+
+METHODOLOGY
+----------------------------------------------------------------------------------------------------
+Aligned query genomes are compared against the reference genome. The reference genome is excluded from mutation frequency denominators.
+
+LIMITATIONS
+----------------------------------------------------------------------------------------------------
+The dataset represents selected genomic samples and is not a population-level survey.
+
+====================================================================================================
+END OF REPORT
+====================================================================================================

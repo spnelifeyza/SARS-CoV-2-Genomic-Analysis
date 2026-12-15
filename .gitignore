@@ -18,11 +18,6 @@ __pycache__/
 # Environment variables
 .env
 
-# Generated data and results
-data/processed/
-data/aligned/
-results/
-
 # Operating system files
 .DS_Store
 Thumbs.db

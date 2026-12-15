@@ -1,0 +1,11 @@
+﻿Variant_A,Variant_B,Variant_A_Mutations,Variant_B_Mutations,Shared_Mutations,Variant_A_Only,Variant_B_Only,Union_Mutations,Excluded_Unknown_Mutations,Jaccard_Similarity,Jaccard_Distance
+alpha,beta,48,44,3,45,41,89,0,0.0337,0.9663
+alpha,gamma,48,40,5,43,35,83,0,0.0602,0.9398
+alpha,delta,48,72,2,46,70,118,1,0.0169,0.9831
+alpha,omicron,48,55,7,41,48,96,3,0.0729,0.9271
+beta,gamma,44,40,5,39,35,79,0,0.0633,0.9367
+beta,delta,43,72,2,41,70,113,1,0.0177,0.9823
+beta,omicron,43,55,4,39,51,94,3,0.0426,0.9574
+gamma,delta,39,72,2,37,70,109,1,0.0183,0.9817
+gamma,omicron,40,55,6,34,49,89,3,0.0674,0.9326
+delta,omicron,70,55,7,63,48,118,4,0.0593,0.9407

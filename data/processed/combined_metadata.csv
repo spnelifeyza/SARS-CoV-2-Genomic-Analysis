@@ -1,0 +1,27 @@
+﻿Sequence_ID,Variant,Accession,Organism_Name,Pangolin,PangoVersions,Isolate_Strain,Length,Nuc_Completeness,Geo_Location,Host,Collection_Date,Release_Date
+Reference_NC_045512.2,reference,NC_045512.2,Severe acute respiratory syndrome coronavirus 2,,,,29903,,,,,
+Alpha_OZ291865.1,alpha,OZ291865.1,Severe acute respiratory syndrome coronavirus 2,B.1.1.7,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,N1173,29884,complete,Germany:Northrhine Westphalia; Duesseldorf metropolitan area,Homo sapiens,2021-04-25,2025-08-01
+Alpha_MZ255480.1,alpha,MZ255480.1,Severe acute respiratory syndrome coronavirus 2,B.1.1.7,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,TN-CDC-ASC210014539,29875,complete,USA: Tennessee,Homo sapiens,2021-03-22,2021-05-21
+Alpha_MZ255434.1,alpha,MZ255434.1,Severe acute respiratory syndrome coronavirus 2,B.1.1.7,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,MI-CDC-ASC210013721,29879,complete,USA: Michigan,Homo sapiens,2021-03-21,2021-05-21
+Alpha_OD965488.1,alpha,OD965488.1,Severe acute respiratory syndrome coronavirus 2,B.1.1.7,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,,29884,complete,United Kingdom:England,Homo sapiens,2021-01-26,2021-05-02
+Alpha_MZ320769.1,alpha,MZ320769.1,Severe acute respiratory syndrome coronavirus 2,B.1.1.7,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,MD-CDC-ASC210066376,29884,complete,USA: Maryland,Homo sapiens,2021-05-23,2021-06-01
+Beta_OD927808.1,beta,OD927808.1,Severe acute respiratory syndrome coronavirus 2,B.1.351,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,,29885,complete,United Kingdom:England,Homo sapiens,2021-01-01,2021-04-29
+Beta_MW964609.1,beta,MW964609.1,Severe acute respiratory syndrome coronavirus 2,B.1.351,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,PA-CDC-QDX23571976,29764,complete,USA: Pennsylvania,Homo sapiens,2021-04-02,2021-04-19
+Beta_PP522439.1,beta,PP522439.1,Severe acute respiratory syndrome coronavirus 2,B.1.351,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,NHLS-UCT-GS-9777,29804,complete,South Africa,Homo sapiens,2021-01-07,2024-03-22
+Beta_OM062514.1,beta,OM062514.1,Severe acute respiratory syndrome coronavirus 2,B.1.351,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,NCOV23661,29764,complete,Malaysia,Homo sapiens,2021-03-22,2021-12-30
+Beta_OQ757017.1,beta,OQ757017.1,Severe acute respiratory syndrome coronavirus 2,B.1.351,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,NE-CDC-2-4282830,29828,complete,USA: Nebraska,Homo sapiens,2021-04-21,2023-04-06
+Gamma_MZ283260.1,gamma,MZ283260.1,Severe acute respiratory syndrome coronavirus 2,P.1,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,CO-CDC-ASC210030371,29841,complete,USA: Colorado,Homo sapiens,2021-04-21,2021-05-25
+Gamma_OZ062676.1,gamma,OZ062676.1,Severe acute respiratory syndrome coronavirus 2,P.1,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,INEI107622,29801,complete,Argentina:Santa Cruz,Homo sapiens,2021-07-05,2024-05-29
+Gamma_MZ415685.1,gamma,MZ415685.1,Severe acute respiratory syndrome coronavirus 2,P.1,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,IL-CDC-STM-000073167,29824,complete,USA: Illinois,Homo sapiens,2021-05-10,2021-06-21
+Gamma_MZ132687.1,gamma,MZ132687.1,Severe acute respiratory syndrome coronavirus 2,P.1,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,FL-CDC-STM-000058562,29822,complete,USA: Florida,Homo sapiens,2021-04-17,2021-05-06
+Gamma_MZ307834.1,gamma,MZ307834.1,Severe acute respiratory syndrome coronavirus 2,P.1,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,NJ-CDC-LC0061249,29709,complete,USA: New Jersey,Homo sapiens,2021-05-13,2021-05-27
+Delta_MZ576143.1,delta,MZ576143.1,Severe acute respiratory syndrome coronavirus 2,B.1.617.2,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,LA-BIE-LSUH001031,29829,complete,"USA: Louisiana, St Tammany",Homo sapiens,2021-07-07,2021-07-19
+Delta_MZ859891.1,delta,MZ859891.1,Severe acute respiratory syndrome coronavirus 2,B.1.617.2,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,FL-CDC-LC0152547,29710,complete,USA: Florida,Homo sapiens,2021-07-30,2021-08-23
+Delta_ON195451.1,delta,ON195451.1,Severe acute respiratory syndrome coronavirus 2,B.1.617.2,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,NY-PV38169,29694,complete,USA,Homo sapiens,2021-07-13,2022-12-30
+Delta_OL743827.1,delta,OL743827.1,Severe acute respiratory syndrome coronavirus 2,B.1.617.2,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,ID-CDC-2-5173901,29803,complete,USA: ID,Homo sapiens,2021-10-29,2021-12-06
+Delta_OR302777.1,delta,OR302777.1,Severe acute respiratory syndrome coronavirus 2,B.1.617.2,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,Mayo16538,29813,complete,USA,Homo sapiens,2021-08-23,2023-07-20
+Omicron_OM010664.1,omicron,OM010664.1,Severe acute respiratory syndrome coronavirus 2,BA.1,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,MO-CDC-ASC210611723,29790,complete,USA: Missouri,Homo sapiens,2021-12-12,2021-12-25
+Omicron_OY628814.1,omicron,OY628814.1,Severe acute respiratory syndrome coronavirus 2,BA.1,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,,29769,complete,United Kingdom:England,Homo sapiens,2022-02-16,2023-08-09
+Omicron_OM664281.1,omicron,OM664281.1,Severe acute respiratory syndrome coronavirus 2,BA.1,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,FL-CDC-STM-6RR4KGJYE,29871,complete,USA: Florida,Homo sapiens,2022-01-16,2022-02-13
+Omicron_OP769021.1,omicron,OP769021.1,Severe acute respiratory syndrome coronavirus 2,BA.1,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,CA-CDPH-7000007722,29790,complete,USA,Homo sapiens,2022-01-06,2022-11-03
+Omicron_OM878790.1,omicron,OM878790.1,Severe acute respiratory syndrome coronavirus 2,BA.1,4.3.4/1.37.1/v0.1.12/0.3.19/0.6.6,CA-CDC-FG-281032,29795,complete,USA: California,Homo sapiens,2022-02-15,2022-03-02

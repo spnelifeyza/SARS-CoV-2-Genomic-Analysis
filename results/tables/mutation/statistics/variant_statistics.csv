@@ -1,0 +1,6 @@
+﻿Variant,Genome_Count,Total_Mutations,Unique_Mutations,Mean_Mutations,Median_Mutations,Minimum_Mutations,Maximum_Mutations,Standard_Deviation,Substitution_Count,Insertion_Count,Deletion_Count,Spike_Mutations,RBD_Mutations,Mutations_Per_Kb_Per_Genome
+alpha,5,205,70,41,41,34,48,5.0,184,0,21,49,6,1.3711
+beta,5,137,52,27.4,29,23,30,3.2094,127,0,10,45,16,0.9163
+gamma,5,208,62,41.6,41,40,44,1.5166,198,5,5,67,19,1.3912
+delta,5,202,82,40.4,40,39,43,1.6733,191,0,11,56,10,1.351
+omicron,5,323,77,64.6,64,60,69,3.5071,288,5,30,167,77,2.1603

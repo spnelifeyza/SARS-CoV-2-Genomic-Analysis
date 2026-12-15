@@ -1,0 +1,64 @@
+====================================================================================================
+SARS-CoV-2 GENOMIC ANALYSIS
+MUTATION EXPORT REPORT
+====================================================================================================
+Generated at UTC: 2026-12-15T14:43:47.148867+00:00
+
+EXPORT SUMMARY
+----------------------------------------------------------------------------------------------------
+Exported Data Files                     : 33
+Csv Files                               : 32
+Json Data Files                         : 1
+Total Csv Records                       : 37685
+Manifest File                           : results/tables/mutation/export_manifest.json
+
+EXPORTED FILE INVENTORY
+----------------------------------------------------------------------------------------------------
+                                                          Relative Path Format  Record Count  File Size Bytes
+                         results/tables/mutation/coordinate_mapping.csv    csv    29916.0000           576171
+                            results/tables/mutation/mutation_events.csv    csv     1075.0000            93586
+                        results/tables/mutation/annotated_mutations.csv    csv     1075.0000           117008
+                         results/tables/mutation/amino_acid_effects.csv    csv     1332.0000           235908
+                 results/tables/mutation/sequence_column_statistics.csv    csv       25.0000             1800
+                     results/tables/mutation/nucleotide_frequencies.csv    csv     1800.0000           129263
+                     results/tables/mutation/amino_acid_frequencies.csv    csv     1398.0000           124902
+             results/tables/mutation/comparison/nucleotide_profiles.csv    csv      300.0000            58605
+      results/tables/mutation/comparison/nucleotide_variant_summary.csv    csv        5.0000              196
+             results/tables/mutation/comparison/nucleotide_pairwise.csv    csv       10.0000              666
+             results/tables/mutation/comparison/amino_acid_profiles.csv    csv      233.0000            49729
+      results/tables/mutation/comparison/amino_acid_variant_summary.csv    csv        5.0000              192
+             results/tables/mutation/comparison/amino_acid_pairwise.csv    csv       10.0000              658
+       results/tables/mutation/comparison/spike_nucleotide_profiles.csv    csv       79.0000            16374
+results/tables/mutation/comparison/spike_nucleotide_variant_summary.csv    csv        5.0000              185
+       results/tables/mutation/comparison/spike_nucleotide_pairwise.csv    csv       10.0000              648
+         results/tables/mutation/comparison/rbd_nucleotide_profiles.csv    csv       23.0000             5580
+  results/tables/mutation/comparison/rbd_nucleotide_variant_summary.csv    csv        5.0000              179
+         results/tables/mutation/comparison/rbd_nucleotide_pairwise.csv    csv       10.0000              588
+       results/tables/mutation/comparison/spike_amino_acid_profiles.csv    csv       58.0000            13145
+results/tables/mutation/comparison/spike_amino_acid_variant_summary.csv    csv        5.0000              181
+       results/tables/mutation/comparison/spike_amino_acid_pairwise.csv    csv       10.0000              631
+               results/tables/mutation/statistics/genome_statistics.csv    csv       25.0000             1817
+              results/tables/mutation/statistics/variant_statistics.csv    csv        5.0000              542
+        results/tables/mutation/statistics/mutation_type_statistics.csv    csv        3.0000              218
+               results/tables/mutation/statistics/region_statistics.csv    csv       90.0000             6238
+           results/tables/mutation/statistics/substitution_spectrum.csv    csv       72.0000             2716
+                 results/tables/mutation/statistics/titv_statistics.csv    csv        6.0000              363
+    results/tables/mutation/statistics/amino_acid_effect_statistics.csv    csv       66.0000             1782
+              results/tables/mutation/statistics/protein_statistics.csv    csv       12.0000              697
+            results/tables/mutation/statistics/frequency_statistics.csv    csv       12.0000              826
+           results/tables/mutation/statistics/comparison_statistics.csv    csv        5.0000              546
+                                   results/tables/mutation/summary.json   json           N/A             3108
+
+FILE INTEGRITY
+----------------------------------------------------------------------------------------------------
+Verified Files                          : 33
+File Size Verification                  : passed
+Sha256 Verification                     : passed
+
+EXPORT METHODOLOGY
+----------------------------------------------------------------------------------------------------
+CSV and JSON outputs are exported using individual atomic file replacement. The export manifest records file metadata and SHA-256 checksums.
+
+====================================================================================================
+END OF REPORT
+====================================================================================================

@@ -1,0 +1,23 @@
+ALIGNMENT EXPORT REPORT
+=========================================================================================================
+File Name                                         Records      Size (KB)     Validation
+---------------------------------------------------------------------------------------------------------
+global_alignment_results.csv                           25           3.32           PASS
+local_alignment_results.csv                            25           3.96           PASS
+dot_plot_results.csv                                   25           3.48           PASS
+dot_plot_coordinates.csv                            15617        1003.93           PASS
+alignment_statistics.csv                               25           7.09           PASS
+variant_alignment_statistics.csv                        5           2.63           PASS
+overall_alignment_statistics.csv                        1           0.46           PASS
+global_pairwise_alignments.fasta                       50          38.41           PASS
+local_pairwise_alignments.fasta                        50          38.32           PASS
+
+EXPORT SUMMARY
+---------------------------------------------------------------------------------------------------------
+Exported files       : 9
+Validated files      : 9/9
+Total size           : 1101.61 KB
+Tables directory     : C:\Users\sapan\Documents\4th grade\BIOINFORMATICS\SARS-CoV-2-Genomic-Analysis\results\tables\alignment
+Alignments directory : C:\Users\sapan\Documents\4th grade\BIOINFORMATICS\SARS-CoV-2-Genomic-Analysis\data\aligned
+=========================================================================================================
+Alignment export: PASSED

@@ -1,0 +1,31 @@
+ALIGNMENT VALIDATION REPORT
+=================================================================
+
+ALIGNMENT FILES
+-----------------------------------------------------------------
+Original FASTA: data/processed/combined_genomes.fasta
+Aligned FASTA: data/aligned/aligned_genomes.fasta
+
+ALIGNMENT SUMMARY
+-----------------------------------------------------------------
+Original sequences : 26
+Aligned sequences  : 26
+Alignment length   : 29916 columns
+All-gap columns    : 0
+
+VALIDATION RESULTS
+-----------------------------------------------------------------
+Sequence count                               PASS
+Unique identifiers                           PASS
+Sequence identifiers                         PASS
+Sequence order                               PASS
+Alignment length                             PASS
+Valid characters                             PASS
+Sequence integrity                           PASS
+Alignment columns                            PASS
+
+VALIDATION SUMMARY
+-----------------------------------------------------------------
+Passed checks: 8/8
+=================================================================
+Alignment validation: PASSED

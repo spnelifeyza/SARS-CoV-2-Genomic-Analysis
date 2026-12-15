@@ -1,0 +1,36 @@
+
+METADATA VALIDATION REPORT
+===========================================================================
+Variant             Accession                    Status
+---------------------------------------------------------------------------
+alpha               MZ255480.1                     PASS
+alpha               MZ255434.1                     PASS
+alpha               OZ291865.1                     PASS
+alpha               MZ320769.1                     PASS
+alpha               OD965488.1                     PASS
+beta                OM062514.1                     PASS
+beta                MW964609.1                     PASS
+beta                PP522439.1                     PASS
+beta                OQ757017.1                     PASS
+beta                OD927808.1                     PASS
+gamma               MZ307834.1                     PASS
+gamma               OZ062676.1                     PASS
+gamma               MZ132687.1                     PASS
+gamma               MZ415685.1                     PASS
+gamma               MZ283260.1                     PASS
+delta               ON195451.1                     PASS
+delta               MZ859891.1                     PASS
+delta               OL743827.1                     PASS
+delta               OR302777.1                     PASS
+delta               MZ576143.1                     PASS
+omicron             OY628814.1                     PASS
+omicron             OP769021.1                     PASS
+omicron             OM010664.1                     PASS
+omicron             OM878790.1                     PASS
+omicron             OM664281.1                     PASS
+---------------------------------------------------------------------------
+Total metadata records: 25
+Valid metadata records: 25
+Invalid metadata records: 0
+===========================================================================
+Metadata validation: PASSED

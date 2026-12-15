@@ -1,0 +1,38 @@
+
+HEADER STANDARDIZATION REPORT
+-------------------------------------------------------------------------------------
+Variant     Original Accession      Standardized ID                    Status    
+-------------------------------------------------------------------------------------
+reference   NC_045512.2             Reference_NC_045512.2              PASS      
+alpha       OZ291865.1              Alpha_OZ291865.1                   PASS      
+alpha       MZ255480.1              Alpha_MZ255480.1                   PASS      
+alpha       MZ255434.1              Alpha_MZ255434.1                   PASS      
+alpha       OD965488.1              Alpha_OD965488.1                   PASS      
+alpha       MZ320769.1              Alpha_MZ320769.1                   PASS      
+beta        OD927808.1              Beta_OD927808.1                    PASS      
+beta        MW964609.1              Beta_MW964609.1                    PASS      
+beta        PP522439.1              Beta_PP522439.1                    PASS      
+beta        OM062514.1              Beta_OM062514.1                    PASS      
+beta        OQ757017.1              Beta_OQ757017.1                    PASS      
+gamma       MZ283260.1              Gamma_MZ283260.1                   PASS      
+gamma       OZ062676.1              Gamma_OZ062676.1                   PASS      
+gamma       MZ415685.1              Gamma_MZ415685.1                   PASS      
+gamma       MZ132687.1              Gamma_MZ132687.1                   PASS      
+gamma       MZ307834.1              Gamma_MZ307834.1                   PASS      
+delta       MZ576143.1              Delta_MZ576143.1                   PASS      
+delta       MZ859891.1              Delta_MZ859891.1                   PASS      
+delta       ON195451.1              Delta_ON195451.1                   PASS      
+delta       OL743827.1              Delta_OL743827.1                   PASS      
+delta       OR302777.1              Delta_OR302777.1                   PASS      
+omicron     OM010664.1              Omicron_OM010664.1                 PASS      
+omicron     OY628814.1              Omicron_OY628814.1                 PASS      
+omicron     OM664281.1              Omicron_OM664281.1                 PASS      
+omicron     OP769021.1              Omicron_OP769021.1                 PASS      
+omicron     OM878790.1              Omicron_OM878790.1                 PASS      
+-------------------------------------------------------------------------------------
+Standardized headers: 26
+Unique identifiers: 26
+Original accessions: PRESERVED
+Genomic sequences: UNCHANGED
+Raw data: UNCHANGED
+Header standardization: COMPLETED

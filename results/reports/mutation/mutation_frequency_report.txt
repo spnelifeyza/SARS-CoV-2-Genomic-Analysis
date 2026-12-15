@@ -1,0 +1,92 @@
+====================================================================================================
+SARS-CoV-2 GENOMIC ANALYSIS
+MUTATION FREQUENCY REPORT
+====================================================================================================
+Generated at UTC: 2026-12-15T14:43:47.069513+00:00
+
+FREQUENCY METHODOLOGY
+----------------------------------------------------------------------------------------------------
+Classify observations as carrier, absent or unknown. Count each genome at most once per mutation.
+
+FREQUENCY FORMULAS
+----------------------------------------------------------------------------------------------------
+Raw frequency = Carrier count / Total genomes x 100
+
+Callable frequency = Carrier count / Callable genomes x 100
+
+Callable genomes = Carrier count + Absent count
+
+GENOME GROUP SIZES
+----------------------------------------------------------------------------------------------------
+All                                     : 25
+Alpha                                   : 5
+Beta                                    : 5
+Gamma                                   : 5
+Delta                                   : 5
+Omicron                                 : 5
+
+TOP NUCLEOTIDE MUTATIONS
+----------------------------------------------------------------------------------------------------
+             Mutation ID  Carrier Count  Callable Genomes  Unknown Count  Raw Frequency  Callable Frequency
+                   C241T             25                25              0       100.0000            100.0000
+                  C3037T             25                25              0       100.0000            100.0000
+                 C14408T             25                25              0       100.0000            100.0000
+                 A23403G             25                25              0       100.0000            100.0000
+del11288-11296:TCTGGTTTT             20                25              0        80.0000             80.0000
+                 A23063T             20                25              0        80.0000             80.0000
+                 G28881A             15                25              0        60.0000             60.0000
+                 G28882A             15                25              0        60.0000             60.0000
+                 G28883C             15                25              0        60.0000             60.0000
+   del21765-21770:TACATG             10                25              0        40.0000             40.0000
+
+TOP AMINO ACID MUTATIONS
+----------------------------------------------------------------------------------------------------
+  Gene     Protein ID Amino Acid Change  Carrier Count  Callable Genomes  Unknown Count  Raw Frequency  Callable Frequency
+ORF1ab YP_009724389.1            P4715L             25                25              0       100.0000            100.0000
+     S YP_009724390.1             D614G             25                25              0       100.0000            100.0000
+     S YP_009724390.1             N501Y             20                25              0        80.0000             80.0000
+     N YP_009724397.2             R203K             15                25              0        60.0000             60.0000
+     N YP_009724397.2             G204R             14                25              0        56.0000             56.0000
+     S YP_009724390.1             P681H             10                25              0        40.0000             40.0000
+     S YP_009724390.1             E484K             10                25              0        40.0000             40.0000
+     S YP_009724390.1             H655Y             10                25              0        40.0000             40.0000
+     S YP_009724390.1             T478K             10                25              0        40.0000             40.0000
+     S YP_009724390.1             K417N              9                25              0        36.0000             36.0000
+
+TOP SPIKE AMINO ACID MUTATIONS
+----------------------------------------------------------------------------------------------------
+Gene     Protein ID Amino Acid Change  Carrier Count  Callable Genomes  Unknown Count  Raw Frequency  Callable Frequency
+   S YP_009724390.1             D614G             25                25              0       100.0000            100.0000
+   S YP_009724390.1             N501Y             20                25              0        80.0000             80.0000
+   S YP_009724390.1             P681H             10                25              0        40.0000             40.0000
+   S YP_009724390.1             E484K             10                25              0        40.0000             40.0000
+   S YP_009724390.1             H655Y             10                25              0        40.0000             40.0000
+   S YP_009724390.1             T478K             10                25              0        40.0000             40.0000
+   S YP_009724390.1             K417N              9                25              0        36.0000             36.0000
+   S YP_009724390.1              L18F              6                24              1        24.0000             25.0000
+   S YP_009724390.1              T95I              6                25              0        24.0000             24.0000
+   S YP_009724390.1             L452R              5                24              1        20.0000             20.8333
+
+CALLABILITY STATISTICS
+----------------------------------------------------------------------------------------------------
+Analysis Type   Group  Frequency Rows  Observed Mutations  Possible Observations  Callable Observations  Carrier Observations  Absent Observations  Unknown Observations  Callability Percentage
+   nucleotide     all             300                 300                   7500                   7462                  1075                 6387                    38                 99.4933
+   nucleotide   alpha             300                  70                   1500                   1496                   205                 1291                     4                 99.7333
+   nucleotide    beta             300                  52                   1500                   1492                   137                 1355                     8                 99.4667
+   nucleotide   gamma             300                  62                   1500                   1491                   208                 1283                     9                 99.4000
+   nucleotide   delta             300                  82                   1500                   1489                   202                 1287                    11                 99.2667
+   nucleotide omicron             300                  77                   1500                   1494                   323                 1171                     6                 99.6000
+   amino_acid     all             233                 233                   5825                   5811                   805                 5006                    14                 99.7597
+   amino_acid   alpha             233                  48                   1165                   1165                   137                 1028                     0                100.0000
+   amino_acid    beta             233                  44                   1165                   1165                   115                 1050                     0                100.0000
+   amino_acid   gamma             233                  40                   1165                   1164                   135                 1029                     1                 99.9142
+   amino_acid   delta             233                  72                   1165                   1159                   170                  989                     6                 99.4850
+   amino_acid omicron             233                  55                   1165                   1158                   248                  910                     7                 99.3991
+
+INTERPRETATION
+----------------------------------------------------------------------------------------------------
+Unknown observations are excluded from callable frequency denominators. A missing callable estimate must not be interpreted as zero frequency. Reported frequencies describe this dataset rather than population prevalence.
+
+====================================================================================================
+END OF REPORT
+====================================================================================================

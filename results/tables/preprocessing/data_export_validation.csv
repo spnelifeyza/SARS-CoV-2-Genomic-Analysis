@@ -1,0 +1,10 @@
+﻿validation_check,status
+sequence_count,PASS
+metadata_count,PASS
+sequence_identifiers,PASS
+fasta_headers,PASS
+sequence_content,PASS
+metadata_columns,PASS
+metadata_content,PASS
+unique_identifiers,PASS
+fasta_csv_correspondence,PASS
