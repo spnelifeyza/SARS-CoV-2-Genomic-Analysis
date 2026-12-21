@@ -1,2 +1,0 @@
-﻿total_comparisons,variant_count,mean_nw_score,mean_sw_score,mean_nw_identity,mean_sw_identity,mean_dot_plot_rate,total_nw_mismatches,total_sw_mismatches,total_dot_plot_matches,mean_reference_coverage,mean_query_coverage,equal_score_count,higher_local_score_count,total_nw_time,total_sw_time,total_dot_plot_time
-25,5,658.68,658.68,99.2345622656033,99.2345622656033,93.19076923076923,128,128,15617,100.0,100.0,25,0,9.177605200442486,11.95820819993969,0.06054420000873506

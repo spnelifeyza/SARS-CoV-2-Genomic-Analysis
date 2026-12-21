@@ -1,63 +1,0 @@
-Active code page: 65001
- 
-Preparing environment to run MAFFT on Windows. 
-This may take a while, if real-time scanning by anti-virus software is on. 
-
-It may take a while before the calculation starts
-if being scanned by anti-virus software.
-Also consider using a faster version for Windows 10:
-https://mafft.cbrc.jp/alignment/software/wsl.html
-/usr/bin/mafft: line 1239: wmic: command not found
-OS = msys
-The number of physical cores =  0
-nthread = 0
-nthreadpair = 0
-nthreadtb = 0
-ppenalty_ex = 0
-generating a scoring matrix for nucleotide (dist=200) ... done
-Gap Penalty = -1.53, +0.00, +0.00
-
-
-
-Making a distance matrix ..
-
-There are 811 ambiguous characters.
-    1 / 26
-done.
-
-Constructing a UPGMA tree (efffree=0) ... 
-    0 / 26   10 / 26   20 / 26
-done.
-
-Progressive alignment 1/2... 
-STEP     1 / 25  fSTEP     2 / 25  fSTEP     3 / 25  fSTEP     4 / 25  fSTEP     5 / 25  fSTEP     6 / 25  fSTEP     7 / 25  fSTEP     8 / 25  fSTEP     9 / 25  fSTEP    10 / 25  fSTEP    11 / 25  fSTEP    12 / 25  fSTEP    13 / 25  fSTEP    14 / 25  fSTEP    15 / 25  fSTEP    16 / 25  fSTEP    17 / 25  fSTEP    18 / 25  fSTEP    19 / 25  fSTEP    20 / 25  fSTEP    21 / 25  fSTEP    22 / 25  fSTEP    23 / 25  fSTEP    24 / 25  fSTEP    25 / 25  f
-done.
-
-Making a distance matrix from msa.. 
-    0 / 26
-done.
-
-Constructing a UPGMA tree (efffree=1) ... 
-    0 / 26   10 / 26   20 / 26
-done.
-
-Progressive alignment 2/2... 
-STEP     1 / 25  fSTEP     2 / 25  fSTEP     3 / 25  fSTEP     4 / 25  fSTEP     5 / 25  fSTEP     6 / 25  fSTEP     7 / 25  fSTEP     8 / 25  fSTEP     9 / 25  fSTEP    10 / 25  fSTEP    11 / 25  fSTEP    12 / 25  fSTEP    13 / 25  fSTEP    14 / 25  fSTEP    15 / 25  fSTEP    16 / 25  fSTEP    17 / 25  fSTEP    18 / 25  fSTEP    19 / 25  fSTEP    20 / 25  fSTEP    21 / 25  fSTEP    22 / 25  fSTEP    23 / 25  fSTEP    24 / 25  fSTEP    25 / 25  f
-done.
-
-C:\Tools\mafft-win\usr\lib\mafft\disttbfast.exe (nuc) Version 7.526
-alg=A, model=DNA200 (2), 1.53 (4.59), -0.00 (-0.00), noshift, amax=0.0
-0 thread(s)
-
-
-Strategy:
- FFT-NS-2 (Fast but rough)
- Progressive method (guide trees were built 2 times.)
-
-If unsure which option to use, try 'mafft --auto input > output'.
-For more information, see 'mafft --help', 'mafft --man' and the mafft page.
-
-The default gap scoring scheme has been changed in version 7.110 (2013 Oct).
-It tends to insert more gaps into gap-rich regions than previous versions.
-To disable this change, add the --leavegappyregion option.
-

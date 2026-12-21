@@ -1,22 +1,32 @@
-# Virtual environment
+# Virtual environments
 .venv/
+venv/
 
 # Python cache
 __pycache__/
 *.py[cod]
 
-# Testing
+# Testing and coverage
 .pytest_cache/
 .coverage
+htmlcov/
 
 # Jupyter
 .ipynb_checkpoints/
 
 # IDE
 .vscode/
+.idea/
 
 # Environment variables
 .env
+
+# Generated data
+data/processed/
+data/aligned/
+
+# Generated analysis results
+results/
 
 # Operating system files
 .DS_Store

@@ -13,11 +13,14 @@ from src.config import (
 )
 
 
-def load_mutation_data():
+def load_mutation_data(fasta_path=None, metadata_path=None):
     """Load aligned genomes and separate the reference sequence."""
 
-    fasta_path = MUTATION_INPUT_FASTA
-    metadata_path = MUTATION_INPUT_METADATA
+    if fasta_path is None:
+        fasta_path = MUTATION_INPUT_FASTA
+
+    if metadata_path is None:
+        metadata_path = MUTATION_INPUT_METADATA
 
     # Verify input file availability
     if not fasta_path.is_file():

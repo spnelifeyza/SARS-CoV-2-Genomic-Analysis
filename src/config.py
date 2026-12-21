@@ -450,3 +450,181 @@ MUTATION_PIPELINE_WIDTH = 100
 MUTATION_TEST_REPORT = (
     TEST_REPORTS_DIR / "mutation_unit_testing_report.txt"
 )
+
+# ============================================================
+# PHYLOGENETIC ANALYSIS CONFIGURATION
+# ============================================================
+
+PHYLOGENETIC_INPUT_FASTA = ALIGNMENT_OUTPUT_FASTA
+PHYLOGENETIC_INPUT_METADATA = MUTATION_INPUT_METADATA
+
+PHYLOGENETIC_REPORTS_DIR = REPORTS_DIR / "phylogenetic"
+PHYLOGENETIC_TABLES_DIR = TABLES_DIR / "phylogenetic"
+PHYLOGENETIC_FIGURES_DIR = FIGURES_DIR / "phylogenetic"
+PHYLOGENETIC_LOGS_DIR = LOGS_DIR / "phylogenetic"
+
+TREES_DIR = RESULTS_DIR / "trees"
+PHYLOGENETIC_TREES_DIR = TREES_DIR / "phylogenetic"
+
+
+# ============================================================
+# PHYLOGENETIC OUTPUT SUBDIRECTORIES
+# ============================================================
+
+PHYLOGENETIC_TABLE_SUBDIRS = {
+    name: PHYLOGENETIC_TABLES_DIR / name
+    for name in (
+        "conservation",
+        "distance_matrix",
+        "bootstrap",
+        "comparison",
+        "statistics"
+    )
+}
+
+PHYLOGENETIC_FIGURE_SUBDIRS = {
+    name: PHYLOGENETIC_FIGURES_DIR / name
+    for name in (
+        "conservation",
+        "distance_matrix",
+        "trees",
+        "bootstrap",
+        "tree_comparison",
+        "statistics",
+        "diagrams",
+        "tables"
+    )
+}
+
+PHYLOGENETIC_OUTPUT_DIRS = (
+    PHYLOGENETIC_REPORTS_DIR,
+    PHYLOGENETIC_LOGS_DIR,
+    PHYLOGENETIC_TREES_DIR,
+    TEST_REPORTS_DIR,
+    *PHYLOGENETIC_TABLE_SUBDIRS.values(),
+    *PHYLOGENETIC_FIGURE_SUBDIRS.values(),
+)
+
+
+def initialize_phylogenetic_directories():
+    """Create output directories without modifying existing results."""
+    for directory in PHYLOGENETIC_OUTPUT_DIRS:
+        directory.mkdir(parents=True, exist_ok=True)
+
+
+# ============================================================
+# CONSERVED REGION ANALYSIS
+# ============================================================
+
+# Fractions in [0, 1]; conservation uses callable A/C/G/T bases.
+
+CONSERVATION_THRESHOLD = 0.95
+
+CONSERVATION_MIN_CALLABLE_RATIO = 0.95
+
+CONSERVATION_MIN_REGION_LENGTH = 20
+
+CONSERVATION_WINDOW_SIZE = 100
+
+
+# ============================================================
+# GENETIC DISTANCE CONFIGURATION
+# ============================================================
+
+PHYLOGENETIC_DISTANCE_MODELS = (
+    "p_distance",
+    "jukes_cantor"
+)
+
+PHYLOGENETIC_DEFAULT_DISTANCE_MODEL = "p_distance"
+
+PHYLOGENETIC_GAP_POLICY = "pairwise_deletion"
+
+PHYLOGENETIC_MIN_PAIRWISE_CALLABLE_RATIO = 0.95
+
+PHYLOGENETIC_DISTANCE_PRECISION = 8
+
+
+# ============================================================
+# TREE CONSTRUCTION AND BOOTSTRAP
+# ============================================================
+
+PHYLOGENETIC_TREE_METHODS = (
+    "upgma",
+    "neighbor_joining"
+)
+
+PHYLOGENETIC_BOOTSTRAP_REPLICATES = 100
+
+PHYLOGENETIC_RANDOM_SEED = 42
+
+PHYLOGENETIC_NEWICK_EXTENSION = ".nwk"
+
+
+# ============================================================
+# PHYLOGENETIC EXPORT CONFIGURATION
+# ============================================================
+
+PHYLOGENETIC_CSV_ENCODING = "utf-8-sig"
+
+PHYLOGENETIC_JSON_ENCODING = "utf-8"
+
+PHYLOGENETIC_JSON_INDENT = 4
+
+PHYLOGENETIC_SUMMARY_FILE = (
+    PHYLOGENETIC_TABLES_DIR / "summary.json"
+)
+
+PHYLOGENETIC_EXPORT_MANIFEST = (
+    PHYLOGENETIC_TABLES_DIR / "export_manifest.json"
+)
+
+
+# ============================================================
+# PHYLOGENETIC VISUALIZATION CONFIGURATION
+# ============================================================
+
+PHYLOGENETIC_FIGURE_DPI = 300
+
+PHYLOGENETIC_FIGURE_FORMAT = "png"
+
+PHYLOGENETIC_FIGURE_MANIFEST = (
+    PHYLOGENETIC_FIGURES_DIR / "figure_manifest.json"
+)
+
+
+# ============================================================
+# PHYLOGENETIC REPORTING CONFIGURATION
+# ============================================================
+
+PHYLOGENETIC_REPORT_ENCODING = "utf-8"
+
+PHYLOGENETIC_REPORT_WIDTH = 100
+
+PHYLOGENETIC_REPORT_MANIFEST = (
+    PHYLOGENETIC_REPORTS_DIR / "report_manifest.json"
+)
+
+
+# ============================================================
+# PHYLOGENETIC PIPELINE CONFIGURATION
+# ============================================================
+
+PHYLOGENETIC_PIPELINE_LOG = (
+    PHYLOGENETIC_LOGS_DIR / "phylogenetic_pipeline.log"
+)
+
+PHYLOGENETIC_PIPELINE_SUMMARY = (
+    PHYLOGENETIC_REPORTS_DIR / "pipeline_summary.json"
+)
+
+PHYLOGENETIC_PIPELINE_WIDTH = 100
+
+
+# ============================================================
+# PHYLOGENETIC TESTING CONFIGURATION
+# ============================================================
+
+PHYLOGENETIC_TEST_REPORT = (
+    TEST_REPORTS_DIR / "phylogenetic_unit_testing_report.txt"
+)
