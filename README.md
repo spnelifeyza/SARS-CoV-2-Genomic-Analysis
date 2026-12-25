@@ -1,29 +1,45 @@
-# SARS-CoV-2 Genomic Analysis
+# GenomeLab — SARS-CoV-2 Genomic Analysis
 
-An automated bioinformatics pipeline for comparative genomic
-analysis of SARS-CoV-2 variants using Python, Biopython and MAFFT.
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit&logoColor=white)
+![MAFFT](https://img.shields.io/badge/MAFFT-7.526-8055A5)
+![Tests](https://img.shields.io/badge/Automated%20tests-565-8055A5)
 
-The project integrates genomic data preprocessing, sequence
-alignment, mutation analysis and phylogenetic analysis into a
-modular and reproducible computational workflow.
+GenomeLab is a modular bioinformatics application developed to investigate genomic differences and evolutionary relationships among SARS-CoV-2 variants. It integrates sequence preprocessing, alignment, mutation detection, phylogenetic analysis and interactive visualization into a single workflow.
 
-## Project Objectives
+Developed as part of the **CENG461 Bioinformatics** course at Gazi University, Department of Computer Engineering.
 
-- Collect and preprocess SARS-CoV-2 genomic sequences.
-- Compare genomic sequences using sequence alignment algorithms.
-- Identify nucleotide mutations and amino acid changes.
-- Analyze mutation frequencies and variant-specific patterns.
-- Investigate evolutionary relationships between viral variants.
-- Generate scientific visualizations, statistical tables and reports.
-- Validate computational results through automated testing.
+## Table of Contents
+
+- [Objectives](#objectives)
+- [Dataset](#dataset)
+- [Analysis Pipeline](#analysis-pipeline)
+- [Methods and Algorithms](#methods-and-algorithms)
+- [Key Results](#key-results)
+- [Interactive Dashboard](#interactive-dashboard)
+- [Installation and Usage](#installation-and-usage)
+- [Testing](#testing)
+- [Outputs](#outputs)
+- [Limitations](#limitations)
+- [References](#references)
+- [Contributors](#contributors)
+
+## Objectives
+
+- Compare SARS-CoV-2 genomes against a common reference sequence.
+- Identify nucleotide mutations and investigate their effects on coding regions and amino acids.
+- Analyze mutation frequencies and variant-specific genomic profiles.
+- Investigate genetic distances, conserved regions and evolutionary relationships.
+- Provide an interactive dashboard for exploring analysis results.
+- Support reuse with different genomic datasets and sample sizes through a modular, configurable architecture.
 
 ## Dataset
 
-The dataset consists of 26 SARS-CoV-2 genomes.
+The study uses 26 SARS-CoV-2 genomes, including the Wuhan reference genome and 25 query genomes representing five variant groups.
 
-| Genome Group | Number of Sequences |
-|---|---:|
-| Reference (NC_045512.2) | 1 |
+| Group | Number of genomes |
+| --- | ---: |
+| Wuhan reference | 1 |
 | Alpha | 5 |
 | Beta | 5 |
 | Gamma | 5 |
@@ -31,447 +47,225 @@ The dataset consists of 26 SARS-CoV-2 genomes.
 | Omicron | 5 |
 | **Total** | **26** |
 
-Genomic sequences and associated metadata were obtained from
-NCBI genomic records.
+- **Reference accession:** [NC_045512.2](https://www.ncbi.nlm.nih.gov/nuccore/NC_045512.2)
+- **Reference length:** 29,903 bp
+- **Spike RBD reference interval:** 22,517–23,185 (1-based, inclusive)
+- **Data formats:** FASTA, GenBank and associated sample metadata
 
-The reference genome contains 29,903 nucleotide positions.
-
-## Analysis Workflow
+## Analysis Pipeline
 
 ```mermaid
 flowchart TD
-    A[Raw Genomic Data] --> B[Genomic Data Preprocessing]
-    B --> C[Sequence Alignment]
-    C --> D[Mutation Analysis]
-    D --> E[Phylogenetic Analysis]
-    E --> F[Statistical Tables and Visualizations]
-    F --> G[Analysis Reports]
+    A[Genome sequences and metadata] --> B[Data preprocessing]
+    B --> C[Multiple sequence alignment]
+    C --> D[Pairwise alignment and dot plots]
+    C --> E[Mutation analysis]
+    C --> F[Phylogenetic analysis]
+    E --> G[Variant comparison]
+    F --> G
+    D --> H[Reports and visualizations]
+    G --> H
+    H --> I[GenomeLab dashboard]
 ```
 
-The main pipeline executes all four analysis modules sequentially.
-Each module can also be executed independently.
+## Methods and Algorithms
 
-## Analysis Modules
+| Module | Methods | Purpose |
+| --- | --- | --- |
+| Preprocessing | Sequence validation, standardization, GC content, ambiguous-base ratio | Prepare consistent genomic inputs |
+| Multiple alignment | MAFFT | Align all genomes in a shared coordinate system |
+| Global alignment | Needleman–Wunsch | Compare complete extracted RBD sequences |
+| Local alignment | Smith–Waterman | Identify the best matching RBD subsequences |
+| Similarity visualization | Dot plot | Visualize matching sequence positions |
+| Mutation analysis | Reference-based comparison and coordinate mapping | Detect substitutions, insertions and deletions |
+| Amino acid analysis | Coding-region annotation and codon translation | Classify potential protein-level effects |
+| Genetic distance | p-distance, Jukes–Cantor | Quantify genomic divergence |
+| Phylogenetic reconstruction | Neighbor-Joining, UPGMA | Infer distance-based evolutionary relationships |
+| Tree evaluation | Bootstrap resampling, Robinson–Foulds distance | Assess branch support and compare tree topologies |
+| Conservation analysis | Conserved-site and region detection | Identify stable genomic regions |
 
-### 1. Genomic Data Preprocessing
+Pairwise alignment uses a match score of +1, mismatch penalty of −1 and gap penalty of −2. Needleman–Wunsch and Smith–Waterman use dynamic programming with O(mn) time complexity for sequences of lengths m and n.
 
-Prepares genomic sequences and metadata for downstream analysis.
+## Key Results
 
-- FASTA sequence loading
-- Sequence validation
-- Metadata matching
-- Data cleaning
-- Sequence header standardization
-- Dataset integration
-- Descriptive statistics
-- Data export and visualization
+### Sequence Alignment
 
-### 2. Sequence Alignment
+| Metric | Result |
+| --- | ---: |
+| Aligned genomes | 26 |
+| Multiple alignment length | 29,916 columns |
+| Reference gap columns | 13 |
+| RBD pairwise comparisons | 25 |
+| Mean RBD sequence identity | 99.2346% |
 
-Analyzes genomic sequence similarities using global, local
-and multiple sequence alignment methods.
+### Mutation Analysis
 
-| Method | Purpose |
-|---|---|
-| MAFFT | Multiple sequence alignment |
-| Needleman-Wunsch | Global pairwise sequence alignment |
-| Smith-Waterman | Local pairwise sequence alignment |
-| Dot Plot | Visualization of sequence similarity patterns |
+| Metric | Result |
+| --- | ---: |
+| Total mutation observations | 1,075 |
+| Unique mutations | 300 |
+| Substitutions | 988 |
+| Insertions | 10 |
+| Deletions | 77 |
+| Coding-region mutation observations | 1,005 |
+| Non-coding mutation observations | 70 |
+| Spike RBD mutation observations | 128 |
+| Variant-characteristic mutations | 122 |
 
-Pairwise alignment and dot plot analyses focus on the Spike
-Receptor Binding Domain (RBD).
+| Variant | Mutation observations |
+| --- | ---: |
+| Alpha | 205 |
+| Beta | 128 |
+| Gamma | 190 |
+| Delta | 288 |
+| Omicron | 264 |
 
-The resulting multiple sequence alignment contains
-29,916 alignment positions.
+Four nucleotide mutations were observed in all 25 query genomes: `A23403G`, `C14408T`, `C241T` and `C3037T`.
 
-### 3. Mutation Analysis
+Mutation observations count occurrences across samples, whereas unique mutations count distinct mutation events. Variant-characteristic and shared mutations refer to the selected dataset, not necessarily all circulating genomes.
 
-Identifies and characterizes genomic differences relative to
-the reference genome.
+### Phylogenetic Analysis
 
-- Reference coordinate mapping
-- Nucleotide substitution detection
-- Insertion and deletion detection
-- Genomic region annotation
-- Amino acid effect analysis
-- Mutation frequency analysis
-- Variant-specific mutation profiles
-- Jaccard similarity analysis
-- Transition/transversion statistics
-- Comparative statistical analysis
+| Metric | Result |
+| --- | ---: |
+| Conserved sites | 29,516 |
+| Variable sites | 143 |
+| Conserved regions | 115 |
+| Longest conserved region | 2,232 bp |
+| Bootstrap replicates | 100 |
+| Exported Newick trees | 8 |
 
-### 4. Phylogenetic Analysis
+The conserved and variable site counts follow the analysis module's filtering criteria and do not necessarily partition every alignment column. Distance-based trees provide an exploratory representation of genetic relationships among the selected genomes.
 
-Investigates genomic similarity and evolutionary relationships
-within the selected dataset.
+## Interactive Dashboard
 
-| Method | Purpose |
-|---|---|
-| Conserved Region Analysis | Identify conserved alignment regions |
-| P-distance | Estimate observed genetic distances |
-| Jukes-Cantor | Estimate substitution-corrected distances |
-| UPGMA | Construct rooted ultrametric trees |
-| Neighbor-Joining | Construct unrooted phylogenetic trees |
-| Bootstrap | Evaluate tree stability through resampling |
-| Robinson-Foulds Distance | Compare tree topologies |
-| Patristic Distance | Evaluate distances represented by trees |
+GenomeLab provides a Streamlit-based interface for exploring genomic data, visualizations, numerical results and pipeline outputs.
 
-Phylogenetic trees are exported in Newick format, including
-bootstrap-supported versions.
+| Workspace | Pages |
+| --- | --- |
+| Workspace | Overview, Dataset Explorer |
+| Genomic Analysis | Preprocessing, Sequence Alignment, Mutation Analysis, Phylogenetic Analysis, Variant Comparison |
+| Project Management | Reports & Export, Pipeline & Tests |
 
-## Project Structure
+The dashboard brings together sequence statistics, mutation profiles, alignment visualizations, phylogenetic trees and exported reports without requiring users to inspect individual output files manually.
 
-```text
-SARS-CoV-2-Genomic-Analysis/
-│
-├── data/
-│   ├── raw/
-│   ├── processed/
-│   └── aligned/
-│
-├── src/
-│   ├── preprocessing/
-│   ├── alignment/
-│   ├── mutation/
-│   ├── phylogenetic/
-│   ├── config.py
-│   └── pipeline.py
-│
-├── tests/
-│   ├── test_preprocessing.py
-│   ├── test_alignment.py
-│   ├── test_mutation.py
-│   └── test_phylogenetic.py
-│
-├── results/
-│   ├── figures/
-│   ├── tables/
-│   ├── trees/
-│   ├── reports/
-│   └── logs/
-│
-├── requirements.txt
-├── .gitignore
-└── README.md
-```
+## Installation and Usage
 
-Each analysis module contains specialized components for
-loading, validation, analysis, statistics, export,
-visualization and reporting as applicable.
-
-Generated datasets and analysis results are excluded from Git
-and can be regenerated by executing the main pipeline.
-
-## Technologies
-
-| Technology | Usage |
-|---|---|
-| Python | Core programming language |
-| Biopython | Biological sequence and tree processing |
-| NumPy | Numerical calculations |
-| Pandas | Data processing and statistical tables |
-| Matplotlib | Scientific visualizations |
-| Seaborn | Statistical visualization |
-| Pillow | Image processing and validation |
-| MAFFT | Multiple sequence alignment |
-| Pytest | Automated software testing |
-
-## Installation
-
-### Prerequisites
+### Requirements
 
 - Python 3.12
-- MAFFT
+- MAFFT 7.526 (installed separately and accessible to the project)
 - Git
 
-The project was developed and tested using Python 3.12.10
-and MAFFT 7.526.
-
-### Clone the Repository
+### Setup
 
 ```bash
 git clone https://github.com/spnelifeyza/SARS-CoV-2-Genomic-Analysis.git
 cd SARS-CoV-2-Genomic-Analysis
-```
-
-### Create a Virtual Environment
-
-```bash
 python -m venv .venv
 ```
 
-Windows PowerShell:
+Activate the virtual environment on Windows PowerShell:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-Linux or macOS:
+On Linux or macOS:
 
 ```bash
 source .venv/bin/activate
 ```
 
-### Install Dependencies
+Install Python dependencies:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-### Configure MAFFT
+Ensure that MAFFT is available and that the input genome files, metadata and configuration paths are correctly set before running the analysis.
 
-Install MAFFT separately and ensure that it is accessible
-from the system PATH.
+### Run the Analysis
 
-Verify the installation:
-
-```bash
-mafft --version
-```
-
-If necessary, update `MAFFT_EXECUTABLE` in `src/config.py`.
-
-### Prepare Input Data
-
-The expected raw dataset structure is:
-
-```text
-data/raw/
-├── reference.fasta
-├── reference.gb
-├── alpha.fasta
-├── alpha_metadata.csv
-├── beta.fasta
-├── beta_metadata.csv
-├── gamma.fasta
-├── gamma_metadata.csv
-├── delta.fasta
-├── delta_metadata.csv
-├── omicron.fasta
-└── omicron_metadata.csv
-```
-
-The input files must be available before executing
-the main pipeline.
-
-## Usage
-
-### Run the Complete Pipeline
-
-```bash
-python -m src.pipeline
-```
-
-For detailed execution output:
-
-```bash
-python -m src.pipeline --verbose
-```
-
-The main pipeline automatically executes:
-
-1. Genomic Data Preprocessing
-2. Sequence Alignment
-3. Mutation Analysis
-4. Phylogenetic Analysis
-
-If an analysis stage fails, the remaining stages
-are not executed.
-
-### Run Individual Pipelines
-
-Genomic Data Preprocessing:
-
-```bash
-python -m src.preprocessing.pipeline
-```
-
-Sequence Alignment:
+Execute the preprocessing stage first, followed by alignment, mutation analysis and phylogenetic analysis. For example, the alignment pipeline can be launched from the repository root:
 
 ```bash
 python -m src.alignment.pipeline
 ```
 
-Mutation Analysis:
+Verbose alignment logging:
 
 ```bash
-python -m src.mutation.pipeline
+python -m src.alignment.pipeline --verbose
 ```
 
-Phylogenetic Analysis:
+### Launch the Dashboard
+
+Use Streamlit with the dashboard entry-point script in the `dashboard/` directory:
 
 ```bash
-python -m src.phylogenetic.pipeline
+streamlit run <dashboard-entry-point.py>
 ```
 
-Individual pipelines require the corresponding input files
-generated by preceding analysis stages.
+Replace the placeholder with the actual dashboard entry-point path. Generate the analysis outputs before opening result-dependent pages.
 
-## Key Results
+## Testing
 
-### Genomic Dataset
+The project includes automated tests for the core genomic analysis modules.
 
-| Metric | Result |
-|---|---:|
-| Total genomes | 26 |
-| Query genomes | 25 |
-| Reference genome length | 29,903 bp |
-| Multiple sequence alignment length | 29,916 |
-| Unique genome pairs | 325 |
+| Module | Automated tests |
+| --- | ---: |
+| Data preprocessing | 39 |
+| Sequence alignment | 90 |
+| Mutation analysis | 308 |
+| Phylogenetic analysis | 128 |
+| **Total** | **565** |
 
-### Mutation Analysis
-
-| Metric | Result |
-|---|---:|
-| Total mutation events | 1,075 |
-| Unique mutations | 300 |
-| Substitutions | 988 |
-| Insertions | 10 |
-| Deletions | 77 |
-| Mean mutations per query genome | 43 |
-| Amino acid effect records | 1,332 |
-| Unique amino acid changes | 233 |
-
-### Phylogenetic Analysis
-
-| Metric | Result |
-|---|---:|
-| Conserved sites | 29,516 |
-| Variable sites | 143 |
-| Conserved regions | 115 |
-| Mean site conservation | 99.8900% |
-| Genetic distance models | 2 |
-| Final phylogenetic trees | 4 |
-| Bootstrap replicates | 100 |
-| Pairwise tree comparisons | 6 |
-
-### Tree Distance Fit
-
-| Tree | Pearson Correlation | RMSE |
-|---|---:|---:|
-| UPGMA — P-distance | 0.946341 | 0.00023833 |
-| UPGMA — Jukes-Cantor | 0.946272 | 0.00023897 |
-| Neighbor-Joining — P-distance | 0.998154 | 0.00004601 |
-| Neighbor-Joining — Jukes-Cantor | 0.998157 | 0.00004604 |
-
-Neighbor-Joining demonstrated better agreement with the
-observed genetic distance matrices in the analyzed dataset.
-
-All five sampled variant groups were recovered as exclusive
-groups in the four final trees.
-
-These findings describe the selected dataset and do not
-independently establish biological superiority or direct
-transmission relationships.
-
-## Generated Outputs
-
-The analysis automatically generates:
-
-- CSV statistical tables
-- JSON summaries and manifests
-- PNG scientific visualizations
-- Newick phylogenetic trees
-- Bootstrap-supported phylogenetic trees
-- Algorithm workflow diagrams
-- TXT analysis reports
-- Pipeline execution logs
-- Automated testing reports
-
-Visualizations are saved within categorized directories
-under `results/figures/`.
-
-The final phylogenetic module generates 55 scientific
-visualizations, 29 CSV tables and 8 Newick tree files.
-
-## Execution Performance
-
-The complete pipeline was successfully executed with
-the following stage durations:
-
-| Stage | Execution Time |
-|---|---:|
-| Genomic Data Preprocessing | 3.39 s |
-| Sequence Alignment | 47.60 s |
-| Mutation Analysis | 33.73 s |
-| Phylogenetic Analysis | 42.80 s |
-| **Total** | **127.52 s** |
-
-Execution times depend on hardware, dataset size,
-software versions and configured parameters.
-
-## Automated Testing
-
-The project includes separate unit and integration test
-modules for each major analysis stage.
-
-Testing covers:
-
-- Input validation
-- Mathematical calculations
-- Sequence alignment results
-- Mutation detection and statistics
-- Phylogenetic tree structures
-- Bootstrap reproducibility
-- Exported file integrity
-- Visualization generation
-- Report generation
-- Pipeline execution
-
-Run all tests:
+Run the test suite from the repository root:
 
 ```bash
-python -m pytest tests -v
+python -m pytest tests/ -v
 ```
 
-Run individual test groups:
+## Outputs
 
-```bash
-python -m pytest tests/test_preprocessing.py -v
-python -m pytest tests/test_alignment.py -v
-python -m pytest tests/test_mutation.py -v
-python -m pytest tests/test_phylogenetic.py -v
-```
-
-The phylogenetic analysis module passed all 128 unit and
-integration tests without warnings in its final verification.
-
-Some integration tests require previously generated
-analysis outputs. Run the complete pipeline before
-performing full output validation.
-
-## Configuration
-
-Project parameters are centrally managed in:
+The analysis workflow produces machine-readable and human-readable outputs, including CSV tables, JSON summaries, Newick trees, figures, logs and analysis reports.
 
 ```text
-src/config.py
+results/
+├── figures/
+│   ├── preprocessing/
+│   ├── alignment/
+│   ├── mutation/
+│   └── phylogenetic analysis outputs
+├── logs/
+└── reports/
+    └── tests/
 ```
 
-Configurable parameters include:
-
-- Input and output paths
-- Reference genome identifier
-- Variant settings
-- Alignment scoring parameters
-- MAFFT settings
-- Conservation thresholds
-- Genetic distance models
-- Bootstrap replicates and random seed
-- Visualization settings
+Generated data and results may be excluded from version control. Run the analysis pipelines locally to regenerate them when necessary.
 
 ## Limitations
 
-- The dataset contains a limited number of genomes per variant.
-- Results may not represent the complete genetic diversity
-  of SARS-CoV-2.
-- Distance-based phylogenetic methods use simplifying assumptions.
-- Bootstrap support measures stability under resampling and
-  does not prove biological correctness.
-- The analysis is descriptive and is intended for academic
-  bioinformatics research and education.
+This project is an educational genomic analysis prototype. The dataset contains five query genomes per variant, so the findings should not be interpreted as population-wide mutation frequencies or clinical conclusions.
 
-## Academic Context
+Phylogenetic results depend on sequence quality, alignment, distance models and sampling. The software is not intended for clinical diagnosis.
 
-Developed as an undergraduate Bioinformatics course project
-at Gazi University, Department of Computer Engineering.
+## References
+
+- [NCBI Reference Sequence: SARS-CoV-2 NC_045512.2](https://www.ncbi.nlm.nih.gov/nuccore/NC_045512.2)
+- [MAFFT — Multiple Sequence Alignment Software](https://mafft.cbrc.jp/alignment/software/)
+- [Needleman & Wunsch (1970) — Global sequence alignment](https://doi.org/10.1016/0022-2836(70)90057-4)
+- [Smith & Waterman (1981) — Local sequence alignment](https://doi.org/10.1016/0022-2836(81)90087-5)
+- [Saitou & Nei (1987) — Neighbor-Joining](https://doi.org/10.1093/oxfordjournals.molbev.a040454)
+- [Felsenstein (1985) — Bootstrap confidence limits on phylogenies](https://doi.org/10.1111/j.1558-5646.1985.tb00420.x)
+- [Streamlit Documentation](https://docs.streamlit.io/)
+
+## Contributors
+
+- **Feyza SAPAN**
+- **Yiğit ÜNAL**
+
+---
+
+Gazi University | Department of Computer Engineering | CENG461 Bioinformatics | 2026
